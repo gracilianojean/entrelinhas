@@ -3078,3 +3078,47 @@ body,.main-area,.editor-view,.editor,.editor-body,.empty-state,
 :root[data-theme="light"] .sidebar .note-row .note-row-preview,
 :root[data-theme="light"] .sidebar .note-row .note-row-time,
 :root[data-theme="light"] .sidebar .note-row .note-tag{color:#5c3a1e!important}
+
+/* ===== 3.7 (Jean, pediu 3 vezes): aba/menu no laranja VIVO da barra
+   de cima da captura (#f97316), NÃO o queimado #c2410c. Barra e aba
+   com o MESMO hex #f97316. Nomes soltos sobre o laranja vivo em preto
+   forte #171310 (contraste ~6,6; creme seria ~2,7). Blocos/notas creme
+   continuam preto. Breadcrumb da barra continua creme como na captura. */
+.topbar{background:#f97316!important}
+.topbar .search-trigger kbd{background:#f97316!important;color:#fffaf2!important}
+:root[data-theme="light"] .sidebar{background:#f97316!important;background-image:none!important;color:#171310!important}
+:root[data-theme="light"] .sidebar .wordmark,
+:root[data-theme="light"] .sidebar .wordmark span,
+:root[data-theme="light"] .sidebar .user-meta strong,
+:root[data-theme="light"] .sidebar .user-meta span,
+:root[data-theme="light"] .sidebar .tiny-add,
+:root[data-theme="light"] .sidebar .notes-empty,
+:root[data-theme="light"] .sidebar .collection-empty,
+:root[data-theme="light"] .sidebar .collection-empty strong,
+:root[data-theme="light"] .sidebar .nav-item:not(.apoie-top),
+:root[data-theme="light"] .sidebar .collection-main,
+:root[data-theme="light"] .sidebar .tag-row,
+:root[data-theme="light"] .sidebar .nav-item:not(.apoie-top) .nav-symbol,
+:root[data-theme="light"] .sidebar .collection-main .nav-symbol,
+:root[data-theme="light"] .sidebar .tag-row .nav-symbol,
+:root[data-theme="light"] .sidebar .nav-item:not(.apoie-top) .count,
+:root[data-theme="light"] .sidebar .collection-main .count,
+:root[data-theme="light"] .sidebar .tag-row .count,
+:root[data-theme="light"] .sidebar #noteCount{
+  color:#171310!important;opacity:1!important;font-weight:800!important}
+:root[data-theme="light"] .sidebar .wordmark span::after{color:#171310!important}
+:root[data-theme="light"] .sidebar .collection-row .row-menu{
+  color:#171310!important;border:1.5px solid #171310!important;background:transparent!important;opacity:1!important}
+:root[data-theme="light"] .sidebar .collection-empty{border:2px dashed #171310!important;background:transparent!important}
+:root[data-theme="light"] .sidebar .nav-item:not(.apoie-top):hover,
+:root[data-theme="light"] .sidebar .collection-main:hover,
+:root[data-theme="light"] .sidebar .tag-row:hover,
+:root[data-theme="light"] .sidebar .tiny-add:hover,
+:root[data-theme="light"] .sidebar .collection-row .row-menu:hover{
+  background:rgba(255,250,242,.35)!important;color:#171310!important;opacity:1!important}
+:root[data-theme="light"] .sidebar .nav-section,
+:root[data-theme="light"] .sidebar .notes-section,
+:root[data-theme="light"] .sidebar .sidebar-bottom,
+:root[data-theme="light"] .sidebar .collections-section{
+  border-color:rgba(23,19,16,.45)!important}
+:root[data-theme="light"] .sidebar :focus-visible{outline:2px solid #171310!important;outline-offset:2px}
