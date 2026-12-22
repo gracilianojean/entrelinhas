@@ -3122,3 +3122,445 @@ body,.main-area,.editor-view,.editor,.editor-body,.empty-state,
 :root[data-theme="light"] .sidebar .collections-section{
   border-color:rgba(23,19,16,.45)!important}
 :root[data-theme="light"] .sidebar :focus-visible{outline:2px solid #171310!important;outline-offset:2px}
+
+/* ===== 3.8 (Jean): nomes UNS PRETOS UNS BRANCOS sobre o laranja vivo
+   #f97316 da aba/barra. Padrao por secao, alternando descendo o menu:
+   marca BRANCA, colecoes PRETAS, Todas as notas PRETA, Mapa BRANCO,
+   organizacao/#etiquetas PRETAS, vistas BRANCAS, importar PRETO,
+   e-mail BRANCO e "Seu espaco pessoal" PRETO. Branco bem forte (900)
+   pra aparecer no laranja. Blocos/notas creme continuam texto preto;
+   item ativo continua bloco creme preto; breadcrumb branco como estava. */
+:root[data-theme="light"] .sidebar .wordmark,
+:root[data-theme="light"] .sidebar .wordmark span,
+:root[data-theme="light"] .sidebar #navMap:not(.active),
+:root[data-theme="light"] .sidebar #navMap:not(.active) .nav-symbol,
+:root[data-theme="light"] .sidebar #navGrid:not(.active),
+:root[data-theme="light"] .sidebar #navCalendar:not(.active),
+:root[data-theme="light"] .sidebar #navKanban:not(.active),
+:root[data-theme="light"] .sidebar #navGrid:not(.active) .nav-symbol,
+:root[data-theme="light"] .sidebar #navCalendar:not(.active) .nav-symbol,
+:root[data-theme="light"] .sidebar #navKanban:not(.active) .nav-symbol,
+:root[data-theme="light"] .sidebar #addCollection,
+:root[data-theme="light"] .sidebar .user-meta strong{
+  color:#ffffff!important;opacity:1!important;font-weight:900!important}
+:root[data-theme="light"] .sidebar .wordmark span::after{color:#ffffff!important}
+:root[data-theme="light"] .sidebar .collection-main:not(.active),
+:root[data-theme="light"] .sidebar .collection-main:not(.active) .nav-symbol,
+:root[data-theme="light"] .sidebar .collection-main:not(.active) .count,
+:root[data-theme="light"] .sidebar #navAllNotes:not(.active),
+:root[data-theme="light"] .sidebar #navAllNotes:not(.active) .nav-symbol,
+:root[data-theme="light"] .sidebar #navAllNotes:not(.active) .count,
+:root[data-theme="light"] .sidebar #orgList .nav-item:not(.active),
+:root[data-theme="light"] .sidebar #orgList .nav-item:not(.active) .nav-symbol,
+:root[data-theme="light"] .sidebar #orgList .nav-item:not(.active) .count,
+:root[data-theme="light"] .sidebar .tag-row:not(.active),
+:root[data-theme="light"] .sidebar .tag-row:not(.active) .nav-symbol,
+:root[data-theme="light"] .sidebar .tag-row:not(.active) .count,
+:root[data-theme="light"] .sidebar .import-export .nav-item:not(.active),
+:root[data-theme="light"] .sidebar .import-export .nav-item:not(.active) .nav-symbol,
+:root[data-theme="light"] .sidebar #sidebarAdd,
+:root[data-theme="light"] .sidebar .notes-empty,
+:root[data-theme="light"] .sidebar .collection-empty,
+:root[data-theme="light"] .sidebar .collection-empty strong,
+:root[data-theme="light"] .sidebar .user-meta span{
+  color:#171310!important;opacity:1!important;font-weight:900!important}
+/* hover mantem a cor do nome */
+:root[data-theme="light"] .sidebar #navMap:not(.active):hover,
+:root[data-theme="light"] .sidebar #navGrid:not(.active):hover,
+:root[data-theme="light"] .sidebar #navCalendar:not(.active):hover,
+:root[data-theme="light"] .sidebar #navKanban:not(.active):hover,
+:root[data-theme="light"] .sidebar #addCollection:hover{
+  background:rgba(23,19,16,.22)!important;color:#ffffff!important;opacity:1!important}
+:root[data-theme="light"] .sidebar .collection-main:not(.active):hover,
+:root[data-theme="light"] .sidebar #navAllNotes:not(.active):hover,
+:root[data-theme="light"] .sidebar #orgList .nav-item:not(.active):hover,
+:root[data-theme="light"] .sidebar .tag-row:not(.active):hover,
+:root[data-theme="light"] .sidebar .import-export .nav-item:not(.active):hover,
+:root[data-theme="light"] .sidebar #sidebarAdd:hover{
+  background:rgba(255,250,242,.35)!important;color:#171310!important;opacity:1!important}
+
+/* 3.8b (captura 42009): alternar nome a nome descendo a lista solta.
+   Colecoes: 1a preta, 2a branca... Organizacao: Fixadas preta,
+   Favoritas branca, Lembretes preta, Arquivadas branca, Lixeira preta.
+   #etiquetas comecam brancas alternando. Vistas branca/preta/branca,
+   importar preto/branco/preto. Icone e contagem na cor do nome. */
+:root[data-theme="light"] .sidebar .collection-row:nth-child(even) .collection-main:not(.active),
+:root[data-theme="light"] .sidebar .collection-row:nth-child(even) .collection-main:not(.active) .nav-symbol,
+:root[data-theme="light"] .sidebar .collection-row:nth-child(even) .collection-main:not(.active) .count,
+:root[data-theme="light"] .sidebar #orgList .nav-item:nth-child(even):not(.active),
+:root[data-theme="light"] .sidebar #orgList .nav-item:nth-child(even):not(.active) .nav-symbol,
+:root[data-theme="light"] .sidebar #orgList .nav-item:nth-child(even):not(.active) .count,
+:root[data-theme="light"] .sidebar .tag-row:nth-child(odd):not(.active),
+:root[data-theme="light"] .sidebar .tag-row:nth-child(odd):not(.active) .nav-symbol,
+:root[data-theme="light"] .sidebar .tag-row:nth-child(odd):not(.active) .count,
+:root[data-theme="light"] .sidebar #exportAllBtn:not(.active),
+:root[data-theme="light"] .sidebar #exportAllBtn:not(.active) .nav-symbol,
+:root[data-theme="light"] .sidebar #downloadAppBtn:not(.active),
+:root[data-theme="light"] .sidebar #downloadAppBtn:not(.active) .nav-symbol{
+  color:#ffffff!important;opacity:1!important;font-weight:900!important}
+:root[data-theme="light"] .sidebar .collection-row:nth-child(odd) .collection-main:not(.active),
+:root[data-theme="light"] .sidebar .collection-row:nth-child(odd) .collection-main:not(.active) .nav-symbol,
+:root[data-theme="light"] .sidebar .collection-row:nth-child(odd) .collection-main:not(.active) .count,
+:root[data-theme="light"] .sidebar #orgList .nav-item:nth-child(odd):not(.active),
+:root[data-theme="light"] .sidebar #orgList .nav-item:nth-child(odd):not(.active) .nav-symbol,
+:root[data-theme="light"] .sidebar #orgList .nav-item:nth-child(odd):not(.active) .count,
+:root[data-theme="light"] .sidebar .tag-row:nth-child(even):not(.active),
+:root[data-theme="light"] .sidebar .tag-row:nth-child(even):not(.active) .nav-symbol,
+:root[data-theme="light"] .sidebar .tag-row:nth-child(even):not(.active) .count,
+:root[data-theme="light"] .sidebar #navCalendar:not(.active),
+:root[data-theme="light"] .sidebar #navCalendar:not(.active) .nav-symbol,
+:root[data-theme="light"] .sidebar #importMdBtn:not(.active),
+:root[data-theme="light"] .sidebar #importMdBtn:not(.active) .nav-symbol,
+:root[data-theme="light"] .sidebar #backupBtn:not(.active),
+:root[data-theme="light"] .sidebar #backupBtn:not(.active) .nav-symbol{
+  color:#171310!important;opacity:1!important;font-weight:900!important}
+/* botao ... da colecao acompanha a cor do nome */
+:root[data-theme="light"] .sidebar .collection-row:nth-child(even) .row-menu{
+  color:#ffffff!important;border-color:#ffffff!important;background:transparent!important;opacity:1!important}
+:root[data-theme="light"] .sidebar .collection-row:nth-child(odd) .row-menu{
+  color:#171310!important;border-color:#171310!important;background:transparent!important;opacity:1!important}
+/* hover mantem preto/branco de cada nome */
+:root[data-theme="light"] .sidebar .collection-row:nth-child(even) .collection-main:not(.active):hover,
+:root[data-theme="light"] .sidebar #orgList .nav-item:nth-child(even):not(.active):hover,
+:root[data-theme="light"] .sidebar .tag-row:nth-child(odd):not(.active):hover,
+:root[data-theme="light"] .sidebar #exportAllBtn:not(.active):hover{
+  background:rgba(23,19,16,.22)!important;color:#ffffff!important;opacity:1!important}
+:root[data-theme="light"] .sidebar .collection-row:nth-child(odd) .collection-main:not(.active):hover,
+:root[data-theme="light"] .sidebar #orgList .nav-item:nth-child(odd):not(.active):hover,
+:root[data-theme="light"] .sidebar .tag-row:nth-child(even):not(.active):hover,
+:root[data-theme="light"] .sidebar #navCalendar:not(.active):hover,
+:root[data-theme="light"] .sidebar #importMdBtn:not(.active):hover,
+:root[data-theme="light"] .sidebar #backupBtn:not(.active):hover{
+  background:rgba(255,250,242,.35)!important;color:#171310!important;opacity:1!important}
+
+/* ===== 3.8 tema ESCURO (Jean pediu de volta): fundo preto quente,
+   aba e barra no laranja vivo #f97316 (nomes alternando preto/branco
+   igual ao claro, preto so sobre laranja/creme), texto creme no resto.
+   Botao lua/sol no login e no menu, guardado no aparelho. ===== */
+.theme-toggle{display:inline-flex!important;align-items:center;justify-content:center;min-width:38px;height:38px;border-radius:999px;border:2px solid #171310;background:#f8ecdc;color:#171310;font-size:17px;box-shadow:2px 2px 0 rgba(23,19,16,.65);cursor:pointer;flex:none}
+.theme-toggle:active{transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(23,19,16,.65)}
+.auth-theme-toggle{position:absolute;top:18px;right:18px;z-index:5}
+.sidebar-theme-toggle{margin-left:auto;margin-right:8px}
+:root[data-theme="light"] .theme-sun{display:none}
+:root[data-theme="dark"] .theme-moon{display:none}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#16100c;--panel:#241610;--panel-2:#2e1c0e;--border:#4a2c14;--border-2:#6b4423;--text:#fffaf2;--muted:#e8d5bd;--subtle:#d9bd97;--accent:#f97316;--accent-soft:#3a2210;--danger:#ff9d8a}
+:root[data-theme="dark"] body{background:#16100c;color:#fffaf2}
+:root[data-theme="dark"] .main-area,:root[data-theme="dark"] .editor-view,
+:root[data-theme="dark"] .editor,:root[data-theme="dark"] .editor-body,
+:root[data-theme="dark"] .board-view,:root[data-theme="dark"] .graph-view{background:#16100c!important;color:#fffaf2!important}
+:root[data-theme="dark"] .topbar{background:#f97316!important;color:#ffffff!important}
+:root[data-theme="dark"] .topbar .breadcrumbs,:root[data-theme="dark"] .topbar .breadcrumbs span,
+:root[data-theme="dark"] .topbar .save-state{color:#ffffff!important;font-weight:800}
+:root[data-theme="dark"] .topbar .save-dot{background:#ffffff!important}
+:root[data-theme="dark"] .title-input,:root[data-theme="dark"] .content-input,
+:root[data-theme="dark"] .markdown-preview{color:#fffaf2!important;background:transparent!important}
+:root[data-theme="dark"] .title-input::placeholder,:root[data-theme="dark"] .content-input::placeholder{color:#c9a97e!important}
+:root[data-theme="dark"] .editor-meta,:root[data-theme="dark"] .editor-foot,
+:root[data-theme="dark"] .empty-state p,:root[data-theme="dark"] .graph-heading p{color:#e8d5bd!important}
+:root[data-theme="dark"] .empty-state h1,:root[data-theme="dark"] .graph-heading h1{color:#fffaf2!important}
+:root[data-theme="dark"] .note-chips button,:root[data-theme="dark"] .editor-tools button,
+:root[data-theme="dark"] .tool-button,:root[data-theme="dark"] .fit-button{
+  background:#2e1c0e!important;color:#fffaf2!important;border:1.5px solid #f97316!important}
+:root[data-theme="dark"] .meta-label{background:#f97316!important;color:#171310!important}
+:root[data-theme="dark"] .auth-shell{background:#16100c!important;color:#fffaf2}
+:root[data-theme="dark"] .auth-panel .wordmark,:root[data-theme="dark"] .auth-copy h1{color:#ffffff!important}
+:root[data-theme="dark"] .auth-copy h1 em{color:#f97316!important}
+:root[data-theme="dark"] .auth-copy p,:root[data-theme="dark"] .auth-footnote,
+:root[data-theme="dark"] .auth-switch{color:#e8d5bd!important}
+:root[data-theme="dark"] .auth-panel label{color:#fffaf2!important;font-weight:700}
+:root[data-theme="dark"] .auth-panel input{background:#241610!important;color:#fffaf2!important;border:2px solid #f97316!important}
+:root[data-theme="dark"] .auth-panel input::placeholder{color:#c9a97e!important}
+:root[data-theme="dark"] .button-primary{background:#f97316!important;color:#171310!important;font-weight:900}
+:root[data-theme="dark"] .text-button{color:#ffb27a!important;font-weight:700}
+:root[data-theme="dark"] .download-chip{background:#f8ecdc!important;color:#171310!important}
+:root[data-theme="dark"] .auth-art{background:#241610!important;border-color:#4a2c14!important}
+:root[data-theme="dark"] .art-note{background:#2e1c0e!important;border-color:#f97316!important}
+:root[data-theme="dark"] .art-quote{color:#fffaf2!important}
+:root[data-theme="dark"] .modal-dialog,:root[data-theme="dark"] .search-dialog,
+:root[data-theme="dark"] .toast{background:#241610!important;color:#fffaf2!important;border:2px solid #f97316!important}
+:root[data-theme="dark"] .modal-dialog input,:root[data-theme="dark"] .modal-dialog textarea,
+:root[data-theme="dark"] .search-field input{background:#16100c!important;color:#fffaf2!important;border-color:#6b4423!important}
+:root[data-theme="dark"] .graph-canvas{background:#1d130c!important;border-color:#4a2c14!important}
+:root[data-theme="dark"] .graph-node text{fill:#fffaf2!important}
+:root[data-theme="dark"] .graph-node circle{fill:#2e1c0e!important;stroke:#f97316!important}
+:root[data-theme="dark"] .graph-edge{stroke:#f97316!important}
+:root[data-theme="dark"] .kanban-board>*, :root[data-theme="dark"] .calendar-grid>*{
+  background:#241610!important;color:#fffaf2!important;border-color:#4a2c14!important}
+/* notas creme na aba escura tambem (texto preto) */
+:root[data-theme="dark"] .sidebar .note-row{background:#f8ecdc!important;color:#171310!important}
+:root[data-theme="dark"] .sidebar .note-row .note-row-title{color:#171310!important}
+:root[data-theme="dark"] .sidebar .note-row .note-row-preview,
+:root[data-theme="dark"] .sidebar .note-row .note-row-time,
+:root[data-theme="dark"] .sidebar .note-row .note-tag{color:#5c3a1e!important}
+:root[data-theme="dark"] .sidebar .note-row.selected{background:#ffd9b8!important;outline:2px solid #171310}
+/* ===== 3.6 (Jean): nomes claros sobre o laranja da aba.
+   Causa da 3.5: regras antigas com :root[data-theme="dark"] tinham
+   especificidade maior que as regras novas .sidebar ..., então os nomes
+   soltos continuavam escuros. Aqui tudo com o mesmo prefixo (e no fim),
+   auditando cada elemento direto sobre o laranja. Blocos creme = preto. */
+:root[data-theme="dark"] .sidebar{color:#fffaf2!important}
+:root[data-theme="dark"] .sidebar .wordmark,
+:root[data-theme="dark"] .sidebar .wordmark span,
+:root[data-theme="dark"] .sidebar .user-meta strong,
+:root[data-theme="dark"] .sidebar .user-meta span,
+:root[data-theme="dark"] .sidebar .tiny-add,
+:root[data-theme="dark"] .sidebar .notes-empty,
+:root[data-theme="dark"] .sidebar .collection-empty,
+:root[data-theme="dark"] .sidebar .collection-empty strong{
+  color:#fffaf2!important;opacity:1!important}
+:root[data-theme="dark"] .sidebar .wordmark span::after{color:#ffd9b8!important}
+/* itens soltos: coleções, Mapa, organização, etiquetas, vistas, importar */
+:root[data-theme="dark"] .sidebar .nav-item:not(.apoie-top),
+:root[data-theme="dark"] .sidebar .collection-main,
+:root[data-theme="dark"] .sidebar .tag-row,
+:root[data-theme="dark"] .sidebar .nav-item:not(.apoie-top) .nav-symbol,
+:root[data-theme="dark"] .sidebar .collection-main .nav-symbol,
+:root[data-theme="dark"] .sidebar .tag-row .nav-symbol,
+:root[data-theme="dark"] .sidebar .nav-item:not(.apoie-top) .count,
+:root[data-theme="dark"] .sidebar .collection-main .count,
+:root[data-theme="dark"] .sidebar .tag-row .count,
+:root[data-theme="dark"] .sidebar #noteCount{
+  color:#fffaf2!important;opacity:1!important;font-weight:700!important}
+:root[data-theme="dark"] .sidebar .nav-item:not(.apoie-top),
+:root[data-theme="dark"] .sidebar .collection-row,
+:root[data-theme="dark"] .sidebar .tag-row{background:transparent!important}
+:root[data-theme="dark"] .sidebar .collection-row .row-menu{
+  color:#fffaf2!important;border:1.5px solid #fffaf2!important;background:transparent!important;opacity:1!important}
+:root[data-theme="dark"] .sidebar .collection-empty{border:2px dashed #fffaf2!important;background:transparent!important}
+/* hover sobre o laranja: continua claro */
+:root[data-theme="dark"] .sidebar .nav-item:not(.apoie-top):hover,
+:root[data-theme="dark"] .sidebar .collection-main:hover,
+:root[data-theme="dark"] .sidebar .tag-row:hover,
+:root[data-theme="dark"] .sidebar .nav-item:not(.apoie-top):hover .nav-symbol,
+:root[data-theme="dark"] .sidebar .nav-item:not(.apoie-top):hover .count,
+:root[data-theme="dark"] .sidebar .collection-main:hover .nav-symbol,
+:root[data-theme="dark"] .sidebar .collection-main:hover .count,
+:root[data-theme="dark"] .sidebar .tag-row:hover .nav-symbol,
+:root[data-theme="dark"] .sidebar .tag-row:hover .count,
+:root[data-theme="dark"] .sidebar .tiny-add:hover,
+:root[data-theme="dark"] .sidebar .collection-row .row-menu:hover{
+  background:rgba(255,250,242,.18)!important;color:#fffaf2!important;opacity:1!important}
+/* ativo vira bloco creme: texto preto */
+:root[data-theme="dark"] .sidebar .nav-item.active:not(.apoie-top),
+:root[data-theme="dark"] .sidebar .tag-row.active,
+:root[data-theme="dark"] .sidebar .collection-row.active .collection-main,
+:root[data-theme="dark"] .sidebar .nav-item.active:not(.apoie-top) .nav-symbol,
+:root[data-theme="dark"] .sidebar .tag-row.active .nav-symbol,
+:root[data-theme="dark"] .sidebar .collection-row.active .collection-main .nav-symbol{
+  background:#f8ecdc!important;color:#171310!important;border-color:#171310!important;
+  box-shadow:3px 3px 0 rgba(23,19,16,.65)!important;opacity:1!important}
+:root[data-theme="dark"] .sidebar .nav-item.active:not(.apoie-top) .count,
+:root[data-theme="dark"] .sidebar .tag-row.active .count,
+:root[data-theme="dark"] .sidebar .collection-row.active .collection-main .count{
+  color:#9a3d06!important;background:transparent!important;box-shadow:none!important;opacity:1!important}
+:root[data-theme="dark"] .sidebar .nav-item.active:not(.apoie-top):hover,
+:root[data-theme="dark"] .sidebar .tag-row.active:hover,
+:root[data-theme="dark"] .sidebar .collection-row.active .collection-main:hover{
+  background:#fffaf2!important;color:#171310!important}
+/* divisórias claras sobre o laranja */
+:root[data-theme="dark"] .sidebar .nav-section,
+:root[data-theme="dark"] .sidebar .notes-section,
+:root[data-theme="dark"] .sidebar .sidebar-bottom,
+:root[data-theme="dark"] .sidebar .collections-section{
+  border-color:rgba(255,250,242,.5)!important}
+:root[data-theme="dark"] .sidebar :focus-visible{outline:2px solid #fffaf2!important;outline-offset:2px}
+/* blocos creme continuam com texto preto */
+:root[data-theme="dark"] .sidebar .section-label,
+:root[data-theme="dark"] .sidebar #notesHeading,
+:root[data-theme="dark"] .sidebar .apoie-top,
+:root[data-theme="dark"] .sidebar .apoie-top .apoie-label,
+:root[data-theme="dark"] .sidebar .new-note-top,
+:root[data-theme="dark"] .sidebar .new-note-top span,
+:root[data-theme="dark"] .sidebar .template-chip,
+:root[data-theme="dark"] .sidebar #sortSelect,
+:root[data-theme="dark"] .sidebar .counts-footer,
+:root[data-theme="dark"] .sidebar .version-label,
+:root[data-theme="dark"] .sidebar .active-filter,
+:root[data-theme="dark"] .sidebar .active-filter span,
+:root[data-theme="dark"] .sidebar .active-filter button,
+:root[data-theme="dark"] .sidebar .close-sidebar,
+:root[data-theme="dark"] .sidebar .logout-button,
+:root[data-theme="dark"] .sidebar .avatar{
+  background:#f8ecdc!important;color:#171310!important;opacity:1!important}
+:root[data-theme="dark"] .sidebar .note-row,
+:root[data-theme="dark"] .sidebar .note-row .note-row-title{color:#171310!important}
+:root[data-theme="dark"] .sidebar .note-row .note-row-preview,
+:root[data-theme="dark"] .sidebar .note-row .note-row-time,
+:root[data-theme="dark"] .sidebar .note-row .note-tag{color:#5c3a1e!important}
+
+/* ===== 3.7 (Jean, pediu 3 vezes): aba/menu no laranja VIVO da barra
+   de cima da captura (#f97316), NÃO o queimado #c2410c. Barra e aba
+   com o MESMO hex #f97316. Nomes soltos sobre o laranja vivo em preto
+   forte #171310 (contraste ~6,6; creme seria ~2,7). Blocos/notas creme
+   continuam preto. Breadcrumb da barra continua creme como na captura. */
+.topbar{background:#f97316!important}
+.topbar .search-trigger kbd{background:#f97316!important;color:#fffaf2!important}
+:root[data-theme="dark"] .sidebar{background:#f97316!important;background-image:none!important;color:#171310!important}
+:root[data-theme="dark"] .sidebar .wordmark,
+:root[data-theme="dark"] .sidebar .wordmark span,
+:root[data-theme="dark"] .sidebar .user-meta strong,
+:root[data-theme="dark"] .sidebar .user-meta span,
+:root[data-theme="dark"] .sidebar .tiny-add,
+:root[data-theme="dark"] .sidebar .notes-empty,
+:root[data-theme="dark"] .sidebar .collection-empty,
+:root[data-theme="dark"] .sidebar .collection-empty strong,
+:root[data-theme="dark"] .sidebar .nav-item:not(.apoie-top),
+:root[data-theme="dark"] .sidebar .collection-main,
+:root[data-theme="dark"] .sidebar .tag-row,
+:root[data-theme="dark"] .sidebar .nav-item:not(.apoie-top) .nav-symbol,
+:root[data-theme="dark"] .sidebar .collection-main .nav-symbol,
+:root[data-theme="dark"] .sidebar .tag-row .nav-symbol,
+:root[data-theme="dark"] .sidebar .nav-item:not(.apoie-top) .count,
+:root[data-theme="dark"] .sidebar .collection-main .count,
+:root[data-theme="dark"] .sidebar .tag-row .count,
+:root[data-theme="dark"] .sidebar #noteCount{
+  color:#171310!important;opacity:1!important;font-weight:800!important}
+:root[data-theme="dark"] .sidebar .wordmark span::after{color:#171310!important}
+:root[data-theme="dark"] .sidebar .collection-row .row-menu{
+  color:#171310!important;border:1.5px solid #171310!important;background:transparent!important;opacity:1!important}
+:root[data-theme="dark"] .sidebar .collection-empty{border:2px dashed #171310!important;background:transparent!important}
+:root[data-theme="dark"] .sidebar .nav-item:not(.apoie-top):hover,
+:root[data-theme="dark"] .sidebar .collection-main:hover,
+:root[data-theme="dark"] .sidebar .tag-row:hover,
+:root[data-theme="dark"] .sidebar .tiny-add:hover,
+:root[data-theme="dark"] .sidebar .collection-row .row-menu:hover{
+  background:rgba(255,250,242,.35)!important;color:#171310!important;opacity:1!important}
+:root[data-theme="dark"] .sidebar .nav-section,
+:root[data-theme="dark"] .sidebar .notes-section,
+:root[data-theme="dark"] .sidebar .sidebar-bottom,
+:root[data-theme="dark"] .sidebar .collections-section{
+  border-color:rgba(23,19,16,.45)!important}
+:root[data-theme="dark"] .sidebar :focus-visible{outline:2px solid #171310!important;outline-offset:2px}
+
+/* ===== 3.8 (Jean): nomes UNS PRETOS UNS BRANCOS sobre o laranja vivo
+   #f97316 da aba/barra. Padrao por secao, alternando descendo o menu:
+   marca BRANCA, colecoes PRETAS, Todas as notas PRETA, Mapa BRANCO,
+   organizacao/#etiquetas PRETAS, vistas BRANCAS, importar PRETO,
+   e-mail BRANCO e "Seu espaco pessoal" PRETO. Branco bem forte (900)
+   pra aparecer no laranja. Blocos/notas creme continuam texto preto;
+   item ativo continua bloco creme preto; breadcrumb branco como estava. */
+:root[data-theme="dark"] .sidebar .wordmark,
+:root[data-theme="dark"] .sidebar .wordmark span,
+:root[data-theme="dark"] .sidebar #navMap:not(.active),
+:root[data-theme="dark"] .sidebar #navMap:not(.active) .nav-symbol,
+:root[data-theme="dark"] .sidebar #navGrid:not(.active),
+:root[data-theme="dark"] .sidebar #navCalendar:not(.active),
+:root[data-theme="dark"] .sidebar #navKanban:not(.active),
+:root[data-theme="dark"] .sidebar #navGrid:not(.active) .nav-symbol,
+:root[data-theme="dark"] .sidebar #navCalendar:not(.active) .nav-symbol,
+:root[data-theme="dark"] .sidebar #navKanban:not(.active) .nav-symbol,
+:root[data-theme="dark"] .sidebar #addCollection,
+:root[data-theme="dark"] .sidebar .user-meta strong{
+  color:#ffffff!important;opacity:1!important;font-weight:900!important}
+:root[data-theme="dark"] .sidebar .wordmark span::after{color:#ffffff!important}
+:root[data-theme="dark"] .sidebar .collection-main:not(.active),
+:root[data-theme="dark"] .sidebar .collection-main:not(.active) .nav-symbol,
+:root[data-theme="dark"] .sidebar .collection-main:not(.active) .count,
+:root[data-theme="dark"] .sidebar #navAllNotes:not(.active),
+:root[data-theme="dark"] .sidebar #navAllNotes:not(.active) .nav-symbol,
+:root[data-theme="dark"] .sidebar #navAllNotes:not(.active) .count,
+:root[data-theme="dark"] .sidebar #orgList .nav-item:not(.active),
+:root[data-theme="dark"] .sidebar #orgList .nav-item:not(.active) .nav-symbol,
+:root[data-theme="dark"] .sidebar #orgList .nav-item:not(.active) .count,
+:root[data-theme="dark"] .sidebar .tag-row:not(.active),
+:root[data-theme="dark"] .sidebar .tag-row:not(.active) .nav-symbol,
+:root[data-theme="dark"] .sidebar .tag-row:not(.active) .count,
+:root[data-theme="dark"] .sidebar .import-export .nav-item:not(.active),
+:root[data-theme="dark"] .sidebar .import-export .nav-item:not(.active) .nav-symbol,
+:root[data-theme="dark"] .sidebar #sidebarAdd,
+:root[data-theme="dark"] .sidebar .notes-empty,
+:root[data-theme="dark"] .sidebar .collection-empty,
+:root[data-theme="dark"] .sidebar .collection-empty strong,
+:root[data-theme="dark"] .sidebar .user-meta span{
+  color:#171310!important;opacity:1!important;font-weight:900!important}
+/* hover mantem a cor do nome */
+:root[data-theme="dark"] .sidebar #navMap:not(.active):hover,
+:root[data-theme="dark"] .sidebar #navGrid:not(.active):hover,
+:root[data-theme="dark"] .sidebar #navCalendar:not(.active):hover,
+:root[data-theme="dark"] .sidebar #navKanban:not(.active):hover,
+:root[data-theme="dark"] .sidebar #addCollection:hover{
+  background:rgba(23,19,16,.22)!important;color:#ffffff!important;opacity:1!important}
+:root[data-theme="dark"] .sidebar .collection-main:not(.active):hover,
+:root[data-theme="dark"] .sidebar #navAllNotes:not(.active):hover,
+:root[data-theme="dark"] .sidebar #orgList .nav-item:not(.active):hover,
+:root[data-theme="dark"] .sidebar .tag-row:not(.active):hover,
+:root[data-theme="dark"] .sidebar .import-export .nav-item:not(.active):hover,
+:root[data-theme="dark"] .sidebar #sidebarAdd:hover{
+  background:rgba(255,250,242,.35)!important;color:#171310!important;opacity:1!important}
+
+/* 3.8b (captura 42009): alternar nome a nome descendo a lista solta.
+   Colecoes: 1a preta, 2a branca... Organizacao: Fixadas preta,
+   Favoritas branca, Lembretes preta, Arquivadas branca, Lixeira preta.
+   #etiquetas comecam brancas alternando. Vistas branca/preta/branca,
+   importar preto/branco/preto. Icone e contagem na cor do nome. */
+:root[data-theme="dark"] .sidebar .collection-row:nth-child(even) .collection-main:not(.active),
+:root[data-theme="dark"] .sidebar .collection-row:nth-child(even) .collection-main:not(.active) .nav-symbol,
+:root[data-theme="dark"] .sidebar .collection-row:nth-child(even) .collection-main:not(.active) .count,
+:root[data-theme="dark"] .sidebar #orgList .nav-item:nth-child(even):not(.active),
+:root[data-theme="dark"] .sidebar #orgList .nav-item:nth-child(even):not(.active) .nav-symbol,
+:root[data-theme="dark"] .sidebar #orgList .nav-item:nth-child(even):not(.active) .count,
+:root[data-theme="dark"] .sidebar .tag-row:nth-child(odd):not(.active),
+:root[data-theme="dark"] .sidebar .tag-row:nth-child(odd):not(.active) .nav-symbol,
+:root[data-theme="dark"] .sidebar .tag-row:nth-child(odd):not(.active) .count,
+:root[data-theme="dark"] .sidebar #exportAllBtn:not(.active),
+:root[data-theme="dark"] .sidebar #exportAllBtn:not(.active) .nav-symbol,
+:root[data-theme="dark"] .sidebar #downloadAppBtn:not(.active),
+:root[data-theme="dark"] .sidebar #downloadAppBtn:not(.active) .nav-symbol{
+  color:#ffffff!important;opacity:1!important;font-weight:900!important}
+:root[data-theme="dark"] .sidebar .collection-row:nth-child(odd) .collection-main:not(.active),
+:root[data-theme="dark"] .sidebar .collection-row:nth-child(odd) .collection-main:not(.active) .nav-symbol,
+:root[data-theme="dark"] .sidebar .collection-row:nth-child(odd) .collection-main:not(.active) .count,
+:root[data-theme="dark"] .sidebar #orgList .nav-item:nth-child(odd):not(.active),
+:root[data-theme="dark"] .sidebar #orgList .nav-item:nth-child(odd):not(.active) .nav-symbol,
+:root[data-theme="dark"] .sidebar #orgList .nav-item:nth-child(odd):not(.active) .count,
+:root[data-theme="dark"] .sidebar .tag-row:nth-child(even):not(.active),
+:root[data-theme="dark"] .sidebar .tag-row:nth-child(even):not(.active) .nav-symbol,
+:root[data-theme="dark"] .sidebar .tag-row:nth-child(even):not(.active) .count,
+:root[data-theme="dark"] .sidebar #navCalendar:not(.active),
+:root[data-theme="dark"] .sidebar #navCalendar:not(.active) .nav-symbol,
+:root[data-theme="dark"] .sidebar #importMdBtn:not(.active),
+:root[data-theme="dark"] .sidebar #importMdBtn:not(.active) .nav-symbol,
+:root[data-theme="dark"] .sidebar #backupBtn:not(.active),
+:root[data-theme="dark"] .sidebar #backupBtn:not(.active) .nav-symbol{
+  color:#171310!important;opacity:1!important;font-weight:900!important}
+/* botao ... da colecao acompanha a cor do nome */
+:root[data-theme="dark"] .sidebar .collection-row:nth-child(even) .row-menu{
+  color:#ffffff!important;border-color:#ffffff!important;background:transparent!important;opacity:1!important}
+:root[data-theme="dark"] .sidebar .collection-row:nth-child(odd) .row-menu{
+  color:#171310!important;border-color:#171310!important;background:transparent!important;opacity:1!important}
+/* hover mantem preto/branco de cada nome */
+:root[data-theme="dark"] .sidebar .collection-row:nth-child(even) .collection-main:not(.active):hover,
+:root[data-theme="dark"] .sidebar #orgList .nav-item:nth-child(even):not(.active):hover,
+:root[data-theme="dark"] .sidebar .tag-row:nth-child(odd):not(.active):hover,
+:root[data-theme="dark"] .sidebar #exportAllBtn:not(.active):hover{
+  background:rgba(23,19,16,.22)!important;color:#ffffff!important;opacity:1!important}
+:root[data-theme="dark"] .sidebar .collection-row:nth-child(odd) .collection-main:not(.active):hover,
+:root[data-theme="dark"] .sidebar #orgList .nav-item:nth-child(odd):not(.active):hover,
+:root[data-theme="dark"] .sidebar .tag-row:nth-child(even):not(.active):hover,
+:root[data-theme="dark"] .sidebar #navCalendar:not(.active):hover,
+:root[data-theme="dark"] .sidebar #importMdBtn:not(.active):hover,
+:root[data-theme="dark"] .sidebar #backupBtn:not(.active):hover{
+  background:rgba(255,250,242,.35)!important;color:#171310!important;opacity:1!important}
+
+/* ===== 3.8 mais animacoes (Jean) — visiveis e rapidas, sem segurar toque ===== */
+@keyframes anim-name-slide{from{transform:translateX(-16px);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes anim-block-pop{0%{transform:scale(.9) rotate(-1deg);opacity:0}70%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
+@keyframes anim-note-open{from{transform:translateY(18px) scale(.985);opacity:0}to{transform:none;opacity:1}}
+@keyframes anim-theme-spin{from{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.25)}to{transform:rotate(360deg) scale(1)}}
+@keyframes anim-chip-in{from{transform:translateY(8px) scale(.85);opacity:0}to{transform:none;opacity:1}}
+.sidebar .nav-item,.sidebar .collection-main,.sidebar .tag-row{animation:anim-name-slide .28s ease both}
+.sidebar .section-label{animation:anim-block-pop .32s ease both}
+.sidebar .note-row{animation:anim-rise .3s ease both}
+.editor{animation:anim-note-open .3s ease both}
+.note-chips button,.template-chip{animation:anim-chip-in .3s ease both}
+.theme-toggle:active span{animation:anim-theme-spin .45s ease}
+body,.main-area,.editor-view,.auth-shell,.sidebar,.topbar{transition:background-color .35s ease,color .35s ease}
+button{transition:transform .12s ease,background-color .2s ease,color .2s ease}
+button:active{transform:scale(.96)}
+.graph-node{animation:anim-node-pulse 2.2s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.toast.show{animation:anim-toast-in .25s ease both}
+@media (prefers-reduced-motion:reduce){
+  .sidebar .nav-item,.sidebar .collection-main,.sidebar .tag-row,.sidebar .section-label,
+  .sidebar .note-row,.editor,.note-chips button,.template-chip,.graph-node,.toast.show{animation:none!important}
+  body,.main-area,.editor-view,.auth-shell,.sidebar,.topbar,button{transition:none!important}
+}
