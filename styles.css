@@ -2703,40 +2703,119 @@ body::after{opacity:.38;mix-blend-mode:multiply;pointer-events:none!important}
   padding:1px 8px!important;margin:2px 0 5px 2px!important;font-size:9.5px!important;
   line-height:1.5!important;letter-spacing:.02em!important;opacity:.85}
 .sidebar .apoie-top .apoie-label{font-size:9.5px!important;font-weight:700!important}
-/* ===== 3.2 desenhar e rabiscar: botão visível + tela cheia ===== */
-.new-draw-button{display:flex;align-items:center;gap:9px;width:100%;margin:7px 0 2px;
-  padding:9px 12px;border-radius:999px;cursor:pointer;font:inherit;font-weight:800;font-size:13px;
-  background:#f8ecdc;color:#171310;border:2px solid #171310;box-shadow:3px 3px 0 rgba(23,19,16,.9);
-  transition:transform .15s ease,box-shadow .15s ease}
-.new-draw-button:hover{transform:translateY(-1px) rotate(-.4deg)}
-.new-draw-button:active{transform:translateY(2px);box-shadow:1px 1px 0 rgba(23,19,16,.9)}
-:root:not([data-theme="light"]) .new-draw-button{background:#2a211a;color:#fff6ea;border-color:#f97316;box-shadow:3px 3px 0 rgba(249,115,22,.8)}
-.empty-draw{margin-left:8px;background:#f8ecdc;color:#171310;border:2px solid #171310;box-shadow:3px 3px 0 rgba(23,19,16,.9)}
-:root:not([data-theme="light"]) .empty-draw{background:#2a211a;color:#fff6ea;border-color:#f97316}
-.editor-tools .tool-button.draw-tool{display:inline-flex;align-items:center;gap:5px;width:auto!important;
-  padding:0 12px!important;border-radius:999px!important;background:#f97316!important;color:#171310!important;
-  border:2px solid #171310!important;font-weight:900;font-size:12px;box-shadow:2px 2px 0 rgba(23,19,16,.9)}
-.editor-tools .tool-button.draw-tool:active{transform:translateY(1px);box-shadow:1px 1px 0 rgba(23,19,16,.9)}
-.tag-chip.draw-chip{background:#f97316!important;color:#171310!important;border:2px solid #171310!important;font-weight:900}
-.modal-dialog.draw-full{width:100vw!important;max-width:100vw!important;height:100dvh;max-height:100dvh!important;
-  border-radius:0!important;padding:14px 14px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
-.draw-head h2{margin:0}
-.draw-head .modal-text{margin:2px 0 0}
-.modal-dialog.draw-full .draw-canvas{flex:1;min-height:0;width:100%;height:auto;object-fit:contain;
-  background:#fffaf2;border:2.5px solid #171310;border-radius:18px;box-shadow:4px 4px 0 rgba(249,115,22,.85);touch-action:none;cursor:crosshair}
-.draw-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0}
-.draw-tools button{border:2px solid #171310;background:#f8ecdc;color:#171310;border-radius:999px;
-  padding:8px 13px;font-size:13px;font-weight:700;cursor:pointer;min-height:40px}
-.draw-tools button.on{background:#f97316;color:#171310;outline:2.5px solid #171310;outline-offset:1px}
-.draw-tools .pen-swatch{width:40px;height:40px;padding:0;border-radius:50%;flex:none}
-.draw-tools .pen-swatch.on{outline:3px solid #171310;outline-offset:2px;transform:scale(1.12)}
-.draw-size-label{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:inherit}
-.draw-size-label input[type=range]{width:110px;accent-color:#f97316}
-.draw-tools button.danger-arm{background:#c93312;color:#fffaf2}
-.draw-actions{margin-top:0}
-.draw-actions .button-primary{background:#f97316;color:#171310;border:2px solid #171310;font-weight:900}
-:root:not([data-theme="light"]) .draw-tools button{background:#2a211a;color:#fff6ea;border-color:#8a7358}
-:root:not([data-theme="light"]) .draw-tools button.on{background:#f97316;color:#171310;border-color:#171310}
-:root:not([data-theme="light"]) .modal-dialog.draw-full .draw-canvas{border-color:#f97316}
-.attachment-meta button[data-att-draw]{background:#f97316!important;color:#171310!important;border:2px solid #171310!important;font-weight:900}
-@media (prefers-reduced-motion:reduce){.new-draw-button,.draw-tools .pen-swatch{transition:none}}
+/* ===== 3.3 mais laranja do que marrom (Jean) + sem opção de desenhar.
+   Claro: branco quente, sidebar/topbar/rótulos/chips laranja, cards bege,
+   texto preto. Escuro: preto quente, painéis laranja-escuro, laranja vivo.
+   Marrom só secundário mínimo. Contrastes: preto/laranja 6,59;
+   preto/laranja-escuro 5,19; preto/laranja clarinho 14,53;
+   creme/painel escuro 13,86; laranja claro/preto quente 10,76;
+   laranja texto/branco quente 6,64. ===== */
+:root[data-theme="light"]{--bg:#fffaf2;--panel:#f8ecdc;--panel-2:#ffe3c2;--text:#171310;--muted:#5c3a1e;--subtle:#7a4a1e;--accent:#f97316;--accent-soft:#ffd9b8;--border:#171310;--border-2:#171310}
+:root:not([data-theme="light"]){--bg:#16100c;--panel:#3a2210;--panel-2:#4a2c14;--text:#fff6ea;--muted:#ffd9b8;--subtle:#ffb37a;--accent:#ff7a1a;--accent-soft:#4a2c14;--border:#b85c14;--border-2:#f97316}
+:root[data-theme="light"] .sidebar{background:#ffdfba!important;color:#171310!important;border-right:2.5px solid #171310!important}
+:root:not([data-theme="light"]) .sidebar{background:#2e1c0e!important;color:#fff6ea!important;border-right:2.5px solid #f97316!important}
+:root[data-theme="light"] .sidebar .user-meta span{color:#5c3a1e!important}
+:root:not([data-theme="light"]) .sidebar .user-meta span{color:#ffd9b8!important}
+/* topbar laranja nos dois temas, texto preto */
+:root[data-theme="light"] .topbar,:root:not([data-theme="light"]) .topbar{background:#f97316!important;color:#171310!important;border-bottom:2.5px solid #171310!important}
+.topbar .breadcrumbs,.topbar #crumbSection,.topbar #crumbTitle{color:#171310!important;font-weight:700}
+.topbar .crumb-sep{color:#171310!important}
+.topbar .search-trigger{background:#171310!important;color:#fffaf2!important;border:2px solid #171310!important;box-shadow:3px 3px 0 rgba(23,19,16,.55)!important}
+.topbar .search-trigger kbd{background:#f97316!important;color:#171310!important;border-color:#171310!important}
+.topbar .menu-toggle,.topbar .top-new{background:#fffaf2!important;color:#171310!important;border:2px solid #171310!important}
+.topbar .save-state{color:#171310!important;font-weight:700}
+.topbar .save-dot{background:#171310!important}
+/* rótulos de bloco laranja (antes pretos), coleções laranja mais forte */
+.section-label,#notesHeading,.kanban-col h3,.cal-head,.meta-label{
+  background:#f97316!important;color:#171310!important;border:2px solid #171310!important}
+:root:not([data-theme="light"]) .section-label,:root:not([data-theme="light"]) #notesHeading,
+:root:not([data-theme="light"]) .kanban-col h3,:root:not([data-theme="light"]) .cal-head,
+:root:not([data-theme="light"]) .meta-label{background:#f97316!important;color:#171310!important;border-color:#171310!important}
+.collections-section .section-label{background:#ea580c!important;color:#171310!important;border-color:#171310!important}
+/* cards: bege no claro, laranja-escuro no escuro (não marrom) */
+:root:not([data-theme="light"]) .note-row,:root:not([data-theme="light"]) .note-line,
+:root:not([data-theme="light"]) .kanban-row,:root:not([data-theme="light"]) .link-card,
+:root:not([data-theme="light"]) .attachment,:root:not([data-theme="light"]) .modal-dialog,
+:root:not([data-theme="light"]) .search-dialog,:root:not([data-theme="light"]) .kanban-col,
+:root:not([data-theme="light"]) .cal-day,:root:not([data-theme="light"]) .graph-canvas,
+:root:not([data-theme="light"]) .backlink-item,:root:not([data-theme="light"]) .template-chip,
+:root:not([data-theme="light"]) .counts-footer,:root:not([data-theme="light"]) .version-label,
+:root:not([data-theme="light"]) .public-note,:root:not([data-theme="light"]) .verify-box{
+  background:#3a2210!important;color:#fff6ea!important;border:1.5px solid #b85c14!important;
+  box-shadow:3px 3px 0 rgba(249,115,22,.45)!important}
+:root:not([data-theme="light"]) .note-row.selected,:root:not([data-theme="light"]) .note-line.selected,
+:root:not([data-theme="light"]) .nav-item.active,:root:not([data-theme="light"]) .tag-row.active,
+:root:not([data-theme="light"]) .collection-row.active .collection-main{
+  background:#f97316!important;color:#171310!important;border-color:#171310!important;box-shadow:3px 3px 0 rgba(249,115,22,.6)!important}
+:root[data-theme="light"] .note-row.selected,:root[data-theme="light"] .note-line.selected,
+:root[data-theme="light"] .nav-item.active,:root[data-theme="light"] .tag-row.active,
+:root[data-theme="light"] .collection-row.active .collection-main{
+  background:#ffb37a!important;color:#171310!important;border-color:#171310!important;box-shadow:3px 3px 0 #ea580c!important}
+/* nav/linhas do menu sobre sidebar laranja */
+:root[data-theme="light"] .sidebar .nav-item,:root[data-theme="light"] .sidebar .tag-row,
+:root[data-theme="light"] .sidebar .collection-main{color:#171310!important}
+:root:not([data-theme="light"]) .sidebar .nav-item,:root:not([data-theme="light"]) .sidebar .tag-row,
+:root:not([data-theme="light"]) .sidebar .collection-main{color:#fff6ea!important}
+:root[data-theme="light"] .sidebar .nav-item:hover,:root[data-theme="light"] .sidebar .tag-row:hover{background:#ffd9b8!important;color:#171310!important}
+:root:not([data-theme="light"]) .sidebar .nav-item:hover,:root:not([data-theme="light"]) .sidebar .tag-row:hover{background:#4a2c14!important;color:#fff6ea!important}
+.count,#noteCount{color:#9a3d06!important}
+:root:not([data-theme="light"]) .count,:root:not([data-theme="light"]) #noteCount{color:#ffb37a!important}
+:root[data-theme="light"] .sidebar .count,:root[data-theme="light"] .sidebar #noteCount{color:#9a3d06!important}
+.eyebrow{color:#9a3d06!important}
+:root:not([data-theme="light"]) .eyebrow{color:#ffb37a!important}
+/* chips laranja clarinho / laranja-escuro, coleção laranja vivo */
+:root[data-theme="light"] .chip,:root[data-theme="light"] .tag-chip:not([data-color-chip]),
+:root[data-theme="light"] .note-chips .chip,:root[data-theme="light"] .active-filter,
+:root[data-theme="light"] .download-chip{background:#ffd9b8!important;color:#171310!important;border:1.5px solid #171310!important}
+:root:not([data-theme="light"]) .chip,:root:not([data-theme="light"]) .tag-chip:not([data-color-chip]),
+:root:not([data-theme="light"]) .note-chips .chip,:root:not([data-theme="light"]) .active-filter,
+:root:not([data-theme="light"]) .download-chip{background:#4a2c14!important;color:#fff6ea!important;border:1.5px solid #f97316!important}
+.download-chip{background:#f97316!important;color:#171310!important;border-color:#171310!important;font-weight:800}
+/* botões/ícones laranja */
+:root[data-theme="light"] .icon-button,:root[data-theme="light"] .tool-button,
+:root[data-theme="light"] .editor-tools .tool-button,:root[data-theme="light"] .theme-toggle,
+:root[data-theme="light"] .logout-button,:root[data-theme="light"] .close-sidebar,
+:root[data-theme="light"] .fit-button,:root[data-theme="light"] .empty-icon{
+  background:#ffd9b8!important;color:#171310!important;border:2px solid #171310!important}
+:root:not([data-theme="light"]) .icon-button,:root:not([data-theme="light"]) .tool-button,
+:root:not([data-theme="light"]) .editor-tools .tool-button,:root:not([data-theme="light"]) .theme-toggle,
+:root:not([data-theme="light"]) .logout-button,:root:not([data-theme="light"]) .close-sidebar,
+:root:not([data-theme="light"]) .fit-button,:root:not([data-theme="light"]) .empty-icon{
+  background:#4a2c14!important;color:#fff6ea!important;border:1.5px solid #f97316!important}
+.tool-button.on,.tool-button.sliding-active{background:#f97316!important;color:#171310!important}
+.btn:not(.primary):not(.danger){background:#ffd9b8!important;color:#171310!important;border:2px solid #171310!important}
+:root:not([data-theme="light"]) .btn:not(.primary):not(.danger){background:#4a2c14!important;color:#fff6ea!important;border-color:#f97316!important}
+.sidebar .apoie-top{background:transparent!important;color:#9a3d06!important;border:1.5px solid #ea580c!important}
+:root:not([data-theme="light"]) .sidebar .apoie-top{color:#ffb37a!important;border-color:#f97316!important}
+/* entrada/auth laranja */
+:root[data-theme="light"] .auth-art{background:#ffdfba!important;border:2.5px solid #171310!important;box-shadow:8px 8px 0 #f97316!important}
+:root:not([data-theme="light"]) .auth-art{background:#3a2210!important;border:1.5px solid #f97316!important;box-shadow:8px 8px 0 rgba(249,115,22,.65)!important}
+:root:not([data-theme="light"]) .auth-shell{background:#16100c!important}
+:root:not([data-theme="light"]) .auth-panel input,:root:not([data-theme="light"]) .modal-dialog input,
+:root:not([data-theme="light"]) .modal-dialog textarea,:root:not([data-theme="light"]) .modal-dialog select,
+:root:not([data-theme="light"]) .sidebar select,:root:not([data-theme="light"]) .graph-controls select{
+  background:#241610!important;color:#fff6ea!important;border:1.5px solid #f97316!important}
+:root[data-theme="light"] .auth-panel input,:root[data-theme="light"] .modal-dialog input,
+:root[data-theme="light"] .modal-dialog textarea,:root[data-theme="light"] .modal-dialog select{
+  border-color:#171310!important}
+::placeholder{color:#7a4a1e!important;opacity:1}
+:root:not([data-theme="light"]) ::placeholder{color:#ffb37a!important;opacity:1}
+/* toast/mapa/lembrete laranja */
+.toast{background:#f97316!important;color:#171310!important;border:2px solid #171310!important;font-weight:700}
+.reminder-banner{background:#ffd9b8!important;color:#171310!important;border:2px solid #ea580c!important}
+:root:not([data-theme="light"]) .reminder-banner{background:#4a2c14!important;color:#fff6ea!important;border-color:#f97316!important}
+.graph-edge{stroke:#ea580c!important}
+:root:not([data-theme="light"]) .graph-edge{stroke:#ffb37a!important}
+:root:not([data-theme="light"]) body{background-color:#16100c!important;
+  background-image:repeating-linear-gradient(0deg,rgba(255,246,234,.025) 0 1px,transparent 1px 5px),radial-gradient(ellipse 90% 50% at 50% -10%,rgba(249,115,22,.22),transparent 60%)!important}
+@media (prefers-reduced-motion:reduce){.new-note-top{transition:none}}
+
+/* 3.3 aviso rápido: pequeno, abaixo da topbar, some logo, toque dispensa */
+.toast{top:calc(env(safe-area-inset-top,0px) + 64px)!important;bottom:auto!important;
+  padding:6px 12px!important;font-size:12px!important;line-height:1.35!important;
+  max-width:min(78vw,340px)!important;transition:opacity .12s ease,transform .12s ease!important;
+  pointer-events:none!important;cursor:pointer}
+.toast.show{pointer-events:auto!important}
+@media(max-width:760px){.toast{top:calc(env(safe-area-inset-top,0px) + 58px)!important}}
+/* ações sem espera: linhas sem cascata lenta */
+.note-row,.note-line,.kanban-row{animation-duration:.14s!important;animation-delay:0s!important}

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#fffaf2">
+  <meta name="theme-color" content="#f97316">
   <meta name="description" content="Entrelinhas — notas em Markdown com coleções, etiquetas e mapa de ideias. Grátis, com a sua conta.">
   <title>Entrelinhas — seu espaço de ideias</title>
   <meta property="og:title" content="Entrelinhas — seu espaço de ideias">
@@ -58,7 +58,6 @@
       <div class="sidebar-scroll" id="sidebarScroll">
         <button class="nav-item apoie-item apoie-top" id="apoieBtn"><span class="apoie-label">Apoie o projeto</span></button>
         <button id="newNote" class="new-note-button new-note-top"><span class="plus">＋</span><span>Nova nota</span><kbd>⌘ N</kbd></button>
-        <button id="newDrawNote" class="new-draw-button"><span aria-hidden="true">✎</span><span>Nova nota desenhada</span></button>
         <div class="notes-section"><div class="section-heading"><p class="section-label" id="notesHeading">TODAS AS NOTAS</p><select id="sortSelect" aria-label="Ordenar notas"><option value="recent">Recentes</option><option value="old">Antigas</option><option value="title">Título</option><option value="manual">Manual</option></select><button id="sidebarAdd" class="tiny-add" aria-label="Criar nota">＋</button></div>
           <div id="activeFilter" class="active-filter" hidden></div>
           <div id="noteList" class="note-list"></div>
@@ -94,7 +93,7 @@
       </div>
       <div class="sidebar-bottom">
         <div class="counts-footer" id="countsFooter">0 notas</div>
-        <div class="version-label">entrelinhas 3.2</div>
+        <div class="version-label">entrelinhas 3.3</div>
         <div class="user-row"><div class="avatar" id="userAvatar">e</div><div class="user-meta"><strong id="userEmail">conta</strong><span>Seu espaço pessoal</span></div>
           <button class="theme-toggle mini" type="button" data-theme-toggle aria-label="Alternar tema"></button>
           <button id="logout" class="icon-button logout-button" aria-label="Sair" title="Sair">↗</button></div>
@@ -119,7 +118,6 @@
           <div class="empty-icon">✳</div><p class="eyebrow">UM COMEÇO TRANQUILO</p>
           <h1>O que está na sua cabeça?</h1><p>Crie uma nota e deixe as ideias encontrarem seu caminho.</p>
           <button id="emptyCreate" class="button button-primary">Escrever uma nota <span>→</span></button>
-          <button id="emptyDraw" class="button empty-draw">✎ Desenhar e rabiscar</button>
           <div class="empty-hint">Dica: conecte ideias com <code>[[nome da nota]]</code> e organize com <code>#etiquetas</code></div>
         </div>
         <article id="editor" class="editor" hidden>
