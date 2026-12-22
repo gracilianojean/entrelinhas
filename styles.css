@@ -655,3 +655,57 @@ body{background:var(--bg);color:var(--text)}
 .auth-panel input{background:var(--panel);border-color:var(--border-2);color:var(--text)}
 body::after{opacity:.10}
 :root:not([data-theme="light"]) body::after{opacity:.09}
+
+/* ===== 1.5 leitura Xiaomi de verdade: sépia rico + grão FORTE + rodapé seguro =====
+   Claro: fundo #E7D9B8 · painel #F3E8CC · painel-2 #EDDCB4 · bordas #CBB483/#A98F5C
+   texto #33291A · secundário #5F5138 · discreto #6E5F45 · argila #C75B39/#B3552F
+   Escuro: fundo #1E1913 · painel #282118 · painel-2 #332A1E · bordas #4A3D2A/#6B573A
+   texto #F3E8D2 · secundário #D3BE97 · argila clara #E08A67 */
+:root[data-theme="light"]{
+  --bg:#e7d9b8;--panel:#f3e8cc;--panel-2:#eddcb4;--border:#cbb483;--border-2:#a98f5c;
+  --text:#33291a;--muted:#5f5138;--subtle:#6e5f45;--accent:#b3552f;--accent-soft:#f0d3b8;
+  --danger:#9c3a2b;--hand-red:#9c3a2b;
+}
+:root:not([data-theme="light"]){
+  --bg:#1e1913;--panel:#282118;--panel-2:#332a1e;--border:#4a3d2a;--border-2:#6b573a;
+  --text:#f3e8d2;--muted:#d3be97;--subtle:#b39d76;--accent:#e08a67;--accent-soft:#453322;
+  --danger:#f0a08e;--hand-red:#eda3ad;
+}
+body{background:var(--bg);color:var(--text)}
+.auth-shell{background:var(--bg)}
+.sidebar,.main-area{background:var(--panel)}
+.auth-panel input{background:var(--panel);border-color:var(--border-2);color:var(--text)}
+/* Grão grosso e bem visível, textura de papel do modo leitura */
+body::after{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.26;mix-blend-mode:multiply}
+:root:not([data-theme="light"]) body::after{opacity:.24;mix-blend-mode:overlay}
+/* Argila visível: rótulo NOTA, ícones, bordas */
+.meta-label{color:#c75b39;font-weight:700}
+:root:not([data-theme="light"]) .meta-label{color:#e08a67}
+.editor-meta{color:var(--muted);border-bottom:1.5px solid var(--border);padding-bottom:8px}
+.tool-button{color:#8a5a3b}
+:root:not([data-theme="light"]) .tool-button{color:var(--muted)}
+.tool-button.on,.tool-button.sliding-active{background:var(--accent-soft);color:var(--accent)}
+.title-input{color:var(--text)}
+.title-input::placeholder{color:#8a7350;opacity:1}
+:root:not([data-theme="light"]) .title-input::placeholder{color:#b39d76}
+.content-input{color:var(--text)}
+.content-input::placeholder{color:#7d6a4a;opacity:1}
+:root:not([data-theme="light"]) .content-input::placeholder{color:#b39d76}
+.editor-foot{border-top:1.5px solid var(--border);color:var(--muted)}
+/* Rodapé acima dos botões do Android: safe-area + respiro, contagens inteiras */
+.app-shell{min-height:100dvh}
+.editor{padding-bottom:calc(26px + env(safe-area-inset-bottom,0px))}
+.editor-foot{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));
+  flex-wrap:wrap;gap:4px 14px}
+#countLabel{white-space:nowrap;font-weight:600;color:var(--text)}
+.sidebar-bottom{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+.board-view,.graph-view{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+.auth-shell{padding-bottom:env(safe-area-inset-bottom,0px)}
+.version-label{font:10px var(--mono);letter-spacing:.08em;color:var(--accent);
+  padding:2px 4px 8px;font-weight:700}
+@media(max-width:760px){
+  .editor{padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+  .editor-foot{font-size:11px}
+}
