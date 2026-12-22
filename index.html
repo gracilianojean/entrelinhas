@@ -87,7 +87,7 @@
 
 
         <div class="nav-section"><p class="section-label">VISTAS</p>
-          <button class="nav-item" id="navGrid"><span class="nav-symbol">▦</span> Grade de cartões</button>
+          <button class="nav-item" id="navGrid"><span class="nav-symbol">▦</span> Notas em linhas</button>
           <button class="nav-item" id="navCalendar"><span class="nav-symbol">▤</span> Calendário</button>
           <button class="nav-item" id="navKanban"><span class="nav-symbol">▥</span> Kanban</button>
         </div>
@@ -108,7 +108,7 @@
       </div>
       <div class="sidebar-bottom">
         <div class="counts-footer" id="countsFooter">0 notas, 0 pastas</div>
-        <div class="version-label">entrelinhas 1.8</div>
+        <div class="version-label">entrelinhas 1.9</div>
         <div class="user-row"><div class="avatar" id="userAvatar">e</div><div class="user-meta"><strong id="userEmail">conta</strong><span>Seu espaço pessoal</span></div>
           <button class="theme-toggle mini" type="button" data-theme-toggle aria-label="Alternar tema"></button>
           <button id="logout" class="icon-button logout-button" aria-label="Sair" title="Sair">↗</button></div>
@@ -156,8 +156,8 @@
       </section>
 
       <section id="gridView" class="board-view" hidden>
-        <div class="graph-heading"><div><p class="eyebrow">SUAS NOTAS</p><h1>Grade de cartões</h1><p>Arraste um cartão para reordenar (no celular, segure e arraste).</p></div></div>
-        <div id="cardGrid" class="card-grid"></div>
+        <div class="graph-heading"><div><p class="eyebrow">SUAS NOTAS</p><h1>Notas em linhas</h1><p>Arraste uma linha para reordenar (no celular, segure e arraste).</p></div></div>
+        <div id="cardGrid" class="note-lines"></div>
       </section>
       <section id="calendarView" class="board-view" hidden>
         <div class="graph-heading"><div><p class="eyebrow">PRAZOS E LEMBRETES</p><h1 id="calendarTitle">Calendário</h1></div>
@@ -167,7 +167,7 @@
         <div id="calendarGrid" class="calendar-grid"></div>
       </section>
       <section id="kanbanView" class="board-view" hidden>
-        <div class="graph-heading"><div><p class="eyebrow">POR STATUS</p><h1>Kanban</h1><p>Arraste o cartão entre colunas ou toque nele para abrir.</p></div></div>
+        <div class="graph-heading"><div><p class="eyebrow">POR STATUS</p><h1>Kanban</h1><p>Arraste a linha entre colunas ou toque nela para abrir.</p></div></div>
         <div id="kanbanBoard" class="kanban-board"></div>
       </section>
 
