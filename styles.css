@@ -3721,3 +3721,109 @@ html body .sidebar #addCollection,html body .sidebar #sidebarAdd{
    saiu do editor pra junto do toast). Visual igual ao pedido. ===== */
 #authView,#publicView,.sidebar,.main-area,.app-splash,.overlay,.toast,.focus-exit{
   filter:contrast(1.2)}
+
+
+/* ===== 3.16 (Jean): TODOS os cards BRANCOS puros #ffffff, texto preto.
+   Sidebar/topbar continuam laranja vivo; ativo laranja clarinho;
+   Nova nota e botoes primarios continuam laranja (acao principal).
+   Amostras de cor/marca-texto e capa colorida da nota mantem a cor
+   que identificam. Branco puro nao muda com o contraste 1.2. ===== */
+html body .sidebar .nav-item,html body .sidebar .tag-row,
+html body .sidebar .collection-row,html body .sidebar .collection-empty,
+html body .sidebar .template-chip,html body .sidebar .tiny-add,
+html body .sidebar .user-row,html body .sidebar .note-row,
+html body .sidebar .section-label,html body .sidebar .counts-footer,
+html body .sidebar .version-label,html body .sidebar .active-filter,
+html body .sidebar #sortSelect,html body .sidebar .close-sidebar,
+html body .sidebar .logout-button,html body .sidebar .avatar,
+html body .sidebar .row-menu,html body .sidebar .row-x,
+html body .sidebar .notes-empty,html body .sidebar #addCollection,
+html body .sidebar #sidebarAdd,html body .apoie-top,
+html body .note-line,html body .kanban-col,html body .kanban-row,
+html body .cal-day,html body .cal-head,html body .cal-note,
+html body .backlink-item,html body .link-card,html body .attachment,
+html body .props-box,html body .locked-box,html body .verify-box,
+html body .auth-panel,html body .auth-art,html body .art-note,
+html body .public-note,html body .modal-dialog,html body .search-dialog,
+html body .search-result,html body .slash-menu,html body .menu-list button,
+html body .toast,html body .reminder-banner,html body .meta-label,
+html body .note-chips button,html body .tag-chip,html body .collection-chip,
+html body .reminder-chip,html body .tool-button,html body .icon-button,
+html body .fit-button,html body .graph-controls select,
+html body .graph-legend,html body .graph-empty,html body .graph-canvas,
+html body .empty-hint,html body .empty-icon,html body .download-chip,
+html body .pix-box,html body .pix-key,html body .btn:not(.primary),
+html body .search-trigger,html body .topbar .menu-toggle,
+html body .topbar .top-new,html body .editor,html body .tag-suggest,
+html body .focus-exit,html body .version-row,html body .field input,
+html body .field select,html body .field textarea,
+html body .auth-panel input,html body .search-field,
+html body .markdown-preview code,html body .markdown-preview pre,
+html body .markdown-preview th,html body .markdown-preview td,
+html body .markdown-preview blockquote{
+  background:#ffffff!important;background-color:#ffffff!important;
+  background-image:none!important;color:#171310!important;
+  -webkit-text-fill-color:#171310!important;opacity:1!important}
+html body .sidebar .nav-item *,html body .sidebar .tag-row *,
+html body .sidebar .collection-row *,html body .sidebar .note-row *,
+html body .sidebar .section-label *,html body .sidebar .user-row *,
+html body .note-line *,html body .kanban-row *,html body .cal-note *,
+html body .backlink-item *,html body .link-card *,html body .attachment *,
+html body .modal-dialog *,html body .search-dialog *,html body .slash-menu *,
+html body .menu-list button *,html body .toast *,html body .meta-label *,
+html body .note-chips button *,html body .tag-chip *,
+html body .collection-chip *,html body .tool-button *,
+html body .graph-legend *,html body .auth-panel *,html body .public-note *,
+html body .props-box *,html body .verify-box *,html body .pix-box *{
+  color:#171310!important;-webkit-text-fill-color:#171310!important;opacity:1!important}
+/* hover continua branco puro (sombra/movimento mostram o toque) */
+html body .sidebar .nav-item:hover,html body .sidebar .tag-row:hover,
+html body .sidebar .collection-row:hover,html body .sidebar .note-row:hover,
+html body .sidebar .template-chip:hover,html body .note-line:hover,
+html body .kanban-row:hover,html body .cal-note:hover,
+html body .backlink-item:hover,html body .link-card:hover,
+html body .search-result:hover,html body .slash-menu button:hover,
+html body .menu-list button:hover,html body .tool-button:hover,
+html body .icon-button:hover,html body .fit-button:hover,
+html body .btn:not(.primary):hover,html body .download-chip:hover,
+html body .search-trigger:hover,html body .tag-chip:hover{
+  background:#ffffff!important;background-color:#ffffff!important;
+  color:#171310!important;-webkit-text-fill-color:#171310!important}
+/* ativo/selecionado: laranja clarinho distinto, texto preto */
+html body .sidebar .nav-item.active,html body .sidebar .tag-row.active,
+html body .sidebar .collection-row.active,html body .sidebar .note-row.selected,
+html body .note-line.selected,html body .search-result.active,
+html body .slash-menu button.on,html body .tool-button.on,
+html body .tool-button.sliding-active,html body .cal-day.today,
+html body .graph-controls .fit-button.on,html body #mapLinkMode.on{
+  background:#ffd9b8!important;background-color:#ffd9b8!important;
+  color:#171310!important;-webkit-text-fill-color:#171310!important;
+  border:2.5px solid #171310!important}
+html body .sidebar .nav-item.active *,html body .sidebar .tag-row.active *,
+html body .sidebar .collection-row.active *,html body .sidebar .note-row.selected *,
+html body .note-line.selected *,html body .search-result.active *{
+  color:#171310!important;-webkit-text-fill-color:#171310!important}
+/* colecao: card branco unico, botao interno branco */
+html body .sidebar .collection-row .collection-main{
+  background:transparent!important;background-color:transparent!important;
+  border:0!important;box-shadow:none!important}
+html body .sidebar .collection-row.active .collection-main{
+  background:transparent!important;background-color:transparent!important}
+/* editor/nota por dentro branco; titulo e texto transparentes sobre ele */
+html body .title-input,html body .content-input,html body .markdown-preview{
+  background:transparent!important;color:#171310!important;
+  -webkit-text-fill-color:#171310!important}
+/* mapa: nos brancos, texto preto; selecionado laranja clarinho */
+html body .graph-node circle{fill:#ffffff!important;stroke:#171310!important}
+html body .graph-node:hover circle{fill:#ffffff!important}
+html body .graph-node.is-selected circle{fill:#ffd9b8!important;stroke:#171310!important}
+html body .graph-node text{fill:#171310!important}
+/* excecoes que identificam cor/perigo/manuscrita */
+html body .btn.danger,html body .danger-tool{color:#b91c1c!important;-webkit-text-fill-color:#b91c1c!important}
+html body .head-phrase,html body .hand-note{color:var(--hand-red)!important;-webkit-text-fill-color:var(--hand-red)!important}
+html body .sidebar .new-note-top,html body .button-primary,html body .btn.primary{
+  background:#f97316!important;background-color:#f97316!important;
+  color:#171310!important;-webkit-text-fill-color:#171310!important}
+html body .sidebar .new-note-top *,html body .button-primary *,html body .btn.primary *{
+  color:#171310!important;-webkit-text-fill-color:#171310!important}
+html body .topbar,html body .sidebar{background-color:#f97316!important}
