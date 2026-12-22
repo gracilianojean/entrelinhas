@@ -1184,3 +1184,115 @@ body,.main-area,.auth-shell,.sidebar,.graph-canvas{background-image:none!importa
 /* 2.1 granulado forte em tudo (Jean: "encha de granulado") */
 body::after{opacity:.38;mix-blend-mode:multiply;pointer-events:none!important}
 :root:not([data-theme="light"]) body::after{opacity:.34;mix-blend-mode:overlay;pointer-events:none!important}
+
+/* 2.2 cores da ref. do Jean: amarelo manteiga pálido, marrom-preto,
+   cartões creme-amarelo, texto preto, pílulas escuras/creme.
+   Substitui laranja. Mantém 2.1: serifada/manuscrita, sem pontilhado,
+   notas tamanho pasta, granulado forte, bordas/animações, pressionar. */
+:root[data-theme="light"]{
+  --bg:#f6e7a1;--panel:#fff6c9;--panel-2:#fbeeae;--border:#211a12;--border-2:#211a12;
+  --text:#211a12;--muted:#4d4230;--subtle:#63553c;--accent:#5c4320;--accent-soft:#f3df8e;
+  --danger:#a61c1c;--hand-red:#8a3324;--salve-yellow:#f9e79a;--salve-purple:#241d16;--ink:#211a12;
+  --olive:#241d16;--terra:#3a2c1c;--mustard:#f9e79a;--sage:#efe0a0;--beige:#fbeeae;
+}
+:root:not([data-theme="light"]){
+  --bg:#1d1710;--panel:#2e241a;--panel-2:#3a2c1e;--border:#0f0b07;--border-2:#0f0b07;
+  --text:#fff6c9;--muted:#e8d9a8;--subtle:#cdbb85;--accent:#f6e7a1;--accent-soft:#45351f;
+  --danger:#ffb4a2;--hand-red:#ffb4a2;--salve-yellow:#f9e79a;--salve-purple:#f6e7a1;--ink:#0f0b07;
+  --olive:#f6e7a1;--terra:#f9e79a;--mustard:#f9e79a;--sage:#e8d9a8;--beige:#fbeeae;
+}
+/* Painéis marrom-preto + cartões creme-amarelo */
+.sidebar{background:#241d16;color:#fff6c9}
+.sidebar .wordmark,.sidebar .user-meta strong{color:#fff6c9}
+.sidebar .user-meta span,.sidebar .counts-footer,.sidebar .version-label,
+.sidebar .notes-empty,.sidebar .fcount,.sidebar .count{color:#e8d9a8}
+.sidebar .nav-item,.sidebar .tree-row,.sidebar .tag-row{color:#fff6c9}
+.sidebar .nav-item:hover,.sidebar .tree-row:hover,.sidebar .tag-row:hover,
+.sidebar .tree-row.active,.sidebar .tag-row.active{background:#3a2c1c;color:#fff6c9}
+.sidebar .nav-item.active{background:#fff6c9;color:#211a12}
+.sidebar .icon-button,.sidebar .tiny-add,.sidebar .folder-toolbar button{color:#fff6c9}
+.sidebar .icon-button:hover,.sidebar .folder-toolbar button:hover{background:#3a2c1c;color:#fff6c9}
+.sidebar .avatar{background:#f9e79a;color:#211a12}
+.sidebar .new-note-button{background:#fff6c9;color:#211a12}
+.sidebar .new-note-button:hover{background:#f9e79a;color:#211a12}
+.topbar{background:#241d16;color:#fff6c9}
+:root:not([data-theme="light"]) .topbar{background:#241d16;color:#fff6c9}
+.topbar .breadcrumbs,.topbar .breadcrumbs span:last-child,.topbar .save-state{color:#fff6c9}
+.topbar .search-trigger,.topbar .theme-toggle,.topbar .menu-toggle,.topbar .top-new{
+  background:#fff6c9;color:#211a12}
+.topbar .search-trigger kbd,.topbar kbd{background:#fbeeae;color:#211a12;border-color:#211a12}
+.auth-art{background:#241d16}
+.art-note{background:#fff6c9;color:#211a12}
+.art-quote{color:#211a12}.art-caption{color:#4d4230}
+.button-primary{background:#241d16;color:#fff6c9}
+.button-primary:hover{background:#3a2c1c;color:#fff6c9}
+:root:not([data-theme="light"]) .button-primary,
+:root:not([data-theme="light"]) .new-note-button{background:#f9e79a;color:#211a12}
+:root:not([data-theme="light"]) .button-primary:hover,
+:root:not([data-theme="light"]) .new-note-button:hover{background:#fff6c9;color:#211a12}
+.meta-label{background:#241d16;color:#fff6c9}
+:root:not([data-theme="light"]) .meta-label{background:#f9e79a;color:#211a12}
+.open-bar{background:#241d16;color:#fff6c9}
+:root:not([data-theme="light"]) .open-bar{background:#f9e79a;color:#211a12}
+.note-row:nth-child(even) .note-row-open::before,.note-line:nth-child(even)::before{
+  background:#241d16;color:#fff6c9}
+:root:not([data-theme="light"]) .note-row:nth-child(even) .note-row-open::before,
+:root:not([data-theme="light"]) .note-line:nth-child(even)::before{background:#f6e7a1;color:#211a12}
+.note-row:nth-child(even) .note-cover,.note-line:nth-child(even) .note-cover{
+  background:var(--note-color,var(--sage));color:#211a12}
+.auth-copy h1 em,.empty-state h1 em{color:#5c4320}
+:root:not([data-theme="light"]) .auth-copy h1 em,
+:root:not([data-theme="light"]) .empty-state h1 em{color:#f9e79a}
+/* 2.2: rótulos dos blocos legíveis (Jean: fontes nos blocos amarelos ruins)
+   — sans forte maiúscula, texto escuro; manuscrita só anotações pequenas */
+.section-label,#notesHeading{
+  font-family:var(--display);font-weight:700;font-size:12.5px;line-height:1.25;
+  letter-spacing:.09em;text-transform:uppercase;color:#211a12;background:#f9e79a}
+.kanban-col h3,.cal-head{
+  font-family:var(--display);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+:root[data-theme="light"] .kanban-col h3,:root[data-theme="light"] .cal-head{color:#211a12}
+:root:not([data-theme="light"]) .kanban-col h3,:root:not([data-theme="light"]) .cal-head{color:#fff6c9}
+
+/* 2.2: sem enumerar notas (Jean) — sem bloco de número, só inicial/capa */
+.note-row-open::before,.note-line::before{content:none!important;display:none!important}
+.note-row-open{grid-template-columns:28px minmax(0,1fr)}
+.note-line{grid-template-columns:28px minmax(0,1fr)}
+
+/* 2.2: diálogos/opções acima de tudo (Jean: apagar aparecia atrás da nota)
+   — overlay acima do menu (960), granulado (900) e topbar (800) */
+.overlay,.modal-overlay,.search-overlay{position:fixed;inset:0;z-index:2000}
+.modal-dialog,.search-dialog{position:relative;z-index:2001}
+.slash-menu{z-index:1500}
+.toast{z-index:3000}
+
+/* 2.2: primeira barra igual às outras (Jean) — pílula creme, borda grossa,
+   sombra dura, ícones grandes; deslizável com animação sob o dedo */
+.folder-toolbar{
+  display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none;
+  background:#fff6c9;color:#211a12;border:2.5px solid #211a12;border-radius:999px;
+  box-shadow:4px 4px 0 #0f0b07;padding:6px;margin:2px 4px 12px;
+  touch-action:pan-y;user-select:none;-webkit-user-select:none;
+  animation:salve-pop .45s cubic-bezier(.2,1.4,.4,1) both}
+.folder-toolbar::-webkit-scrollbar{display:none}
+.folder-toolbar button{
+  flex:1 0 40px;min-height:42px;border:2px solid transparent;background:transparent;
+  color:#211a12;border-radius:999px;font-size:19px;font-weight:700;line-height:1;
+  display:grid;place-items:center;cursor:pointer;
+  transition:transform .18s cubic-bezier(.2,1.6,.4,1),background .15s,color .15s,box-shadow .15s;
+  animation:toolbar-icon-in .4s cubic-bezier(.2,1.5,.4,1) both}
+.folder-toolbar button:nth-child(2){animation-delay:.05s}
+.folder-toolbar button:nth-child(3){animation-delay:.1s}
+.folder-toolbar button:nth-child(4){animation-delay:.15s}
+.folder-toolbar button:nth-child(5){animation-delay:.2s}
+.folder-toolbar button:nth-child(6){animation-delay:.25s}
+@keyframes toolbar-icon-in{from{opacity:0;transform:translateY(8px) scale(.7)}to{opacity:1;transform:none}}
+.folder-toolbar button:hover{background:#f9e79a;color:#211a12;transform:translateY(-2px) rotate(-2deg)}
+.folder-toolbar button.sliding-active,.folder-toolbar button:active{
+  background:#241d16;color:#fff6c9;border-color:#211a12;
+  transform:scale(1.18) rotate(-3deg);box-shadow:3px 3px 0 #0f0b07}
+.editor-tools .tool-button.sliding-active,.note-chips .chip.sliding-active{
+  background:#241d16;color:#fff6c9;transform:scale(1.15) rotate(-2deg);
+  transition:transform .18s cubic-bezier(.2,1.6,.4,1),background .15s,color .15s}
+:root:not([data-theme="light"]) .editor-tools .tool-button.sliding-active,
+:root:not([data-theme="light"]) .note-chips .chip.sliding-active{background:#f9e79a;color:#211a12}
+@media(prefers-reduced-motion:reduce){.folder-toolbar,.folder-toolbar button{animation:none!important}}
