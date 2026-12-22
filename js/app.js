@@ -67,7 +67,7 @@ function menuBox(title, items) { // items: [{label, danger, fn}]
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
   localStorage.setItem('entrelinhas-theme', theme);
-  document.querySelector('meta[name=theme-color]').content = theme === 'light' ? '#efe6d0' : '#211d18';
+  document.querySelector('meta[name=theme-color]').content = theme === 'light' ? '#ead9b8' : '#2b1a12';
   $$('[data-theme-toggle]').forEach(b => {
     b.innerHTML = theme === 'light'
       ? '<svg class="theme-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.5 15.4A8.5 8.5 0 0 1 8.6 3.5 8.6 8.6 0 1 0 20.5 15.4Z"/></svg><span class="theme-label">Modo escuro</span>'
@@ -319,12 +319,13 @@ function noteThumb(n) {
 }
 function renderNoteList() {
   const list = filteredNotes();
-  $('#noteList').innerHTML = list.length ? list.map(n => `
-    <div class="note-row ${n.id === state.selectedId ? 'selected' : ''}" ${n.color ? `style="background:${X.colorById(n.color).bg}"` : ''}>
+  $('#noteList').innerHTML = list.length ? list.map((n, i) => `
+    <div class="note-row ${n.color ? '' : 'bento-' + (i % 6)} ${n.id === state.selectedId ? 'selected' : ''}" ${n.color ? `style="background:${X.colorById(n.color).bg}"` : ''}>
       <button class="note-row-open" data-note="${n.id}">
         ${noteThumb(n) || '<span class="note-bullet"></span>'}
         <span class="note-row-main"><span class="note-row-title">${n.pinned ? '<span class="pin">⚑</span> ' : ''}${n.locked ? '⚿ ' : ''}${C.esc(n.title || 'Sem título')}</span>
         <span class="note-row-preview">${n.locked && !unlocked.has(n.id) ? 'Nota bloqueada' : C.esc(displayContent(n).replace(/\s+/g, ' ').slice(0, 70))}</span></span>
+        ${C.extractTags(displayContent(n)).slice(0, 2).map(t => `<span class="bento-tag">#${C.esc(t)}</span>`).join('')}
         <span class="note-row-time">${n.reminderAt ? '◷ ' : ''}${shortDate(n.updatedAt)}</span>
       </button>
       ${n.trashed
@@ -1895,13 +1896,14 @@ function propsBox(n) {
 }
 
 /* --- 2 grade / 5 arrastar p/ reordenar / 13 calendário+kanban --- */
-function cardHtml(n) {
+function cardHtml(n, i = 0) {
   const p = X.normalizeProps(n);
-  return `<button class="note-card" draggable="true" data-card="${n.id}" ${n.color ? `style="background:${X.colorById(n.color).bg}"` : ''}>
+  return `<button class="note-card ${n.color ? '' : 'bento-' + (i % 6)}" draggable="true" data-card="${n.id}" ${n.color ? `style="background:${X.colorById(n.color).bg}"` : ''}>
     <h3>${n.pinned ? '⚑ ' : ''}${n.locked ? '⚿ ' : ''}${C.esc(n.title || 'Sem título')}</h3>
     <p>${n.locked && !unlocked.has(n.id) ? 'Nota bloqueada' : C.esc(displayContent(n).replace(/[#>*`]/g, '').replace(/\s+/g, ' ').slice(0, 220))}</p>
     <span class="card-meta">${p.status ? `<span>${X.STATUS_LIST.find(s => s.id === p.status)?.label}</span>` : ''}
     ${p.dueDate ? `<span>▦ ${p.dueDate.split('-').reverse().join('/')}</span>` : ''}
+    ${C.extractTags(displayContent(n)).slice(0, 3).map(t => `<span class="bento-tag">#${C.esc(t)}</span>`).join('')}
     ${n.reminderAt ? '<span>◷</span>' : ''}<span>${shortDate(n.updatedAt)}</span></span></button>`;
 }
 let dragId = null;
@@ -1915,7 +1917,7 @@ function wireDrag(container, onDrop) {
 }
 function renderGrid() {
   const list = X.sortManual(liveNotes().filter(n => !n.archived));
-  $('#cardGrid').innerHTML = list.length ? list.map(cardHtml).join('') : '<p class="notes-empty">Nenhuma nota ainda.</p>';
+  $('#cardGrid').innerHTML = list.length ? list.map((n, i) => cardHtml(n, i)).join('') : '<p class="notes-empty">Nenhuma nota ainda.</p>';
   $$('#cardGrid [data-card]').forEach(b => b.onclick = () => openNote(b.dataset.card));
   wireDrag($('#cardGrid'), (from, to) => {
     const order = X.moveInList(list.map(n => n.id), from, to);
