@@ -67,7 +67,7 @@ function menuBox(title, items) { // items: [{label, danger, fn}]
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
   localStorage.setItem('entrelinhas-theme', theme);
-  document.querySelector('meta[name=theme-color]').content = theme === 'light' ? '#ead9b8' : '#2b1a12';
+  document.querySelector('meta[name=theme-color]').content = theme === 'light' ? '#f4eedd' : '#2c3824';
   $$('[data-theme-toggle]').forEach(b => {
     b.innerHTML = theme === 'light'
       ? '<svg class="theme-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.5 15.4A8.5 8.5 0 0 1 8.6 3.5 8.6 8.6 0 1 0 20.5 15.4Z"/></svg><span class="theme-label">Modo escuro</span>'
@@ -317,6 +317,33 @@ function noteThumb(n) {
   if (pv) return `<img class="thumb" src="${C.esc(pv.image)}" alt="" loading="lazy" onerror="this.remove()">`;
   return '';
 }
+
+/* Pressionar a nota (segurar) abre as opções, com Apagar — Jean 2.0 */
+function longPressNote(el, id) {
+  let timer = null, sx = 0, sy = 0, fired = false;
+  const clear = () => { if (timer) clearTimeout(timer); timer = null; el.classList.remove('long-pressing'); };
+  el.addEventListener('pointerdown', e => {
+    if (e.button !== undefined && e.button !== 0) return;
+    fired = false; sx = e.clientX; sy = e.clientY;
+    el.classList.add('long-pressing');
+    timer = setTimeout(() => {
+      fired = true; el.classList.remove('long-pressing');
+      if (navigator.vibrate) navigator.vibrate(35);
+      const n = noteById(id); if (n) noteMenu(n);
+    }, 550);
+  });
+  el.addEventListener('pointermove', e => {
+    if (timer && Math.hypot(e.clientX - sx, e.clientY - sy) > 12) clear();
+  });
+  ['pointerup','pointercancel','pointerleave','dragstart'].forEach(ev => el.addEventListener(ev, clear));
+  el.addEventListener('click', e => {
+    if (fired) { e.preventDefault(); e.stopImmediatePropagation(); fired = false; }
+  }, true);
+  el.addEventListener('contextmenu', e => {
+    e.preventDefault();
+    if (!fired) { const n = noteById(id); if (n) noteMenu(n); }
+  });
+}
 function renderNoteList() {
   const list = filteredNotes();
   $('#noteList').innerHTML = list.length ? list.map((n, i) => `
@@ -334,7 +361,7 @@ function renderNoteList() {
         : `<button class="row-action danger" data-delete="${n.id}" title="Apagar nota" aria-label="Apagar nota">⌫</button>`}
     </div>`).join('')
     : '<p class="notes-empty">Nada por aqui ainda.</p>';
-  $$('#noteList [data-note]').forEach(b => b.onclick = () => openNote(b.dataset.note));
+  $$('#noteList [data-note]').forEach(b => { b.onclick = () => openNote(b.dataset.note); longPressNote(b, b.dataset.note); });
   $$('#noteList [data-delete]').forEach(b => b.onclick = () => deleteNoteBox(noteById(b.dataset.delete)));
   $$('#noteList [data-restore]').forEach(b => b.onclick = () => restoreNote(noteById(b.dataset.restore)));
   $$('#noteList [data-purge]').forEach(b => b.onclick = () => deleteNoteForever(noteById(b.dataset.purge)));
@@ -1920,7 +1947,7 @@ function wireDrag(container, onDrop) {
 function renderGrid() {
   const list = X.sortManual(liveNotes().filter(n => !n.archived));
   $('#cardGrid').innerHTML = list.length ? list.map((n, i) => cardHtml(n, i)).join('') : '<p class="notes-empty">Nenhuma nota ainda.</p>';
-  $$('#cardGrid [data-card]').forEach(b => b.onclick = () => openNote(b.dataset.card));
+  $$('#cardGrid [data-card]').forEach(b => { b.onclick = () => openNote(b.dataset.card); longPressNote(b, b.dataset.card); });
   wireDrag($('#cardGrid'), (from, to) => {
     const order = X.moveInList(list.map(n => n.id), from, to);
     order.forEach((id, i) => { const n = noteById(id); if (n && n.order !== i) { n.order = i; putNote(n); } });
@@ -1950,7 +1977,7 @@ function renderKanban() {
         <strong>${C.esc(n.title || 'Sem título')}</strong><span>${shortDate(n.updatedAt)}</span></button>`).join('') || '<p class="notes-empty">Vazio.</p>'}
     </div>`).join('') +
     (semStatus.length ? `<p class="notes-empty">${semStatus.length} nota(s) sem status ficam fora do quadro — ponha o status abaixo do título da nota.</p>` : '');
-  $$('#kanbanBoard [data-card]').forEach(b => b.onclick = () => openNote(b.dataset.card));
+  $$('#kanbanBoard [data-card]').forEach(b => { b.onclick = () => openNote(b.dataset.card); longPressNote(b, b.dataset.card); });
   wireDrag($('#kanbanBoard'), () => {});
   $$('#kanbanBoard .kanban-col').forEach(col => {
     col.addEventListener('dragover', e => { e.preventDefault(); col.classList.add('dragover'); });
