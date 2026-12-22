@@ -1296,3 +1296,6 @@ body::after{opacity:.38;mix-blend-mode:multiply;pointer-events:none!important}
 :root:not([data-theme="light"]) .editor-tools .tool-button.sliding-active,
 :root:not([data-theme="light"]) .note-chips .chip.sliding-active{background:#f9e79a;color:#211a12}
 @media(prefers-reduced-motion:reduce){.folder-toolbar,.folder-toolbar button{animation:none!important}}
+
+/* 2.3: ícone escolhido pelo Jean (linhas + marcador amarelo) */
+.brand-icon{width:34px;height:34px;border-radius:10px;border:2.5px solid var(--ink,#211a12);box-shadow:3px 3px 0 var(--ink,#211a12);object-fit:cover;animation:salve-bob 2.6s ease-in-out infinite}
