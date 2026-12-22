@@ -67,7 +67,7 @@ function menuBox(title, items) { // items: [{label, danger, fn}]
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
   localStorage.setItem('entrelinhas-theme', theme);
-  document.querySelector('meta[name=theme-color]').content = theme === 'light' ? '#f6e7a1' : '#1d1710';
+  document.querySelector('meta[name=theme-color]').content = theme === 'light' ? '#f3ead9' : '#241610';
   $$('[data-theme-toggle]').forEach(b => {
     b.innerHTML = theme === 'light'
       ? '<svg class="theme-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.5 15.4A8.5 8.5 0 0 1 8.6 3.5 8.6 8.6 0 1 0 20.5 15.4Z"/></svg><span class="theme-label">Modo escuro</span>'
