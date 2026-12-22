@@ -1059,46 +1059,12 @@ async function createFolder(parentId) {
   state.expanded.add(f.id); putFolder(f); renderSidebar();
 }
 $('#addFolder').onclick = () => createFolder(null);
-const folderToolButtons = $$('.folder-toolbar [data-folder-tool]');
-/* 2.6: toque, clique e deslizar-soltar acionam; guarda anti-duplo
-   (pointerup + click do mesmo toque só dispara uma vez). */
-let lastToolFire = { k: '', t: 0 };
-function fireFolderTool(k) {
-  const now = Date.now();
-  if (lastToolFire.k === k && now - lastToolFire.t < 700) return;
-  lastToolFire = { k, t: now };
-  folderToolAction(k);
-}
-folderToolButtons.forEach(b => b.onclick = () => fireFolderTool(b.dataset.folderTool));
-(function slidingToolbar() {
-  const bar = $('.folder-toolbar');
-  if (!bar) return;
-  let active = null, startY = 0, cancelled = false;
-  const clear = () => { folderToolButtons.forEach(b => b.classList.remove('sliding-active')); active = null; };
-  const under = (x, y) => folderToolButtons.find(b => {
-    const r = b.getBoundingClientRect();
-    return r.width > 0 && x >= r.left && x <= r.right && y >= r.top - 16 && y <= r.bottom + 16;
-  }) || null;
-  bar.addEventListener('pointerdown', e => {
-    cancelled = false; startY = e.clientY;
-    active = under(e.clientX, e.clientY) || (e.target.closest ? e.target.closest('[data-folder-tool]') : null);
-    if (active) active.classList.add('sliding-active');
-    try { if (bar.setPointerCapture && e.pointerId !== undefined) bar.setPointerCapture(e.pointerId); } catch (_) {}
-  });
-  bar.addEventListener('pointermove', e => {
-    if (!active || cancelled) return;
-    if (Math.abs(e.clientY - startY) > 40) { cancelled = true; clear(); return; }
-    const b = under(e.clientX, e.clientY);
-    if (b && b !== active) { clear(); active = b; active.classList.add('sliding-active'); }
-  });
-  const finish = fire => {
-    const b = active; clear();
-    if (fire && b && !cancelled) fireFolderTool(b.dataset.folderTool);
-    cancelled = false;
-  };
-  bar.addEventListener('pointerup', () => finish(true));
-  bar.addEventListener('pointercancel', () => finish(false));
-})();
+/* 2.7: primeiro card (barra de ícones) apagado a pedido do Jean.
+   Ações seguem acessíveis: Nova nota no topo do menu, ＋ em PASTAS,
+   seletor de ordem em TODAS AS NOTAS, × fechar, e expandir/recolher
+   como botõezinhos discretos no título PASTAS. */
+$('#expandFolders').onclick = () => folderToolAction('expand');
+$('#collapseFolders').onclick = () => folderToolAction('collapse');
 function folderToolAction(k) {
   if (k === 'note') createNote();
   if (k === 'folder') createFolder(state.filter.kind === 'folder' ? state.filter.id : null);
