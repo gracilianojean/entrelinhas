@@ -285,7 +285,7 @@ function renderSidebar() {
     const count = kind === 'trash' ? state.notes.filter(n => n.trashed).length
       : kind === 'reminders' ? liveNotes().filter(n => n.reminderAt).length
       : liveNotes().filter(n => kind === 'archived' ? n.archived : n[kind === 'pinned' ? 'pinned' : 'favorite'] && !n.archived).length;
-    return `<button class="nav-item ${state.filter.kind === kind ? 'active' : ''}" data-org="${kind}">
+    return `<button class="nav-item ${kind === 'pinned' || kind === 'reminders' ? 'white-name' : ''} ${state.filter.kind === kind ? 'active' : ''}" data-org="${kind}">
       <span class="nav-symbol">${sym}</span> ${label} <span class="count">${count}</span></button>`;
   }).join('');
   $$('#orgList [data-org]').forEach(b => b.onclick = () => setFilter({ kind: b.dataset.org }, b.textContent.trim()));
@@ -1772,7 +1772,7 @@ function renderCollectionsSmart() {
   const cl = $('#collectionList'); if (!cl) return;
   cl.innerHTML = cols.length ? cols.map(c =>
     `<div class="collection-row ${state.filter.kind === 'collection' && state.filter.name === c.name ? 'active' : ''}">
-      <button class="nav-item collection-main" data-collection="${C.esc(c.name)}">
+      <button class="nav-item collection-main ${C.norm(c.name) === 'ideias' ? 'white-name' : ''}" data-collection="${C.esc(c.name)}">
       <span class="nav-symbol">❏</span> ${C.esc(c.name)} <span class="count">${c.count}</span></button>
       <button class="row-menu" data-collection-menu="${C.esc(c.name)}" aria-label="Opções da coleção ${C.esc(c.name)}">⋯</button></div>`).join('')
     : '<button class="collection-empty" id="collectionEmpty">❏ Nenhuma coleção ainda.<br><strong>Criar a primeira coleção</strong></button>';
