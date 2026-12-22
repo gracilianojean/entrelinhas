@@ -2819,3 +2819,94 @@ body::after{opacity:.38;mix-blend-mode:multiply;pointer-events:none!important}
 @media(max-width:760px){.toast{top:calc(env(safe-area-inset-top,0px) + 58px)!important}}
 /* ações sem espera: linhas sem cascata lenta */
 .note-row,.note-line,.kanban-row{animation-duration:.14s!important;animation-delay:0s!important}
+
+/* ===== 3.4 (Jean): dentro da nota no creme de TODAS AS NOTAS,
+   sem tema noturno, xis de apagar reto, nome claro na barra laranja.
+   Creme das linhas/bloco: #f8ecdc. Topbar laranja mais escuro #c2410c
+   p/ texto creme legível (contraste 4,98; no #f97316 seria 2,7).
+   Laranja vivo continua nos destaques com texto preto (6,59). ===== */
+:root{color-scheme:light!important;--bg:#f8ecdc;--panel:#f8ecdc;--panel-2:#ffe3c2;
+  --text:#171310;--muted:#5c3a1e;--subtle:#7a4a1e;--accent:#f97316;--accent-soft:#ffd9b8;
+  --border:#171310;--border-2:#171310}
+.theme-toggle{display:none!important}
+/* fundo de dentro das notas = mesmo tom creme das linhas de nota */
+body,.main-area,.editor-view,.editor,.editor-body,.empty-state,
+.board-view,.graph-view,.public-shell{background-color:#f8ecdc!important;background-image:none!important}
+.title-input,.content-input,.markdown-preview{background:transparent!important;color:#171310!important}
+.editor-foot,.backlinks,.related{border-color:#d8c3a5!important;color:#5c3a1e!important}
+.markdown-preview h1,.markdown-preview h2,.markdown-preview h3{color:#171310!important}
+/* barra laranja: nome e ícones claros e fortes */
+.topbar{background:#c2410c!important;color:#fffaf2!important;border-bottom:2.5px solid #171310!important}
+.topbar .breadcrumbs,.topbar #crumbSection,.topbar #crumbTitle,
+.topbar .crumb-sep,.topbar .save-state{color:#fffaf2!important;font-weight:800!important}
+.topbar .save-dot{background:#fffaf2!important;box-shadow:0 0 0 2px rgba(255,250,242,.35)}
+.topbar .menu-toggle,.topbar .top-new,.topbar .search-trigger{
+  background:#fffaf2!important;color:#171310!important;border:2px solid #171310!important;
+  box-shadow:3px 3px 0 rgba(23,19,16,.55)!important}
+.topbar .search-trigger kbd{background:#c2410c!important;color:#fffaf2!important;border-color:#171310!important}
+/* estado de salvamento sem pílula solta */
+.topbar .save-state{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+/* xis de apagar reto e bem no meio do círculo */
+.note-row .row-action,.note-line .row-action{display:inline-flex!important;align-items:center!important;
+  justify-content:center!important;padding:0!important;line-height:0!important;transform:none!important}
+.note-row .row-action .row-x,.note-line .row-action .row-x{display:block;flex:none;margin:auto}
+.note-row:hover,.note-line:hover{transform:translateY(-2px)!important}
+/* vazio limpo: sem pílula/artefato acima do asterisco */
+.empty-icon{box-shadow:3px 3px 0 #171310!important}
+.empty-icon::before,.empty-icon::after{content:none!important;display:none!important}
+
+/* ===== 3.4 mais animações (Jean) — visíveis, mas ações instantâneas:
+   tudo curto (0,15–0,45s), sem atraso que segure toque/clique. ===== */
+@keyframes anim-pop{0%{transform:scale(.92);opacity:0}70%{transform:scale(1.03)}100%{transform:scale(1);opacity:1}}
+@keyframes anim-rise{from{transform:translateY(10px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes anim-slide-left{from{transform:translateX(-14px);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes anim-shine{0%{transform:translateX(-130%) skewX(-18deg)}100%{transform:translateX(240%) skewX(-18deg)}}
+@keyframes anim-pulse-plus{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.22) rotate(90deg)}}
+@keyframes anim-wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+@keyframes anim-bob-spin{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(180deg)}100%{transform:translateY(0) rotate(360deg)}}
+@keyframes anim-node-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+@keyframes anim-toast-in{from{transform:translate(-50%,-14px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+@keyframes anim-label-in{from{transform:translateX(-10px) rotate(-1.2deg);opacity:0}to{transform:translateX(0) rotate(0);opacity:1}}
+/* menu desliza e itens entram em cascata rápida */
+.sidebar{transition:transform .28s cubic-bezier(.2,1.25,.3,1)!important}
+.sidebar .nav-item,.sidebar .section-label,.sidebar .collection-row,.sidebar .tag-row{animation:anim-slide-left .3s ease both}
+.sidebar .nav-section:nth-of-type(2) .nav-item{animation-delay:.03s}
+.sidebar .collections-section .collection-row{animation:anim-pop .32s cubic-bezier(.2,1.4,.3,1) both}
+.section-label,#notesHeading{animation:anim-label-in .32s ease both}
+/* notas em cascata rápida (atraso máximo pequeno) */
+.note-row,.note-line,.kanban-row{animation:anim-rise .3s ease both!important}
+.note-row:nth-child(2),.note-line:nth-child(2){animation-delay:.03s!important}
+.note-row:nth-child(3),.note-line:nth-child(3){animation-delay:.06s!important}
+.note-row:nth-child(4),.note-line:nth-child(4){animation-delay:.09s!important}
+.note-row:nth-child(n+5),.note-line:nth-child(n+5){animation-delay:.12s!important}
+/* Nova nota: brilho passando + ＋ pulsando/girando */
+.sidebar .new-note-top{position:relative;overflow:hidden}
+.sidebar .new-note-top::after{content:'';position:absolute;top:0;bottom:0;width:38%;
+  background:linear-gradient(90deg,transparent,rgba(255,250,242,.75),transparent);
+  animation:anim-shine 2.6s ease-in-out infinite;pointer-events:none}
+.sidebar .new-note-top .plus{display:inline-block;animation:anim-pulse-plus 2.2s ease-in-out infinite}
+/* ícone da marca balançando, asterisco do vazio girando/pulando */
+.brand-icon{animation:anim-wiggle 3.2s ease-in-out infinite;transform-origin:50% 85%}
+.empty-icon{animation:anim-bob-spin 3.4s ease-in-out infinite!important}
+/* chips e modelos pipocando */
+.chip,.tag-chip,.template-chip,.note-chips .chip{animation:anim-pop .28s cubic-bezier(.2,1.4,.3,1) both}
+.template-chip:nth-child(2){animation-delay:.04s}.template-chip:nth-child(3){animation-delay:.08s}
+.template-chip:nth-child(4){animation-delay:.12s}
+/* mapa: nós pulsando */
+.graph-node circle{transform-box:fill-box;transform-origin:center;animation:anim-node-pulse 2.4s ease-in-out infinite}
+.graph-node:nth-child(even) circle{animation-delay:.5s}
+/* botões afundam no toque, editor/diálogo sobem, toast desliza */
+.button:active,.btn:active,.nav-item:active,.chip:active,.icon-button:active,
+.new-note-button:active,.collection-empty:active{transform:translate(2px,2px) scale(.98)!important}
+.editor,.empty-state,.board-view,.graph-view{animation:anim-rise .34s ease both}
+.modal-dialog,.search-dialog{animation:anim-pop .26s cubic-bezier(.2,1.35,.3,1) both}
+.toast.show{animation:anim-toast-in .22s ease both}
+.topbar{animation:anim-rise .3s ease both}
+@media (prefers-reduced-motion:reduce){
+  .sidebar .nav-item,.sidebar .section-label,.sidebar .collection-row,.sidebar .tag-row,
+  .section-label,#notesHeading,.note-row,.note-line,.kanban-row,.chip,.tag-chip,
+  .template-chip,.note-chips .chip,.editor,.empty-state,.board-view,.graph-view,
+  .modal-dialog,.search-dialog,.toast.show,.topbar,.brand-icon,.empty-icon,
+  .sidebar .new-note-top::after,.sidebar .new-note-top .plus,.graph-node circle{
+    animation:none!important;transition:none!important}
+}

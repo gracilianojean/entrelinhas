@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f97316">
+  <meta name="theme-color" content="#c2410c">
   <meta name="description" content="Entrelinhas — notas em Markdown com coleções, etiquetas e mapa de ideias. Grátis, com a sua conta.">
   <title>Entrelinhas — seu espaço de ideias</title>
   <meta property="og:title" content="Entrelinhas — seu espaço de ideias">
@@ -25,7 +25,6 @@
 </head>
 <body>
   <div id="authView" class="auth-shell" hidden>
-    <button class="theme-toggle auth-theme-toggle" type="button" data-theme-toggle aria-label="Alternar tema"></button>
     <section class="auth-panel">
       <a class="wordmark auth-brand" href="#" aria-label="Entrelinhas início"><img class="brand-icon" src="assets/icone-192.png" alt="" width="34" height="34"><span>entrelinhas</span></a>
       <div class="auth-copy"><p class="eyebrow">UM ESPAÇO SEU · GRÁTIS</p><h1>Suas ideias, <em>no lugar.</em></h1><p>Um canto tranquilo para escrever, conectar e voltar às suas ideias — no celular e no computador, com a mesma conta.</p></div>
@@ -68,7 +67,6 @@
         <button class="nav-item" id="navAllNotes"><span class="nav-symbol">▤</span> Todas as notas <span id="noteCount" class="count">0</span></button>
         <button class="nav-item" id="navMap"><span class="nav-symbol graph-symbol">⌘</span> Mapa de ideias</button>
         <div class="template-row" id="templateRow" aria-label="Modelos"></div>
-        <button class="nav-item" id="dailyNote"><span class="nav-symbol">☀</span> Nota do dia</button>
 
         <div class="nav-section"><p class="section-label">ORGANIZAÇÃO</p>
           <div id="orgList"></div>
@@ -93,9 +91,8 @@
       </div>
       <div class="sidebar-bottom">
         <div class="counts-footer" id="countsFooter">0 notas</div>
-        <div class="version-label">entrelinhas 3.3</div>
+        <div class="version-label">entrelinhas 3.4</div>
         <div class="user-row"><div class="avatar" id="userAvatar">e</div><div class="user-meta"><strong id="userEmail">conta</strong><span>Seu espaço pessoal</span></div>
-          <button class="theme-toggle mini" type="button" data-theme-toggle aria-label="Alternar tema"></button>
           <button id="logout" class="icon-button logout-button" aria-label="Sair" title="Sair">↗</button></div>
       </div>
     </aside>
