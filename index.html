@@ -11,23 +11,23 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://gracilianojean.github.io/entrelinhas/assets/og-entrelinhas.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/icone-192.png?v=314">
-  <link rel="apple-touch-icon" href="assets/icone-192.png?v=314">
-  <link rel="manifest" href="manifest.webmanifest?v=314">
-  <link rel="stylesheet" href="styles.css?v=314">
-  <script src="js/config.js?v=314"></script>
-  <script src="js/pix.js?v=314"></script>
-  <script src="js/core.js?v=314"></script>
-  <script src="js/extra.js?v=314"></script>
-  <script src="js/vault.js?v=314"></script>
-  <script src="js/firebase.js?v=314"></script>
-  <script src="js/app.js?v=314" defer></script>
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icone-192.png?v=315">
+  <link rel="apple-touch-icon" href="assets/icone-192.png?v=315">
+  <link rel="manifest" href="manifest.webmanifest?v=315">
+  <link rel="stylesheet" href="styles.css?v=315">
+  <script src="js/config.js?v=315"></script>
+  <script src="js/pix.js?v=315"></script>
+  <script src="js/core.js?v=315"></script>
+  <script src="js/extra.js?v=315"></script>
+  <script src="js/vault.js?v=315"></script>
+  <script src="js/firebase.js?v=315"></script>
+  <script src="js/app.js?v=315" defer></script>
 </head>
 <body>
-  <div id="appSplash" class="app-splash" role="presentation" aria-hidden="true"><img src="assets/icone-192.png?v=314" alt="" width="92" height="92"><strong>entrelinhas</strong><span class="head-phrase">o que está na sua cabeça?</span></div>
+  <div id="appSplash" class="app-splash" role="presentation" aria-hidden="true"><img src="assets/icone-192.png?v=315" alt="" width="92" height="92"><strong>entrelinhas</strong><span class="head-phrase">o que está na sua cabeça?</span></div>
   <div id="authView" class="auth-shell" hidden>
     <section class="auth-panel">
-      <a class="wordmark auth-brand" href="#" aria-label="Entrelinhas início"><img class="brand-icon" src="assets/icone-192.png?v=314" alt="" width="34" height="34"><span>entrelinhas</span></a>
+      <a class="wordmark auth-brand" href="#" aria-label="Entrelinhas início"><img class="brand-icon" src="assets/icone-192.png?v=315" alt="" width="34" height="34"><span>entrelinhas</span></a>
       <div class="auth-copy"><p class="eyebrow">UM ESPAÇO SEU · GRÁTIS</p><h1>Suas ideias, <em>no lugar.</em></h1><p>Um canto tranquilo para escrever, conectar e voltar às suas ideias — no celular e no computador, com a mesma conta.</p></div>
       <div id="verifyBox" class="verify-box" hidden>
         <strong>Confirme seu e-mail</strong>
@@ -54,7 +54,7 @@
 
   <div id="appView" class="app-shell" hidden>
     <aside id="sidebar" class="sidebar" aria-label="Menu">
-      <div class="sidebar-top"><a class="wordmark" href="#"><img class="brand-icon" src="assets/icone-192.png?v=314" alt="" width="34" height="34"><span>entrelinhas</span></a><button id="closeSidebar" class="icon-button close-sidebar" aria-label="Fechar menu">×</button></div>
+      <div class="sidebar-top"><a class="wordmark" href="#"><img class="brand-icon" src="assets/icone-192.png?v=315" alt="" width="34" height="34"><span>entrelinhas</span></a><button id="closeSidebar" class="icon-button close-sidebar" aria-label="Fechar menu">×</button></div>
       <div class="sidebar-scroll" id="sidebarScroll">
         <button class="nav-item apoie-item apoie-top" id="apoieBtn"><span class="apoie-label">Apoie o projeto</span></button>
         <button id="newNote" class="new-note-button new-note-top"><span class="plus">＋</span><span>Nova nota</span><kbd>⌘ N</kbd></button>
@@ -92,7 +92,7 @@
       </div>
       <div class="sidebar-bottom">
         <div class="counts-footer" id="countsFooter">0 notas</div>
-        <div class="version-label">entrelinhas 3.14</div>
+        <div class="version-label">entrelinhas 3.15</div>
         <div class="user-row"><div class="avatar" id="userAvatar">e</div><div class="user-meta"><strong id="userEmail">conta</strong><span>Seu espaço pessoal</span></div>
           <button id="logout" class="icon-button logout-button" aria-label="Sair" title="Sair">↗</button></div>
       </div>
@@ -135,7 +135,6 @@
           </div>
           <div class="editor-foot"><span id="countLabel">0 palavras · 0 caracteres · 0 versos</span></div>
         </article>
-        <button id="focusExit" class="focus-exit" hidden>Sair do foco ✕</button>
       </section>
 
       <section id="gridView" class="board-view" hidden>
@@ -192,6 +191,7 @@
 
   <div id="modalOverlay" class="overlay modal-overlay" hidden><div class="modal-dialog" role="dialog" aria-modal="true" id="modalDialog"></div></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <button id="focusExit" class="focus-exit" hidden>Sair do foco ✕</button>
 
   <input id="mdFileInput" type="file" accept=".md,.markdown,text/markdown,text/plain" multiple hidden>
   <input id="backupFileInput" type="file" accept=".json,application/json" hidden>

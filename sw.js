@@ -1,6 +1,6 @@
-/* Entrelinhas 3.14 — HTML/JS/CSS sempre da rede sem cache; troca de
+/* Entrelinhas 3.15 — HTML/JS/CSS sempre da rede sem cache; troca de
    versão apaga caches velhos e assume as abas na hora. */
-const CACHE = 'entrelinhas-v25';
+const CACHE = 'entrelinhas-v26';
 self.addEventListener('install', e => { self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()

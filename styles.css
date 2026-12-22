@@ -300,13 +300,13 @@ body{transition:background .25s,color .25s}
    Nothing You Could Do (manuscrita fina), Bricolage Grotesque
    (sans forte p/ títulos e números), Instrument Sans (interface).
    ============================================================ */
-@font-face{font-family:'Lora';src:url('assets/fonts/Lora-Regular.ttf?v=314') format('truetype');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Lora';src:url('assets/fonts/Lora-Italic.ttf?v=314') format('truetype');font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:'Lora';src:url('assets/fonts/Lora-Bold.ttf?v=314') format('truetype');font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:'Nothing You Could Do';src:url('assets/fonts/NothingYouCouldDo-Regular.ttf?v=314') format('truetype');font-display:swap}
-@font-face{font-family:'Bricolage Grotesque';src:url('assets/fonts/BricolageGrotesque-Bold.ttf?v=314') format('truetype');font-weight:700;font-display:swap}
-@font-face{font-family:'Instrument Sans';src:url('assets/fonts/InstrumentSans-Regular.ttf?v=314') format('truetype');font-weight:400;font-display:swap}
-@font-face{font-family:'Instrument Sans';src:url('assets/fonts/InstrumentSans-Bold.ttf?v=314') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Lora';src:url('assets/fonts/Lora-Regular.ttf?v=315') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Lora';src:url('assets/fonts/Lora-Italic.ttf?v=315') format('truetype');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Lora';src:url('assets/fonts/Lora-Bold.ttf?v=315') format('truetype');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Nothing You Could Do';src:url('assets/fonts/NothingYouCouldDo-Regular.ttf?v=315') format('truetype');font-display:swap}
+@font-face{font-family:'Bricolage Grotesque';src:url('assets/fonts/BricolageGrotesque-Bold.ttf?v=315') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Instrument Sans';src:url('assets/fonts/InstrumentSans-Regular.ttf?v=315') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Instrument Sans';src:url('assets/fonts/InstrumentSans-Bold.ttf?v=315') format('truetype');font-weight:700;font-display:swap}
 :root{
   --sans:'Instrument Sans',system-ui,sans-serif;
   --serif:'Lora',Georgia,serif;
@@ -3711,3 +3711,13 @@ html body .sidebar #addCollection:hover{
 html body .sidebar #addCollection,html body .sidebar #sidebarAdd{
   background:#f8ecdc!important;border:2px solid #171310!important;
   border-radius:999px!important;box-shadow:2px 2px 0 #171310!important}
+
+/* ===== 3.15 (Jean): contraste 1.2 do HTML que ele mandou.
+   NAO no elemento html: filtro num ancestral cria containing block e
+   os position:fixed (aba no celular, dialogos, toast, splash, scrim,
+   granulado) passariam a ancorar no documento inteiro, nao na tela —
+   com a pagina rolada eles somem/esticam. Mesmo contraste aplicado
+   em cada bloco (nenhum deles e ancestral de fixed; o focus-exit
+   saiu do editor pra junto do toast). Visual igual ao pedido. ===== */
+#authView,#publicView,.sidebar,.main-area,.app-splash,.overlay,.toast,.focus-exit{
+  filter:contrast(1.2)}
