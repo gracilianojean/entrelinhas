@@ -66,20 +66,19 @@ function menuBox(title, items) { // items: [{label, danger, fn}]
   d.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { closeModal(); items[Number(b.dataset.i)].fn(); });
 }
 
-/* ---------- tema claro/escuro (Jean pediu o escuro de volta na 3.8) ---------- */
-function applyTheme(t) {
-  const dark = t === 'dark';
-  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  try { localStorage.setItem('entrelinhas-theme', dark ? 'dark' : 'light'); } catch { /* sem storage */ }
-  document.querySelector('meta[name=theme-color]').content = dark ? '#16100c' : '#f97316';
-  document.querySelectorAll('[data-theme-toggle]').forEach(b => {
-    b.setAttribute('aria-label', dark ? 'Tema claro' : 'Tema escuro');
-    b.title = dark ? 'Tema claro' : 'Tema escuro';
-  });
-}
-applyTheme(localStorage.getItem('entrelinhas-theme') === 'dark' ? 'dark' : 'light');
-document.querySelectorAll('[data-theme-toggle]').forEach(b =>
-  b.addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark')));
+/* ---------- sempre claro (Jean tirou o modo noturno na 3.9) ---------- */
+document.documentElement.dataset.theme = 'light';
+try { localStorage.removeItem('entrelinhas-theme'); } catch { /* sem storage */ }
+document.querySelector('meta[name=theme-color]').content = '#f97316';
+
+/* abertura animada rápida: some sozinha e toque pula */
+(() => {
+  const splash = document.querySelector('#appSplash');
+  if (!splash) return;
+  const hide = () => { splash.classList.add('done'); setTimeout(() => splash.remove(), 260); };
+  splash.addEventListener('click', hide);
+  setTimeout(hide, 1000);
+})();
 
 /* ---------- sessão e sincronização ---------- */
 const SESSION_KEY = 'entrelinhas-session';
