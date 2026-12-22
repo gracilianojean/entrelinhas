@@ -3564,3 +3564,81 @@ button:active{transform:scale(.96)}
   .sidebar .note-row,.editor,.note-chips button,.template-chip,.graph-node,.toast.show{animation:none!important}
   body,.main-area,.editor-view,.auth-shell,.sidebar,.topbar,button{transition:none!important}
 }
+
+/* ===== 3.9 (Jean): sem "um começo tranquilo"; frase na fonte manuscrita
+   que ele tinha; brancos EXATOS Ideias/Fixadas/Lembretes/Calendário/
+   Importar/Backup, resto preto; mais granulado na aba; abertura animada;
+   sem modo noturno (sempre claro). ===== */
+.head-phrase,.empty-state h1.head-phrase{font-family:var(--hand)!important;color:var(--hand-red)!important;
+  letter-spacing:.02em!important;text-transform:none!important;font-weight:400!important}
+.empty-state h1.head-phrase{font-size:clamp(34px,8vw,52px)!important;line-height:1.15!important}
+.app-splash{position:fixed;inset:0;z-index:4000;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:10px;background:#f97316;color:#171310;cursor:pointer;
+  animation:splash-in .45s cubic-bezier(.2,1.3,.3,1) both;transition:opacity .25s ease,transform .25s ease}
+.app-splash img{border-radius:24px;border:3px solid #171310;box-shadow:6px 6px 0 #171310;
+  animation:splash-icon .7s cubic-bezier(.2,1.5,.3,1) both}
+.app-splash strong{font-family:var(--serif);font-size:38px;line-height:1;animation:anim-name-slide .4s .08s ease both}
+.app-splash .head-phrase{font-size:26px;color:#171310!important;animation:anim-name-slide .4s .16s ease both}
+.app-splash.done{opacity:0;transform:scale(1.04);pointer-events:none}
+@keyframes splash-in{from{opacity:0}to{opacity:1}}
+@keyframes splash-icon{0%{transform:scale(.55) rotate(-8deg);opacity:0}70%{transform:scale(1.08) rotate(2deg)}100%{transform:scale(1) rotate(0);opacity:1}}
+/* aba laranja vivo com granulado bem mais forte */
+:root[data-theme="light"] .sidebar{background-color:#f97316!important;color:#171310!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E"),radial-gradient(rgba(23,19,16,.28) .8px,transparent .9px),radial-gradient(rgba(255,255,255,.34) .7px,transparent .8px)!important;
+  background-size:180px 180px,5px 5px,7px 7px!important;background-position:0 0,0 0,3px 4px!important;
+  background-blend-mode:multiply,normal,normal!important}
+/* todos os nomes soltos pretos... */
+:root[data-theme="light"] .sidebar .wordmark,:root[data-theme="light"] .sidebar .wordmark span,
+:root[data-theme="light"] .sidebar .nav-item:not(.apoie-top),
+:root[data-theme="light"] .sidebar .collection-main,
+:root[data-theme="light"] .sidebar .tag-row,
+:root[data-theme="light"] .sidebar .nav-item:not(.apoie-top) .nav-symbol,
+:root[data-theme="light"] .sidebar .collection-main .nav-symbol,
+:root[data-theme="light"] .sidebar .tag-row .nav-symbol,
+:root[data-theme="light"] .sidebar .nav-item:not(.apoie-top) .count,
+:root[data-theme="light"] .sidebar .collection-main .count,
+:root[data-theme="light"] .sidebar .tag-row .count,
+:root[data-theme="light"] .sidebar #noteCount,
+:root[data-theme="light"] .sidebar .tiny-add,
+:root[data-theme="light"] .sidebar .user-meta strong,
+:root[data-theme="light"] .sidebar .user-meta span,
+:root[data-theme="light"] .sidebar .notes-empty,
+:root[data-theme="light"] .sidebar .collection-empty,
+:root[data-theme="light"] .sidebar .collection-empty strong{
+  color:#171310!important;opacity:1!important;font-weight:900!important}
+:root[data-theme="light"] .sidebar .wordmark span::after{color:#171310!important}
+:root[data-theme="light"] .sidebar .collection-row .row-menu{
+  color:#171310!important;border:1.5px solid #171310!important;background:transparent!important;opacity:1!important}
+/* ...menos os brancos exatos pedidos */
+:root[data-theme="light"] .sidebar .collection-main[data-collection="Ideias" i]:not(.active),
+:root[data-theme="light"] .sidebar .collection-main[data-collection="Ideias" i]:not(.active) .nav-symbol,
+:root[data-theme="light"] .sidebar .collection-main[data-collection="Ideias" i]:not(.active) .count,
+:root[data-theme="light"] .sidebar #orgList [data-org="pinned"]:not(.active),
+:root[data-theme="light"] .sidebar #orgList [data-org="pinned"]:not(.active) .nav-symbol,
+:root[data-theme="light"] .sidebar #orgList [data-org="pinned"]:not(.active) .count,
+:root[data-theme="light"] .sidebar #orgList [data-org="reminders"]:not(.active),
+:root[data-theme="light"] .sidebar #orgList [data-org="reminders"]:not(.active) .nav-symbol,
+:root[data-theme="light"] .sidebar #orgList [data-org="reminders"]:not(.active) .count,
+:root[data-theme="light"] .sidebar #navCalendar:not(.active),
+:root[data-theme="light"] .sidebar #navCalendar:not(.active) .nav-symbol,
+:root[data-theme="light"] .sidebar #importMdBtn:not(.active),
+:root[data-theme="light"] .sidebar #importMdBtn:not(.active) .nav-symbol,
+:root[data-theme="light"] .sidebar #backupBtn:not(.active),
+:root[data-theme="light"] .sidebar #backupBtn:not(.active) .nav-symbol{
+  color:#ffffff!important;opacity:1!important;font-weight:900!important}
+:root[data-theme="light"] .sidebar .collection-row:has(.collection-main[data-collection="Ideias" i]) .row-menu{
+  color:#ffffff!important;border-color:#ffffff!important;background:transparent!important;opacity:1!important}
+/* hover mantém a cor de cada nome */
+:root[data-theme="light"] .sidebar .nav-item:not(.apoie-top):not(.active):hover,
+:root[data-theme="light"] .sidebar .collection-main:not(.active):hover,
+:root[data-theme="light"] .sidebar .tag-row:not(.active):hover,
+:root[data-theme="light"] .sidebar .tiny-add:hover{
+  background:rgba(255,250,242,.35)!important;color:#171310!important;opacity:1!important}
+:root[data-theme="light"] .sidebar .collection-main[data-collection="Ideias" i]:not(.active):hover,
+:root[data-theme="light"] .sidebar #orgList [data-org="pinned"]:not(.active):hover,
+:root[data-theme="light"] .sidebar #orgList [data-org="reminders"]:not(.active):hover,
+:root[data-theme="light"] .sidebar #navCalendar:not(.active):hover,
+:root[data-theme="light"] .sidebar #importMdBtn:not(.active):hover,
+:root[data-theme="light"] .sidebar #backupBtn:not(.active):hover{
+  background:rgba(23,19,16,.22)!important;color:#ffffff!important;opacity:1!important}
+@media (prefers-reduced-motion:reduce){.app-splash,.app-splash img,.app-splash strong,.app-splash .head-phrase{animation:none!important}}
