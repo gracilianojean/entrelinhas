@@ -2518,3 +2518,188 @@ body::after{opacity:.38;mix-blend-mode:multiply;pointer-events:none!important}
   .topbar,.note-row,.note-line,.empty-icon,.topbar .save-dot{animation:none!important}
   .sidebar .new-note-top::after,.button-primary::after{animation:none!important;display:none!important}
 }
+
+/* ===== 3.1 cores da referência do Jean (portfólio branco/creme,
+   laranja vivo, preto tinta, cards bege clarinho — só cor/estilo,
+   nunca nome/texto/ilustração) + arrastar notas + sem pastas +
+   coleções em foco + conteúdo mais acima. Substitui ameixa/lilás/
+   galeria da 3.0. Contrastes: tinta/creme 17,77; tinta/bege 15,85;
+   tinta/laranja 6,59; cinza quente/creme 7,33; creme/preto quente
+   17,26; creme/card escuro 14,74; laranja claro/preto 10,54. ===== */
+:root[data-theme="light"]{--bg:#fffaf2;--panel:#f8ecdc;--text:#171310;--muted:#5c5248;--subtle:#6b5f52;--accent:#f97316;--border:#171310}
+:root:not([data-theme="light"]){--bg:#171310;--panel:#2a211a;--text:#fff6ea;--muted:#e8d9c4;--subtle:#cbb694;--accent:#ff7a1a;--border:#574433}
+:root[data-theme="light"] body{background-color:#fffaf2!important;color:#171310!important;
+  background-image:repeating-linear-gradient(0deg,rgba(23,19,16,.025) 0 1px,transparent 1px 5px)!important}
+:root:not([data-theme="light"]) body{background-color:#171310!important;color:#fff6ea!important;
+  background-image:repeating-linear-gradient(0deg,rgba(255,246,234,.025) 0 1px,transparent 1px 5px),radial-gradient(ellipse 90% 50% at 50% -10%,rgba(249,115,22,.14),transparent 60%)!important}
+:root[data-theme="light"] body::after{opacity:.16!important;mix-blend-mode:multiply!important;pointer-events:none!important}
+:root:not([data-theme="light"]) body::after{opacity:.18!important;mix-blend-mode:overlay!important;pointer-events:none!important}
+:root[data-theme="light"] .sidebar{background:#fffaf2!important;color:#171310!important;border-right:2px solid #171310!important;background-image:none!important}
+:root:not([data-theme="light"]) .sidebar{background:#1d1712!important;color:#fff6ea!important;border-right:2px solid #574433!important;background-image:none!important}
+:root[data-theme="light"] .sidebar .wordmark,:root[data-theme="light"] .sidebar .user-meta strong{color:#171310!important}
+:root:not([data-theme="light"]) .sidebar .wordmark,:root:not([data-theme="light"]) .sidebar .user-meta strong{color:#fff6ea!important}
+:root[data-theme="light"] .sidebar .user-meta span{color:#5c5248!important}
+:root:not([data-theme="light"]) .sidebar .user-meta span{color:#e8d9c4!important}
+.wordmark span::after{content:'.';color:#f97316}
+/* topbar preta da referência, busca laranja */
+:root[data-theme="light"] .topbar{background:#171310!important;color:#fffaf2!important;border-bottom:2px solid #171310!important}
+:root:not([data-theme="light"]) .topbar{background:#100d0a!important;color:#fff6ea!important;border-bottom:2px solid #574433!important}
+.topbar .breadcrumbs,.topbar #crumbSection,.topbar #crumbTitle{color:#fffaf2!important}
+.topbar .crumb-sep{color:#f97316!important}
+.topbar .search-trigger{background:#f97316!important;color:#171310!important;border:2px solid #171310!important;box-shadow:3px 3px 0 rgba(255,250,242,.9)!important}
+.topbar .menu-toggle,.topbar .top-new{background:#fffaf2!important;color:#171310!important;border:2px solid #171310!important}
+.topbar .save-dot{background:#f97316!important}
+/* cards bege clarinho no claro, marrom-preto no escuro */
+:root[data-theme="light"] .note-row,:root[data-theme="light"] .note-line,
+:root[data-theme="light"] .kanban-row,:root[data-theme="light"] .link-card,
+:root[data-theme="light"] .attachment,:root[data-theme="light"] .modal-dialog,
+:root[data-theme="light"] .search-dialog,:root[data-theme="light"] .kanban-col,
+:root[data-theme="light"] .cal-day,:root[data-theme="light"] .graph-canvas,
+:root[data-theme="light"] .backlink-item,:root[data-theme="light"] .template-chip,
+:root[data-theme="light"] .counts-footer,:root[data-theme="light"] .version-label,
+:root[data-theme="light"] .toast,:root[data-theme="light"] .reminder-banner,
+:root[data-theme="light"] .public-note,:root[data-theme="light"] .verify-box{
+  background:#f8ecdc!important;color:#171310!important;border:2px solid #171310!important;
+  border-radius:16px!important;box-shadow:3px 3px 0 rgba(23,19,16,.9)!important}
+:root:not([data-theme="light"]) .note-row,:root:not([data-theme="light"]) .note-line,
+:root:not([data-theme="light"]) .kanban-row,:root:not([data-theme="light"]) .link-card,
+:root:not([data-theme="light"]) .attachment,:root:not([data-theme="light"]) .modal-dialog,
+:root:not([data-theme="light"]) .search-dialog,:root:not([data-theme="light"]) .kanban-col,
+:root:not([data-theme="light"]) .cal-day,:root:not([data-theme="light"]) .graph-canvas,
+:root:not([data-theme="light"]) .backlink-item,:root:not([data-theme="light"]) .template-chip,
+:root:not([data-theme="light"]) .counts-footer,:root:not([data-theme="light"]) .version-label,
+:root:not([data-theme="light"]) .toast,:root:not([data-theme="light"]) .reminder-banner,
+:root:not([data-theme="light"]) .public-note,:root:not([data-theme="light"]) .verify-box{
+  background:#2a211a!important;color:#fff6ea!important;border:1.5px solid #574433!important;
+  border-radius:16px!important;box-shadow:3px 3px 0 rgba(0,0,0,.55)!important}
+:root[data-theme="light"] .note-row:hover,:root[data-theme="light"] .note-line:hover{box-shadow:5px 6px 0 #f97316!important}
+:root:not([data-theme="light"]) .note-row:hover,:root:not([data-theme="light"]) .note-line:hover{box-shadow:5px 6px 0 #f97316!important;border-color:#ff7a1a!important}
+/* selecionada/ativa: laranja claro c/ tinta no claro, laranja no escuro */
+:root[data-theme="light"] .note-row.selected,:root[data-theme="light"] .note-line.selected,
+:root[data-theme="light"] .nav-item.active,:root[data-theme="light"] .tag-row.active,
+:root[data-theme="light"] .collection-row.active .collection-main{
+  background:#ffd9b8!important;color:#171310!important;border-color:#171310!important;box-shadow:3px 3px 0 #f97316!important}
+:root:not([data-theme="light"]) .note-row.selected,:root:not([data-theme="light"]) .note-line.selected,
+:root:not([data-theme="light"]) .nav-item.active,:root:not([data-theme="light"]) .tag-row.active,
+:root:not([data-theme="light"]) .collection-row.active .collection-main{
+  background:#3a2c20!important;color:#fff6ea!important;border-color:#ff7a1a!important;box-shadow:3px 3px 0 #f97316!important}
+/* rótulos: preto c/ creme; COLEÇÕES em laranja (foco) */
+.section-label,#notesHeading,.kanban-col h3,.cal-head,.meta-label{
+  background:#171310!important;color:#fffaf2!important;border:2px solid #171310!important}
+:root:not([data-theme="light"]) .section-label,:root:not([data-theme="light"]) #notesHeading,
+:root:not([data-theme="light"]) .kanban-col h3,:root:not([data-theme="light"]) .cal-head,
+:root:not([data-theme="light"]) .meta-label{background:#100d0a!important;color:#fff6ea!important;border-color:#574433!important}
+.collections-section .section-label{background:#f97316!important;color:#171310!important;border-color:#171310!important}
+.collections-section{margin-top:6px!important}
+/* CTA laranja vivo, tinta preta (branco no laranja reprova contraste) */
+.sidebar .new-note-top,.new-note-button,.button-primary,.btn.primary{
+  background:#f97316!important;color:#171310!important;border:2.5px solid #171310!important;
+  box-shadow:4px 4px 0 #171310!important}
+.sidebar .new-note-top kbd{background:#171310!important;color:#fffaf2!important;border-color:#171310!important}
+.sidebar .apoie-top{background:transparent!important;color:#5c5248!important;border:1.5px solid #5c5248!important;box-shadow:none!important}
+:root:not([data-theme="light"]) .sidebar .apoie-top{color:#e8d9c4!important;border-color:#8a7358!important}
+/* chips bege/preto, coleção laranja */
+:root[data-theme="light"] .chip,:root[data-theme="light"] .tag-chip:not([data-color-chip]),
+:root[data-theme="light"] .note-chips .chip,:root[data-theme="light"] .active-filter,
+:root[data-theme="light"] .download-chip{background:#f8ecdc!important;color:#171310!important;border:1.5px solid #171310!important}
+:root:not([data-theme="light"]) .chip,:root:not([data-theme="light"]) .tag-chip:not([data-color-chip]),
+:root:not([data-theme="light"]) .note-chips .chip,:root:not([data-theme="light"]) .active-filter,
+:root:not([data-theme="light"]) .download-chip{background:#2a211a!important;color:#fff6ea!important;border:1.5px solid #8a7358!important}
+:root .note-chips .collection-chip,:root .note-chips .collection-add{
+  background:#f97316!important;color:#171310!important;border:1.5px solid #171310!important;font-weight:800!important}
+.count,#noteCount{color:#c2530a!important}
+:root:not([data-theme="light"]) .count,:root:not([data-theme="light"]) #noteCount{color:#ffb37a!important}
+.eyebrow{color:#c2530a!important}
+:root:not([data-theme="light"]) .eyebrow{color:#ffb37a!important}
+.auth-copy h1 em{color:#f97316!important}
+:root[data-theme="light"] .auth-shell{background:#fffaf2!important}
+:root:not([data-theme="light"]) .auth-shell{background:#171310!important}
+:root[data-theme="light"] .auth-art{background:#f8ecdc!important;border:2.5px solid #171310!important;box-shadow:8px 8px 0 #f97316!important}
+:root:not([data-theme="light"]) .auth-art{background:#2a211a!important;border:1.5px solid #574433!important;box-shadow:8px 8px 0 rgba(249,115,22,.55)!important}
+.auth-art .art-note{background:#fffaf2!important;color:#171310!important;border:2px solid #171310!important}
+.auth-art .art-quote{color:#171310!important}
+.auth-art .art-caption{color:#c2530a!important}
+:root[data-theme="light"] .auth-panel input,:root[data-theme="light"] .modal-dialog input,
+:root[data-theme="light"] .modal-dialog textarea,:root[data-theme="light"] .modal-dialog select,
+:root[data-theme="light"] .sidebar select,:root[data-theme="light"] .graph-controls select{
+  background:#ffffff!important;color:#171310!important;border:2px solid #171310!important;border-radius:14px!important}
+:root:not([data-theme="light"]) .auth-panel input,:root:not([data-theme="light"]) .modal-dialog input,
+:root:not([data-theme="light"]) .modal-dialog textarea,:root:not([data-theme="light"]) .modal-dialog select,
+:root:not([data-theme="light"]) .sidebar select,:root:not([data-theme="light"]) .graph-controls select{
+  background:#171310!important;color:#fff6ea!important;border:1.5px solid #8a7358!important;border-radius:14px!important}
+.download-chip{background:#171310!important;color:#fffaf2!important;border-color:#171310!important}
+:root[data-theme="light"] .icon-button,:root[data-theme="light"] .tool-button,
+:root[data-theme="light"] .editor-tools .tool-button,:root[data-theme="light"] .theme-toggle,
+:root[data-theme="light"] .logout-button,:root[data-theme="light"] .close-sidebar,
+:root[data-theme="light"] .fit-button,:root[data-theme="light"] .empty-icon{
+  background:#f8ecdc!important;color:#171310!important;border:2px solid #171310!important}
+:root:not([data-theme="light"]) .icon-button,:root:not([data-theme="light"]) .tool-button,
+:root:not([data-theme="light"]) .editor-tools .tool-button,:root:not([data-theme="light"]) .theme-toggle,
+:root:not([data-theme="light"]) .logout-button,:root:not([data-theme="light"]) .close-sidebar,
+:root:not([data-theme="light"]) .fit-button,:root:not([data-theme="light"]) .empty-icon{
+  background:#2a211a!important;color:#fff6ea!important;border:1.5px solid #8a7358!important}
+.avatar{background:#f97316!important;color:#171310!important;border:2px solid #171310!important}
+/* coleções: linhas c/ menu, vazio convidando, alvo de soltar */
+.collection-row{display:flex;align-items:center;gap:4px}
+.collection-row .collection-main{flex:1;min-width:0}
+.collection-row .row-menu{flex:none;width:30px;height:30px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font-weight:900;cursor:pointer}
+.collection-empty{width:100%;padding:12px;border-radius:16px;border:2px dashed #f97316;
+  background:transparent;color:inherit;font:inherit;cursor:pointer;line-height:1.45}
+.collection-empty strong{color:#c2530a}
+:root:not([data-theme="light"]) .collection-empty strong{color:#ffb37a}
+#collectionList [data-collection].drop-target{background:#f97316!important;color:#171310!important;outline:3px solid #171310;outline-offset:1px}
+/* arrastar notas: alça visível, levanta, alvo marcado */
+.note-row{display:flex!important;align-items:center;gap:2px}
+.note-row .note-row-open{flex:1;min-width:0}
+.note-line{grid-template-columns:22px 28px minmax(0,1fr)!important}
+.drag-handle{flex:none;display:flex;align-items:center;justify-content:center;
+  width:24px;min-height:38px;border-radius:999px;cursor:grab;touch-action:none;
+  font-size:13px;font-weight:900;letter-spacing:-2px;color:#c2530a;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+:root:not([data-theme="light"]) .drag-handle{color:#ffb37a}
+.drag-handle:active{cursor:grabbing;background:#f97316;color:#171310}
+.note-row.drag-lift,.note-line.drag-lift{box-shadow:8px 12px 0 rgba(249,115,22,.85)!important;
+  outline:2.5px solid #f97316;opacity:.96;transition:none!important;animation:none!important}
+.note-row.drop-before,.note-line.drop-before{outline:3px dashed #f97316;outline-offset:2px}
+.kanban-row.dragging{opacity:.55;outline:2.5px solid #f97316}
+.kanban-col.dragover{outline:3px dashed #f97316;outline-offset:2px}
+/* mapa de ideias legível nos dois temas */
+.graph-canvas{touch-action:none;min-height:52vh}
+.graph-edge{stroke:#c2530a!important;stroke-width:2!important;opacity:.75}
+:root:not([data-theme="light"]) .graph-edge{stroke:#ffb37a!important}
+.graph-edge-hit{stroke:transparent;stroke-width:18;cursor:pointer;pointer-events:stroke}
+.graph-node{cursor:pointer}
+.graph-node circle{fill:#f97316!important;stroke:#171310!important;stroke-width:2.5!important}
+.graph-node text{fill:#171310!important;font-weight:800!important;font-size:13px;text-anchor:middle;
+  paint-order:stroke;stroke:#fffaf2;stroke-width:4px}
+:root:not([data-theme="light"]) .graph-node text{fill:#fff6ea!important;stroke:#171310}
+.graph-node.is-selected circle,.graph-node.link-from circle{fill:#171310!important;stroke:#f97316!important;stroke-width:4!important}
+:root:not([data-theme="light"]) .graph-node.is-selected circle,
+:root:not([data-theme="light"]) .graph-node.link-from circle{fill:#fff6ea!important}
+#mapLinkMode.on{background:#f97316!important;color:#171310!important;border:2px solid #171310!important;font-weight:900}
+.graph-empty{pointer-events:none}
+.graph-controls{flex-wrap:wrap;gap:6px}
+/* conteúdo mais acima (Jean) — menu/editor/vazio/login começam alto,
+   topbar inteira continua visível no APK */
+.sidebar-scroll{padding-top:4px!important}
+.sidebar-top{padding-top:6px!important;padding-bottom:2px!important}
+.notes-section .note-list{gap:7px;padding:2px 4px 8px 2px}
+.nav-section{margin-top:10px!important}
+.editor-wrap,.note-editor,.editorView{padding-top:6px!important}
+#noteTitle{margin-top:2px!important}
+.empty-state{padding-top:4vh!important;margin-top:0!important}
+.auth-shell{align-items:start!important;padding-top:18px!important}
+.auth-panel{padding-top:8px!important}
+.graph-heading,.board-view .graph-heading{padding-top:8px!important;margin-top:0!important}
+.main-area{padding-top:0!important}
+@media(max-width:760px){
+  .auth-shell{padding-top:10px!important}
+  .empty-state{padding-top:3vh!important}
+  .graph-canvas{min-height:48vh}
+  .drag-handle{width:26px}
+}
+/* Apoie menor e mais discreto, acima de Nova nota (Jean 3.1) */
+.sidebar .apoie-top{align-self:flex-start!important;width:auto!important;min-height:0!important;
+  padding:1px 8px!important;margin:2px 0 5px 2px!important;font-size:9.5px!important;
+  line-height:1.5!important;letter-spacing:.02em!important;opacity:.85}
+.sidebar .apoie-top .apoie-label{font-size:9.5px!important;font-weight:700!important}

@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f6ecd9">
-  <meta name="description" content="Entrelinhas — notas em Markdown com pastas, etiquetas e mapa de ideias. Grátis, com a sua conta.">
+  <meta name="theme-color" content="#fffaf2">
+  <meta name="description" content="Entrelinhas — notas em Markdown com coleções, etiquetas e mapa de ideias. Grátis, com a sua conta.">
   <title>Entrelinhas — seu espaço de ideias</title>
   <meta property="og:title" content="Entrelinhas — seu espaço de ideias">
-  <meta property="og:description" content="Notas em Markdown com pastas, etiquetas e mapa de ideias. Grátis, com a sua conta.">
+  <meta property="og:description" content="Notas em Markdown com coleções, etiquetas e mapa de ideias. Grátis, com a sua conta.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://gracilianojean.github.io/entrelinhas/assets/og-entrelinhas.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -56,11 +56,14 @@
     <aside id="sidebar" class="sidebar" aria-label="Menu">
       <div class="sidebar-top"><a class="wordmark" href="#"><img class="brand-icon" src="assets/icone-192.png" alt="" width="34" height="34"><span>entrelinhas</span></a><button id="closeSidebar" class="icon-button close-sidebar" aria-label="Fechar menu">×</button></div>
       <div class="sidebar-scroll" id="sidebarScroll">
-        <button id="newNote" class="new-note-button new-note-top"><span class="plus">＋</span><span>Nova nota</span><kbd>⌘ N</kbd></button>
         <button class="nav-item apoie-item apoie-top" id="apoieBtn"><span class="apoie-label">Apoie o projeto</span></button>
+        <button id="newNote" class="new-note-button new-note-top"><span class="plus">＋</span><span>Nova nota</span><kbd>⌘ N</kbd></button>
         <div class="notes-section"><div class="section-heading"><p class="section-label" id="notesHeading">TODAS AS NOTAS</p><select id="sortSelect" aria-label="Ordenar notas"><option value="recent">Recentes</option><option value="old">Antigas</option><option value="title">Título</option><option value="manual">Manual</option></select><button id="sidebarAdd" class="tiny-add" aria-label="Criar nota">＋</button></div>
           <div id="activeFilter" class="active-filter" hidden></div>
           <div id="noteList" class="note-list"></div>
+        </div>
+        <div class="nav-section collections-section"><div class="section-heading"><p class="section-label">COLEÇÕES</p><button id="addCollection" class="tiny-add" aria-label="Nova coleção">＋</button></div>
+          <div id="collectionList"></div>
         </div>
         <button class="nav-item" id="navAllNotes"><span class="nav-symbol">▤</span> Todas as notas <span id="noteCount" class="count">0</span></button>
         <button class="nav-item" id="navMap"><span class="nav-symbol graph-symbol">⌘</span> Mapa de ideias</button>
@@ -71,9 +74,6 @@
           <div id="orgList"></div>
         </div>
 
-        <div class="nav-section"><div class="section-heading"><p class="section-label">PASTAS</p><button id="expandFolders" class="tiny-add folder-mini" aria-label="Expandir tudo" title="Expandir tudo">⊞</button><button id="collapseFolders" class="tiny-add folder-mini" aria-label="Recolher tudo" title="Recolher tudo">⊟</button><button id="addFolder" class="tiny-add" aria-label="Nova pasta">＋</button></div>
-          <div id="folderTree" class="folder-tree"></div>
-        </div>
 
         <div class="nav-section" id="tagsSection"><p class="section-label">#ETIQUETAS</p><div id="tagList" class="tag-list"></div></div>
 
@@ -83,24 +83,17 @@
           <button class="nav-item" id="navCalendar"><span class="nav-symbol">▤</span> Calendário</button>
           <button class="nav-item" id="navKanban"><span class="nav-symbol">▥</span> Kanban</button>
         </div>
-        <div class="nav-section"><div class="section-heading"><p class="section-label">COLEÇÕES</p><button id="addCollection" class="tiny-add" aria-label="Nova coleção">＋</button></div>
-          <div id="collectionList"></div>
-        </div>
-        <div class="nav-section"><div class="section-heading"><p class="section-label">PASTAS INTELIGENTES</p><button id="addSmart" class="tiny-add" aria-label="Nova pasta inteligente">＋</button></div>
-          <div id="smartList"></div>
-        </div>
 
         <div class="nav-section import-export"><p class="section-label">IMPORTAR E EXPORTAR</p>
           <button class="nav-item" id="importMdBtn"><span class="nav-symbol">↓</span> Importar Markdown</button>
-          <button class="nav-item" id="importFolderBtn"><span class="nav-symbol">↓</span> Importar pasta (.zip)</button>
           <button class="nav-item" id="exportAllBtn"><span class="nav-symbol">↑</span> Exportar tudo (.zip)</button>
           <button class="nav-item" id="backupBtn"><span class="nav-symbol">⛉</span> Backup completo</button>
           <button class="nav-item" id="downloadAppBtn" hidden><span class="nav-symbol">⇩</span> Baixar o aplicativo</button>
         </div>
       </div>
       <div class="sidebar-bottom">
-        <div class="counts-footer" id="countsFooter">0 notas, 0 pastas</div>
-        <div class="version-label">entrelinhas 3.0</div>
+        <div class="counts-footer" id="countsFooter">0 notas</div>
+        <div class="version-label">entrelinhas 3.1</div>
         <div class="user-row"><div class="avatar" id="userAvatar">e</div><div class="user-meta"><strong id="userEmail">conta</strong><span>Seu espaço pessoal</span></div>
           <button class="theme-toggle mini" type="button" data-theme-toggle aria-label="Alternar tema"></button>
           <button id="logout" class="icon-button logout-button" aria-label="Sair" title="Sair">↗</button></div>
@@ -164,10 +157,11 @@
       </section>
 
       <section id="graphView" class="graph-view" hidden>
-        <div class="graph-heading"><div><p class="eyebrow">VISÃO GERAL</p><h1>Mapa de ideias</h1><p>Arraste para mover, pinçe ou use a roda para aproximar. Toque num nó para abrir.</p></div>
+        <div class="graph-heading"><div><p class="eyebrow">VISÃO GERAL</p><h1>Mapa de ideias</h1><p id="mapHint">Toque numa nota para abrir. Arraste o fundo para mover, pinçe para aproximar. Para ligar: toque em <strong>Ligar notas</strong>, depois na primeira e na segunda nota. Toque numa linha para tirar a ligação.</p></div>
           <div class="graph-controls">
             <select id="mapTagFilter" aria-label="Filtrar mapa por etiqueta"></select>
-            <select id="mapFolderFilter" aria-label="Filtrar mapa por pasta"></select>
+            <select id="mapCollectionFilter" aria-label="Filtrar mapa por coleção"></select>
+            <button id="mapLinkMode" class="fit-button" aria-pressed="false">Ligar notas</button>
             <button id="mapClearFilter" class="fit-button" hidden>Limpar filtro</button>
             <button id="zoomOut" class="icon-button" aria-label="Diminuir zoom">−</button>
             <button id="zoomIn" class="icon-button" aria-label="Aumentar zoom">＋</button>
@@ -176,7 +170,7 @@
         </div>
         <div id="graphCanvas" class="graph-canvas">
           <svg id="graphSvg" role="img" aria-label="Grafo de conexões entre suas notas"></svg>
-          <div id="graphEmpty" class="graph-empty" hidden><div class="empty-icon">⌁</div><strong>Ainda não há conexões</strong><span>Use <code>[[nome da nota]]</code> para ligar suas ideias.</span></div>
+          <div id="graphEmpty" class="graph-empty" hidden><div class="empty-icon">⌁</div><strong>Ainda não há ligações</strong><span>Escreva <code>[[nome da outra nota]]</code> dentro de uma nota — ou toque em <strong>Ligar notas</strong> aqui no mapa e toque em duas notas.</span></div>
           <div class="graph-legend"><span class="legend-dot"></span> Suas notas <span id="graphTotal">0 notas</span></div>
         </div>
       </section>
@@ -202,8 +196,6 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <input id="mdFileInput" type="file" accept=".md,.markdown,text/markdown,text/plain" multiple hidden>
-  <input id="folderZipInput" type="file" accept=".zip,application/zip" hidden>
-  <input id="folderDirInput" type="file" webkitdirectory multiple hidden>
   <input id="backupFileInput" type="file" accept=".json,application/json" hidden>
   <input id="attachInput" type="file" multiple hidden>
   <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>

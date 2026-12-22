@@ -1,12 +1,12 @@
 {
   "name": "Entrelinhas",
   "short_name": "Entrelinhas",
-  "description": "Notas em Markdown com pastas, etiquetas e mapa de ideias. Grátis.",
+  "description": "Notas em Markdown com coleções, etiquetas e mapa de ideias. Grátis.",
   "lang": "pt-BR",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f3ead9",
-  "theme_color": "#f3ead9",
+  "background_color": "#fffaf2",
+  "theme_color": "#fffaf2",
   "icons": [
     {
       "src": "assets/icone-192.png",
