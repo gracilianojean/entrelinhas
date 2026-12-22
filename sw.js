@@ -1,16 +1,18 @@
-/* Entrelinhas — HTML sempre da rede (nunca versão velha); ícones em cache. */
-const CACHE = 'entrelinhas-v23';
+/* Entrelinhas 3.14 — HTML/JS/CSS sempre da rede sem cache; troca de
+   versão apaga caches velhos e assume as abas na hora. */
+const CACHE = 'entrelinhas-v25';
 self.addEventListener('install', e => { self.skipWaiting(); });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys =>
-    Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))));
+  e.waitUntil(caches.keys()
+    .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return; // Firebase/preview: direto
   if (e.request.mode === 'navigate' || url.pathname.endsWith('.html') ||
       url.pathname.endsWith('.js') || url.pathname.endsWith('.css')) {
-    e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+    e.respondWith(fetch(e.request, { cache: 'no-store' }).catch(() => caches.match(e.request)));
     return;
   }
   e.respondWith(caches.match(e.request).then(hit => {

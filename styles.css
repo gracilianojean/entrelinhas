@@ -300,13 +300,13 @@ body{transition:background .25s,color .25s}
    Nothing You Could Do (manuscrita fina), Bricolage Grotesque
    (sans forte p/ títulos e números), Instrument Sans (interface).
    ============================================================ */
-@font-face{font-family:'Lora';src:url('assets/fonts/Lora-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Lora';src:url('assets/fonts/Lora-Italic.ttf') format('truetype');font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:'Lora';src:url('assets/fonts/Lora-Bold.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:'Nothing You Could Do';src:url('assets/fonts/NothingYouCouldDo-Regular.ttf') format('truetype');font-display:swap}
-@font-face{font-family:'Bricolage Grotesque';src:url('assets/fonts/BricolageGrotesque-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
-@font-face{font-family:'Instrument Sans';src:url('assets/fonts/InstrumentSans-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
-@font-face{font-family:'Instrument Sans';src:url('assets/fonts/InstrumentSans-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Lora';src:url('assets/fonts/Lora-Regular.ttf?v=314') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Lora';src:url('assets/fonts/Lora-Italic.ttf?v=314') format('truetype');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Lora';src:url('assets/fonts/Lora-Bold.ttf?v=314') format('truetype');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Nothing You Could Do';src:url('assets/fonts/NothingYouCouldDo-Regular.ttf?v=314') format('truetype');font-display:swap}
+@font-face{font-family:'Bricolage Grotesque';src:url('assets/fonts/BricolageGrotesque-Bold.ttf?v=314') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Instrument Sans';src:url('assets/fonts/InstrumentSans-Regular.ttf?v=314') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Instrument Sans';src:url('assets/fonts/InstrumentSans-Bold.ttf?v=314') format('truetype');font-weight:700;font-display:swap}
 :root{
   --sans:'Instrument Sans',system-ui,sans-serif;
   --serif:'Lora',Georgia,serif;
@@ -3598,3 +3598,116 @@ button:active{transform:scale(.96)}
 html body .sidebar .nav-item.white-name:not(.active),
 html body .sidebar .nav-item.white-name:not(.active) *{
   color:#ffffff!important;opacity:1!important;font-weight:900!important}
+
+/* ===== 3.13 (Jean): branco tambem via -webkit-text-fill-color
+   (WebView pode pintar o texto por essa propriedade). ===== */
+.sidebar .white-name:not(.active),
+.sidebar .white-name:not(.active):hover,
+.sidebar .white-name:not(.active):focus-visible,
+.sidebar .white-name:not(.active) *,
+html body .sidebar .nav-item.white-name:not(.active),
+html body .sidebar .nav-item.white-name:not(.active) *{
+  color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;opacity:1!important;font-weight:900!important}
+
+/* ===== 3.14 (Jean): TODOS os nomes soltos da aba PRETOS, cada um
+   num card bege (creme #f8ecdc, borda preta, sombra dura, pílula).
+   Sem nome branco: Ideias, Mapa, organizacao, etiquetas, vistas,
+   importar/exportar, colecoes — tudo preto sobre bege. ===== */
+html body .sidebar .nav-item:not(.apoie-top),
+html body .sidebar .tag-row,
+html body .sidebar .collection-empty{
+  background:#f8ecdc!important;color:#171310!important;
+  -webkit-text-fill-color:#171310!important;opacity:1!important;
+  border:2px solid #171310!important;border-radius:999px!important;
+  box-shadow:3px 3px 0 #171310!important;
+  padding:9px 14px!important;margin:5px 0!important;width:100%!important;
+  font-weight:800!important}
+html body .sidebar .nav-item:not(.apoie-top) *,
+html body .sidebar .tag-row *,
+html body .sidebar .collection-empty *{
+  color:#171310!important;-webkit-text-fill-color:#171310!important;opacity:1!important}
+html body .sidebar .nav-item:not(.apoie-top):hover,
+html body .sidebar .tag-row:hover,
+html body .sidebar .collection-empty:hover{
+  background:#f3e2c8!important;color:#171310!important;
+  -webkit-text-fill-color:#171310!important;transform:translate(-1px,-1px)}
+html body .sidebar .nav-item:not(.apoie-top):hover *,
+html body .sidebar .tag-row:hover *{
+  color:#171310!important;-webkit-text-fill-color:#171310!important}
+/* ativo: laranja clarinho + borda mais grossa, texto preto */
+html body .sidebar .nav-item:not(.apoie-top).active,
+html body .sidebar .tag-row.active,
+html body .sidebar .collection-row.active .collection-main{
+  background:#ffd9b8!important;color:#171310!important;
+  -webkit-text-fill-color:#171310!important;
+  border:2.5px solid #171310!important;box-shadow:3px 3px 0 #171310!important}
+html body .sidebar .nav-item:not(.apoie-top).active *,
+html body .sidebar .tag-row.active *{
+  color:#171310!important;-webkit-text-fill-color:#171310!important}
+/* colecao: card bege unico (nome + botao ...) */
+html body .sidebar .collection-row{
+  display:flex!important;align-items:center!important;gap:6px!important;
+  background:#f8ecdc!important;border:2px solid #171310!important;
+  border-radius:999px!important;box-shadow:3px 3px 0 #171310!important;
+  padding:2px 6px 2px 2px!important;margin:5px 0!important}
+html body .sidebar .collection-row .collection-main{
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  margin:0!important;flex:1!important;min-width:0!important}
+html body .sidebar .collection-row.active{
+  background:#ffd9b8!important;border:2.5px solid #171310!important}
+html body .sidebar .collection-row .row-menu{
+  background:#f8ecdc!important;color:#171310!important;
+  -webkit-text-fill-color:#171310!important;
+  border:2px solid #171310!important;border-radius:999px!important;
+  box-shadow:2px 2px 0 #171310!important;opacity:1!important;flex:none!important}
+/* modelos, + de secao e conta tambem em card bege preto */
+html body .sidebar .template-chip{
+  background:#f8ecdc!important;color:#171310!important;
+  -webkit-text-fill-color:#171310!important;
+  border:2px solid #171310!important;box-shadow:2px 2px 0 #171310!important;
+  font-weight:800!important}
+html body .sidebar .tiny-add{
+  background:#f8ecdc!important;color:#171310!important;
+  -webkit-text-fill-color:#171310!important;
+  border:2px solid #171310!important;border-radius:999px!important;
+  box-shadow:2px 2px 0 #171310!important;width:28px!important;height:28px!important;
+  display:inline-grid!important;place-items:center!important;opacity:1!important}
+html body .sidebar .user-row{
+  background:#f8ecdc!important;border:2px solid #171310!important;
+  border-radius:999px!important;box-shadow:3px 3px 0 #171310!important;
+  padding:6px 10px!important;margin-top:6px!important}
+html body .sidebar .user-row *,
+html body .sidebar .wordmark,
+html body .sidebar .wordmark *{
+  color:#171310!important;-webkit-text-fill-color:#171310!important;opacity:1!important}
+html body .sidebar .tag-list{display:flex!important;flex-direction:column!important}
+@media (prefers-reduced-motion:reduce){
+  html body .sidebar .nav-item:not(.apoie-top):hover,
+  html body .sidebar .tag-row:hover{transform:none!important}}
+/* 3.14: vence tambem as regras antigas por ID (branco 3.8/3.9) */
+html body .sidebar #navMap,html body .sidebar #navGrid,
+html body .sidebar #navCalendar,html body .sidebar #navKanban,
+html body .sidebar #navAllNotes,html body .sidebar #importMdBtn,
+html body .sidebar #exportAllBtn,html body .sidebar #backupBtn,
+html body .sidebar #downloadAppBtn,html body .sidebar #addCollection,
+html body .sidebar #sidebarAdd,
+html body .sidebar #orgList .nav-item,
+html body .sidebar .collection-main,
+html body .sidebar .user-meta strong,html body .sidebar .user-meta span,
+html body .sidebar #navMap *,html body .sidebar #navGrid *,
+html body .sidebar #navCalendar *,html body .sidebar #navKanban *,
+html body .sidebar #navAllNotes *,html body .sidebar #importMdBtn *,
+html body .sidebar #exportAllBtn *,html body .sidebar #backupBtn *,
+html body .sidebar #downloadAppBtn *,html body .sidebar #orgList .nav-item *,
+html body .sidebar .collection-main *{
+  color:#171310!important;-webkit-text-fill-color:#171310!important;opacity:1!important}
+html body .sidebar .wordmark span::after{color:#171310!important}
+html body .sidebar #navMap:hover,html body .sidebar #navGrid:hover,
+html body .sidebar #navCalendar:hover,html body .sidebar #navKanban:hover,
+html body .sidebar #importMdBtn:hover,html body .sidebar #backupBtn:hover,
+html body .sidebar #addCollection:hover{
+  background:#f3e2c8!important;color:#171310!important;
+  -webkit-text-fill-color:#171310!important}
+html body .sidebar #addCollection,html body .sidebar #sidebarAdd{
+  background:#f8ecdc!important;border:2px solid #171310!important;
+  border-radius:999px!important;box-shadow:2px 2px 0 #171310!important}
