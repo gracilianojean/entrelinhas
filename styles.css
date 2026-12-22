@@ -501,3 +501,157 @@ mark{color:inherit;border-radius:3px;padding:0 2px}
 .title-input{margin:12px 0 6px}
 .props-row{display:none!important}
 @media(max-width:760px){.editor{padding-top:14px}.title-input{margin-top:10px}}
+
+/* ===== 1.4: encaixe no celular (compacto, sem estourar) + noturno elegante ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{max-width:100%;overflow-x:hidden}
+*,*::before,*::after{min-width:0}
+img,svg,video,canvas{max-width:100%}
+.auth-shell,.app-shell,.main-area,.editor-view,.board-view,.graph-view{max-width:100vw}
+.editor{width:min(760px,100%)}
+.modal-dialog,.search-dialog{max-width:calc(100vw - 24px);max-height:calc(100dvh - 32px);overflow-y:auto}
+.overlay{padding:12px;align-items:center}
+.search-overlay,.overlay{box-sizing:border-box}
+.kanban-board{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.card-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
+.calendar-grid{grid-template-columns:repeat(7,minmax(0,1fr))}
+.graph-controls{flex-wrap:wrap;justify-content:flex-end}
+.markdown-preview table{display:block;overflow-x:auto}
+/* Mensagens (toast) sempre visíveis: no topo, acima do teclado e de tudo */
+.toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);bottom:auto;left:50%;
+  transform:translate(-50%,-8px);z-index:999;width:max-content;max-width:calc(100vw - 32px);
+  padding:10px 16px;font-size:13px;line-height:1.45;text-align:center;overflow-wrap:anywhere;
+  box-shadow:0 10px 34px rgba(0,0,0,.35)}
+.toast.show{transform:translate(-50%,0)}
+.reminder-banner{max-width:calc(100vw - 24px)}
+@media(max-width:760px){
+  /* Login compacto, cabe inteiro sem rolar em telas comuns */
+  .auth-panel{width:calc(100% - 36px);max-width:420px;padding:20px 0 16px;min-height:100dvh;justify-content:flex-start}
+  .auth-copy{margin:26px 0 18px}
+  .auth-copy h1{font-size:clamp(27px,8vw,34px);line-height:1.15}
+  .auth-copy>p:last-child{margin:10px 0 0;line-height:1.55;font-size:14px}
+  .auth-panel label{margin:12px 0 6px}
+  .auth-panel input{padding:11px 13px}
+  .form-error{min-height:0;margin-top:8px;font-size:13px;line-height:1.4}
+  .form-error:empty{display:none}
+  .auth-switch{margin:16px 0 8px}
+  .auth-footnote{margin-top:18px;line-height:1.55}
+  .eyebrow{font-size:14px}
+  /* Nota: barra de ícones compacta, alinhada à esquerda, sem esticar */
+  .editor{width:calc(100% - 32px);padding:12px 0 22px}
+  .editor-meta{flex-wrap:nowrap;gap:5px;align-items:center;font-size:11px;overflow:hidden}
+  .meta-label,.meta-separator{flex:none}
+  #updatedLabel{flex:none;white-space:nowrap}
+  .editor-tools{width:auto;flex:1 1 auto;min-width:0;margin-left:4px;gap:1px;
+    justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+  .tool-button{flex:none;width:30px;height:30px;min-height:30px;padding:0;font-size:15px}
+  .tool-button svg{display:block}
+  .note-chips{margin-top:6px}
+  .title-input{font-size:26px;line-height:1.2;margin:8px 0 4px}
+  .content-input,.markdown-preview{font-size:16px;line-height:1.75;min-height:38dvh}
+  .topbar{height:50px;padding:0 10px}
+  .editor-view{min-height:calc(100dvh - 50px)}
+  .sidebar{width:min(320px,88vw)}
+  .board-view,.graph-view{padding:18px 14px}
+  .graph-heading{flex-wrap:wrap;gap:10px}
+  .graph-heading h1{font-size:23px}
+  .reminder-banner{margin:10px 12px 0}
+  .public-shell{padding:22px 12px}
+  .public-note{padding:22px 18px}
+  .public-note h1{font-size:27px;overflow-wrap:anywhere}
+  .link-card img{width:76px;height:60px}
+  .pix-qr svg{width:min(210px,70vw);height:auto}
+}
+/* ===== Modo noturno elegante: papel quase-preto quente, dourado fosco =====
+   fundo #1c1917 · painel #24201c · painel-2 #2c2721 · bordas #3d362d/#554a3c
+   texto creme #f3ead9 · secundário #cbb99d · discreto #a89478
+   dourado #d9a86c · manuscrita rosa claro #f2a7b3 · perigo #f0a08e */
+:root:not([data-theme="light"]){
+  --bg:#1c1917;--panel:#24201c;--panel-2:#2c2721;--border:#3d362d;--border-2:#554a3c;
+  --text:#f3ead9;--muted:#cbb99d;--subtle:#a89478;--accent:#d9a86c;--accent-soft:#3a2f22;
+  --danger:#f0a08e;--hand-red:#f2a7b3;
+  --hl-limao:rgba(190,242,100,.26);--hl-laranja:rgba(253,186,116,.30);
+  --hl-lilas:rgba(196,181,253,.30);--hl-amarelo:rgba(253,224,71,.26);
+  --hl-rosa:rgba(249,168,212,.28);--hl-azul:rgba(125,211,252,.28);
+  --hl-vermelho:rgba(252,165,165,.32);
+}
+:root:not([data-theme="light"]) body{background:var(--bg);color:var(--text)}
+:root:not([data-theme="light"]) .auth-shell{background:var(--bg)}
+:root:not([data-theme="light"]) .sidebar,:root:not([data-theme="light"]) .main-area{background:var(--panel)}
+:root:not([data-theme="light"]) .auth-panel input{background:var(--panel);border-color:var(--border-2);color:var(--text)}
+:root:not([data-theme="light"]) .button-primary{background:var(--accent);color:#241a0f}
+:root:not([data-theme="light"]) .toast{background:#f3ead9;color:#262019}
+:root:not([data-theme="light"]) .modal-dialog,:root:not([data-theme="light"]) .search-dialog,
+:root:not([data-theme="light"]) .note-card,:root:not([data-theme="light"]) .kanban-card,
+:root:not([data-theme="light"]) .link-card,:root:not([data-theme="light"]) .attachment,
+:root:not([data-theme="light"]) .public-note,:root:not([data-theme="light"]) .graph-canvas{
+  background:var(--panel-2);border-color:var(--border);color:var(--text)}
+:root:not([data-theme="light"]) .modal-dialog input,:root:not([data-theme="light"]) .modal-dialog select,
+:root:not([data-theme="light"]) .modal-dialog textarea{background:var(--panel);border-color:var(--border-2);color:var(--text)}
+:root:not([data-theme="light"]) .tool-button{color:var(--muted)}
+:root:not([data-theme="light"]) .tool-button.on,:root:not([data-theme="light"]) .tool-button.sliding-active{
+  background:var(--accent-soft);color:var(--accent)}
+:root:not([data-theme="light"]) .graph-node text{fill:var(--text)}
+:root:not([data-theme="light"]) .graph-node circle{fill:var(--panel-2);stroke:var(--accent)}
+:root:not([data-theme="light"]) .graph-edge{stroke:var(--subtle)}
+
+/* ===== 1.4 tema cores Claude (só cores) + grão de papel bem visível =====
+   Claro: fundo #F0EEE6 · painel #FAF9F5 · painel-2 #F5F2EA · bordas #E3DED2/#CFC7B4
+   texto #26241F · secundário #6B675E · discreto #7A7568 · argila #D97757
+   argila p/ texto/botão #B3552F (branco por cima, contraste 4.93) · manuscrita #A93442
+   Escuro: fundo #1F1E1D · painel #262624 · painel-2 #2E2C29 · bordas #3E3B36/#555049
+   texto #F0EEE6 · secundário #C9C2B4 · discreto #A39B8C · argila clara #E08A67 */
+:root[data-theme="light"]{
+  --bg:#f0eee6;--panel:#faf9f5;--panel-2:#f5f2ea;--border:#e3ded2;--border-2:#cfc7b4;
+  --text:#26241f;--muted:#6b675e;--subtle:#7a7568;--accent:#b3552f;--accent-soft:#f3e2d8;
+  --danger:#a93442;--hand-red:#a93442;
+}
+:root:not([data-theme="light"]){
+  --bg:#1f1e1d;--panel:#262624;--panel-2:#2e2c29;--border:#3e3b36;--border-2:#555049;
+  --text:#f0eee6;--muted:#c9c2b4;--subtle:#a39b8c;--accent:#e08a67;--accent-soft:#3d2e26;
+  --danger:#f0a08e;--hand-red:#eda3ad;
+}
+body{background:var(--bg);color:var(--text)}
+.auth-shell{background:var(--bg)}
+.sidebar,.main-area{background:var(--panel)}
+.button-primary{background:#b3552f;color:#fff;border:0}
+.button-primary:hover{background:#a34c29}
+:root:not([data-theme="light"]) .button-primary{background:#d97757;color:#26241f}
+:root:not([data-theme="light"]) .button-primary:hover{background:#e08a67}
+.brand-mark{color:#b3552f;border-color:var(--border-2)}
+:root:not([data-theme="light"]) .brand-mark{color:#e08a67}
+.auth-copy h1 em{color:#b3552f}
+:root:not([data-theme="light"]) .auth-copy h1 em{color:#e08a67}
+.toast{background:#26241f;color:#faf9f5}
+:root:not([data-theme="light"]) .toast{background:#f0eee6;color:#26241f}
+.tool-button.on,.tool-button.sliding-active{background:var(--accent-soft);color:var(--accent)}
+/* Grão de papel/filme: ruído SVG embutido, sem arquivo externo, sem bloquear toque.
+   Opacidade baixa p/ o texto continuar legível nos dois temas. */
+body::after{content:"";position:fixed;inset:-40px;z-index:900;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.07;mix-blend-mode:multiply}
+:root:not([data-theme="light"]) body::after{opacity:.09;mix-blend-mode:overlay}
+@media (prefers-reduced-motion:reduce){body::after{animation:none}}
+
+/* ===== 1.4 leitura tipo Xiaomi: papel sépia granulado, contraste suave =====
+   Claro sépia: fundo #EFE6D0 · painel #F7F0DD · painel-2 #F1E8D2
+   bordas #DDD0B4/#C9B992 · texto marrom suave #3B3428 · secundário #6F6455
+   discreto #7D7261 · argila #B3552F (botão, branco por cima) · manuscrita #A34A3C
+   Escuro quente: fundo #211D18 · painel #29241E · painel-2 #322B23
+   texto #EDE3D0 · secundário #C4B59C · argila clara #E08A67 */
+:root[data-theme="light"]{
+  --bg:#efe6d0;--panel:#f7f0dd;--panel-2:#f1e8d2;--border:#ddd0b4;--border-2:#c9b992;
+  --text:#3b3428;--muted:#6f6455;--subtle:#7d7261;--accent:#b3552f;--accent-soft:#efd9c4;
+  --danger:#a34a3c;--hand-red:#a34a3c;
+}
+:root:not([data-theme="light"]){
+  --bg:#211d18;--panel:#29241e;--panel-2:#322b23;--border:#453b2f;--border-2:#5d5040;
+  --text:#ede3d0;--muted:#c4b59c;--subtle:#a89478;--accent:#e08a67;--accent-soft:#403126;
+  --danger:#f0a08e;--hand-red:#eda3ad;
+}
+body{background:var(--bg);color:var(--text)}
+.auth-shell{background:var(--bg)}
+.sidebar,.main-area{background:var(--panel)}
+.auth-panel input{background:var(--panel);border-color:var(--border-2);color:var(--text)}
+body::after{opacity:.10}
+:root:not([data-theme="light"]) body::after{opacity:.09}
