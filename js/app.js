@@ -32,7 +32,7 @@ function modal(html) {
   const first = d.querySelector('input,textarea,select,button'); if (first) setTimeout(() => first.focus(), 30);
   return d;
 }
-function closeModal() { $('#modalOverlay').hidden = true; $('#modalDialog').innerHTML = ''; }
+function closeModal() { $('#modalOverlay').hidden = true; const d = $('#modalDialog'); d.innerHTML = ''; d.classList.remove('draw-full'); }
 $('#modalOverlay').addEventListener('click', e => { if (e.target.id === 'modalOverlay') closeModal(); });
 function confirmBox(title, body, okLabel = 'Confirmar', danger = false) {
   return new Promise(resolve => {
@@ -411,6 +411,8 @@ function createNote(template, folderId = null) {
   return n;
 }
 $('#newNote').onclick = () => createNote();
+$('#newDrawNote').onclick = () => { const n = createNote({ title: 'Desenho', content: '' }); closeSidebarMobile(); drawBox(n); };
+const _ed = $('#emptyDraw'); if (_ed) _ed.onclick = () => { const n = createNote({ title: 'Desenho', content: '' }); drawBox(n); };
 $('#topNew').onclick = () => createNote();
 $('#sidebarAdd').onclick = () => createNote();
 $('#emptyCreate').onclick = () => createNote();
@@ -502,6 +504,7 @@ function renderChips(n) {
   const tags = C.extractTags(displayContent(n));
   const cols = X.noteCollections(n);
   $('#noteChips').innerHTML =
+    `<button class="tag-chip draw-chip" data-chip-draw title="Desenhar e rabiscar nesta nota">✎ Desenhar</button>` +
     cols.map(c => `<button class="tag-chip collection-chip" data-chip-collection="${C.esc(c)}">❏ ${C.esc(c)}</button>`).join('') +
     `<button class="tag-chip collection-add" data-chip-collections title="Coleções desta nota">❏ Coleções</button>` +
     tags.map(t => `<button class="tag-chip" data-chip-tag="${C.esc(t)}">#${C.esc(t)}</button>`).join('') +
@@ -513,7 +516,8 @@ function renderChips(n) {
     (n.publicToken ? `<span class="tag-chip">◎ pública por link</span>` : '') +
     (n.locked ? `<span class="tag-chip">⚿ bloqueada</span>` : '');
   wireSliding($('#noteChips'), 'button.tag-chip', b => {
-    if (b.dataset.chipCollection) setFilter({ kind: 'collection', name: b.dataset.chipCollection }, 'Coleção: ' + b.dataset.chipCollection);
+    if (b.hasAttribute('data-chip-draw')) drawBox(n);
+    else if (b.dataset.chipCollection) setFilter({ kind: 'collection', name: b.dataset.chipCollection }, 'Coleção: ' + b.dataset.chipCollection);
     else if (b.hasAttribute('data-chip-collections')) collectionsBox(n);
     else if (b.dataset.chipTag) setFilter({ kind: 'tag', tag: b.dataset.chipTag }, '#' + b.dataset.chipTag);
     else if (b.hasAttribute('data-reminder-chip')) reminderBox(n);
@@ -529,6 +533,7 @@ const TOOLS = [
   ['preview', '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>', 'Visualizar'],
   ['focus', '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></svg>', 'Foco'],
   ['attach', '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 12.5-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8L13 5a3.7 3.7 0 0 1 5.2 5.2l-8.2 8.2a1.8 1.8 0 0 1-2.6-2.6L15 8.2"/></svg>', 'Anexar'],
+  ['draw', '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20c4-1 12-9 14.5-14.5a2.1 2.1 0 0 0-3-3C10 5 4.5 12 4 20Z"/><path d="M4 20c2-4 6-8 10-10"/></svg>', 'Desenhar'],
   ['hashtag', '#', 'Etiqueta'],
   ['highlight', '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 15-4.5 4.5L3 21l1.5-.5L9 16"/><path d="m14.5 4.5 5 5L10 19H5v-5Z"/><path d="M13 6l5 5"/></svg>', 'Marca-texto'],
   ['reminder', '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 9.5V13l2.5 1.5M5 3 2.5 5.5M19 3l2.5 2.5"/></svg>', 'Lembrete'],
@@ -561,7 +566,7 @@ function wireSliding(row, selector, action) {
 }
 function renderTools(n) {
   $('#editorTools').innerHTML = TOOLS.map(([k, sym, label]) =>
-    `<button class="tool-button ${k === 'preview' && state.preview ? 'on' : ''}" data-tool="${k}" title="${label}" aria-label="${label}">${sym}</button>`).join('');
+    `<button class="tool-button ${k === 'draw' ? 'draw-tool' : ''} ${k === 'preview' && state.preview ? 'on' : ''}" data-tool="${k}" title="${label}" aria-label="${label}">${sym}${k === 'draw' ? '<span>Desenhar</span>' : ''}</button>`).join('');
   wireSliding($('#editorTools'), '[data-tool]', b => toolAction(b.dataset.tool));
 }
 function toolAction(k) {
@@ -569,6 +574,7 @@ function toolAction(k) {
   if (k === 'preview') { state.preview = !state.preview; renderEditor(); }
   if (k === 'focus') { document.body.classList.add('focus-mode'); $('#focusExit').hidden = false; $('#noteContent').focus(); }
   if (k === 'attach') $('#attachInput').click();
+  if (k === 'draw') drawBox(n);
   if (k === 'hashtag') insertAtCursor('#');
   if (k === 'reminder') reminderBox(n);
   if (k === 'highlight') highlightBox(n);
@@ -1087,7 +1093,7 @@ const base64ToBlob = (b64, type) => {
   for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
   return new Blob([bytes], { type: type || 'application/octet-stream' });
 };
-async function shrinkImage(file) {
+async function shrinkImage(file, keepOriginal = false) {
   if (!file.type.startsWith('image/') || file.type === 'image/gif') return { blob: file, thumb: '' };
   try {
     const bmp = await createImageBitmap(file);
@@ -1100,19 +1106,19 @@ async function shrinkImage(file) {
     const tc = document.createElement('canvas');
     tc.width = Math.round(bmp.width * tScale); tc.height = Math.round(bmp.height * tScale);
     tc.getContext('2d').drawImage(bmp, 0, 0, tc.width, tc.height);
-    return { blob: blob && blob.size < file.size ? blob : file, thumb: tc.toDataURL('image/jpeg', 0.7) };
+    return { blob: keepOriginal ? file : (blob && blob.size < file.size ? blob : file), thumb: tc.toDataURL('image/jpeg', 0.7) };
   } catch { return { blob: file, thumb: '' }; }
 }
-async function attachFiles(files) {
+async function attachFiles(files, meta = {}) {
   const n = currentNote(); if (!n) { toast('Abra uma nota primeiro.'); return; }
   for (const file of files) {
-    const { blob, thumb } = await shrinkImage(file);
+    const { blob, thumb } = await shrinkImage(file, Boolean(meta.drawing));
     if (blob.size > ATTACH_LIMIT) {
       toast(`“${file.name}” passa de 5 MB — limite do plano grátis. Não anexei.`, 5000);
       continue;
     }
     const att = { id: C.uid(), noteId: n.id, name: file.name, type: blob.type || file.type || 'application/octet-stream',
-      size: blob.size, thumb, chunks: 0, addedAt: Date.now() };
+      size: blob.size, thumb, chunks: 0, addedAt: Date.now(), ...meta };
     toast('Enviando ' + file.name + '…');
     try {
       const b64 = await blobToBase64(blob);
@@ -1123,7 +1129,7 @@ async function attachFiles(files) {
       await state.db.batch(state.session.uid, writes);
       n.attachments = [...(n.attachments || []), att];
       n.updatedAt = Date.now(); putNote(n); renderAll();
-      toast('Anexo guardado na nota.');
+      toast(meta.drawing ? 'Desenho guardado na nota.' : 'Anexo guardado na nota.');
     } catch (e) { toast('Falha no anexo: ' + e.message, 5000); }
   }
 }
@@ -1160,7 +1166,7 @@ function renderAttachments(n) {
     <div class="attachment" data-att="${a.id}">
       <div class="attachment-media" data-media></div>
       <div class="attachment-meta"><strong>${C.esc(a.name)}</strong><span>${C.esc(a.type || 'arquivo')} · ${fmtSize(a.size || 0)}</span>
-        <button data-att-open>Abrir</button><button data-att-down>Baixar</button><button data-att-del>Excluir</button></div>
+        ${(a.drawing || /^desenho-/.test(a.name || '')) ? '<button data-att-draw>✎ Editar desenho</button>' : ''}<button data-att-open>Abrir</button><button data-att-down>Baixar</button><button data-att-del>Excluir</button></div>
     </div>`).join('');
   box.querySelectorAll('[data-att]').forEach(el => {
     const att = n.attachments.find(a => a.id === el.dataset.att);
@@ -1174,6 +1180,8 @@ function renderAttachments(n) {
           : `<video controls playsinline src="${url}"></video>`;
       }).catch(() => { media.innerHTML = '<p class="notes-empty">Não consegui carregar o anexo agora.</p>'; });
     }
+    const drawBtn = el.querySelector('[data-att-draw]');
+    if (drawBtn) drawBtn.onclick = () => drawBox(n, att);
     el.querySelector('[data-att-open]').onclick = async () => {
       try { window.open(await load(), '_blank'); } catch (e) { toast(e.message); }
     };
@@ -2124,52 +2132,100 @@ $('#noteContent').addEventListener('input', e => {
 });
 $('#noteContent').addEventListener('blur', () => setTimeout(closeSlash, 200));
 
-/* --- 3 desenhar à mão e sobre foto --- */
-function drawBox(n) {
-  modal(`<h2>Desenhar</h2><p class="modal-text">Desenhe com o dedo/mouse. “Sobre foto” põe uma foto de fundo p/ rabiscar por cima. Salva como imagem na nota.</p>
-    <canvas id="drawCanvas" class="draw-canvas" width="900" height="620"></canvas>
-    <div class="draw-tools">
-      ${['#1d1a16', '#a93442', '#2563eb', '#16a34a', '#d97706', '#7c3aed'].map((c, i) =>
-        `<button data-pen="${c}" class="${i === 0 ? 'on' : ''}" style="color:${c}">●</button>`).join('')}
-      <button data-size="3">fino</button><button data-size="8" class="on">médio</button><button data-size="18">grosso</button>
-      <button id="drawErase">borracha</button><button id="drawUndo">desfazer</button>
-      <button id="drawPhoto">sobre foto…</button><button id="drawClear">limpar</button>
+/* --- 3.2 desenhar e rabiscar (tela cheia, botão visível na nota) --- */
+const DRAW_PENS = [
+  ['#171310', 'Preto'], ['#f97316', 'Laranja'], ['#b08954', 'Bege'],
+  ['#c93312', 'Vermelho'], ['#2e7d4f', 'Verde'], ['#2563eb', 'Azul'],
+  ['#7c3aed', 'Roxo'], ['#ffffff', 'Branco']
+];
+function drawBox(n, existingAtt = null) {
+  if (!n) return;
+  const d = modal(`<div class="draw-head"><h2>${existingAtt ? 'Editar desenho' : 'Desenhar e rabiscar'}</h2>
+    <p class="modal-text">Rabisce com o dedo ou mouse. “Sobre foto” põe uma foto de fundo. Salva como imagem na nota — dá para reabrir e continuar depois.</p></div>
+    <canvas id="drawCanvas" class="draw-canvas" width="1080" height="1350" aria-label="Área de desenho"></canvas>
+    <div class="draw-tools" role="toolbar" aria-label="Ferramentas de desenho">
+      ${DRAW_PENS.map(([c, label], i) =>
+        `<button data-pen="${c}" class="pen-swatch ${i === 1 ? 'on' : ''}" style="background:${c}" title="Caneta ${label}" aria-label="Caneta ${label}"></button>`).join('')}
+      <label class="draw-size-label">Grossura <input id="drawSize" type="range" min="2" max="42" value="10" aria-label="Grossura da caneta"></label>
+      <button data-size="4">fino</button><button data-size="10" class="on">médio</button><button data-size="24">grosso</button>
+      <button id="drawErase" aria-pressed="false">⌫ borracha</button>
+      <button id="drawUndo">↩ desfazer</button><button id="drawRedo">↪ refazer</button>
+      <button id="drawPhoto">▣ sobre foto…</button><button id="drawClear">limpar tudo</button>
     </div>
     <input id="drawPhotoInput" type="file" accept="image/*" hidden>
-    <div class="modal-actions"><button class="button" data-close>Cancelar</button>
-    <button class="button button-primary" id="drawSave">Salvar na nota</button></div>`);
+    <div class="modal-actions draw-actions"><button class="button" data-close>Cancelar</button>
+    <button class="button button-primary" id="drawSave">Salvar desenho na nota</button></div>`);
+  d.classList.add('draw-full');
   const cv = $('#drawCanvas'), ctx = cv.getContext('2d');
-  ctx.fillStyle = '#fffdf6'; ctx.fillRect(0, 0, cv.width, cv.height);
+  const BG = '#fffaf2';
+  ctx.fillStyle = BG; ctx.fillRect(0, 0, cv.width, cv.height);
   ctx.lineCap = ctx.lineJoin = 'round';
-  let color = '#1d1a16', size = 8, erasing = false, drawing = false, last = null;
-  const history = [];
+  let color = '#f97316', size = 10, erasing = false, drawing = false, last = null, dirty = false;
+  const history = [], redoStack = [];
+  const snap = () => { history.push(cv.toDataURL()); if (history.length > 30) history.shift(); redoStack.length = 0; };
+  const restore = url => { const img = new Image(); img.onload = () => { ctx.fillStyle = BG; ctx.fillRect(0, 0, cv.width, cv.height); ctx.drawImage(img, 0, 0); }; img.src = url; };
+  if (existingAtt) {
+    attachmentBlob(existingAtt).then(blob => {
+      const img = new Image();
+      img.onload = () => { const sc = Math.min(cv.width / img.width, cv.height / img.height);
+        ctx.drawImage(img, (cv.width - img.width * sc) / 2, (cv.height - img.height * sc) / 2, img.width * sc, img.height * sc);
+        URL.revokeObjectURL(img.src); };
+      img.src = URL.createObjectURL(blob);
+    }).catch(() => toast('Não consegui abrir o desenho salvo agora.', 5000));
+  }
   const pos = e => { const r = cv.getBoundingClientRect();
     return { x: (e.clientX - r.left) * cv.width / r.width, y: (e.clientY - r.top) * cv.height / r.height }; };
-  cv.addEventListener('pointerdown', e => { history.push(cv.toDataURL()); if (history.length > 20) history.shift();
-    drawing = true; last = pos(e); cv.setPointerCapture(e.pointerId); });
-  cv.addEventListener('pointermove', e => { if (!drawing) return; const p = pos(e);
-    ctx.strokeStyle = erasing ? '#fffdf6' : color; ctx.lineWidth = erasing ? size * 3 : size;
-    ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p; });
-  cv.addEventListener('pointerup', () => { drawing = false; });
-  $$('#modalDialog [data-pen]').forEach(b => b.onclick = () => { color = b.dataset.pen; erasing = false;
+  const strokeTo = p => { ctx.strokeStyle = erasing ? BG : color; ctx.lineWidth = erasing ? size * 3 : size;
+    ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p; dirty = true; };
+  cv.addEventListener('pointerdown', e => { e.preventDefault(); snap();
+    drawing = true; last = pos(e); try { cv.setPointerCapture(e.pointerId); } catch { /* harness */ }
+    strokeTo({ x: last.x + 0.01, y: last.y + 0.01 }); });
+  cv.addEventListener('pointermove', e => { if (!drawing) return; e.preventDefault(); strokeTo(pos(e)); });
+  const endStroke = () => { drawing = false; };
+  cv.addEventListener('pointerup', endStroke);
+  cv.addEventListener('pointercancel', endStroke);
+  const setErase = on => { erasing = on; const b = $('#drawErase');
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); };
+  $$('#modalDialog [data-pen]').forEach(b => b.onclick = () => { color = b.dataset.pen; setErase(false);
     $$('#modalDialog [data-pen]').forEach(x => x.classList.toggle('on', x === b)); });
-  $$('#modalDialog [data-size]').forEach(b => b.onclick = () => { size = Number(b.dataset.size);
-    $$('#modalDialog [data-size]').forEach(x => x.classList.toggle('on', x === b)); });
-  $('#drawErase').onclick = () => { erasing = true; toast('Borracha ligada.'); };
-  $('#drawUndo').onclick = () => { const prev = history.pop(); if (!prev) return;
-    const img = new Image(); img.onload = () => ctx.drawImage(img, 0, 0); img.src = prev; };
-  $('#drawClear').onclick = () => { history.push(cv.toDataURL()); ctx.fillStyle = '#fffdf6'; ctx.fillRect(0, 0, cv.width, cv.height); };
+  const setSize = v => { size = Number(v); $('#drawSize').value = String(size);
+    $$('#modalDialog [data-size]').forEach(x => x.classList.toggle('on', Number(x.dataset.size) === size)); };
+  $$('#modalDialog [data-size]').forEach(b => b.onclick = () => setSize(b.dataset.size));
+  $('#drawSize').addEventListener('input', e => setSize(e.target.value));
+  $('#drawErase').onclick = () => { setErase(!erasing); toast(erasing ? 'Borracha ligada.' : 'Caneta de volta.'); };
+  $('#drawUndo').onclick = () => { const prev = history.pop(); if (!prev) { toast('Nada para desfazer.'); return; }
+    redoStack.push(cv.toDataURL()); restore(prev); dirty = true; };
+  $('#drawRedo').onclick = () => { const next = redoStack.pop(); if (!next) { toast('Nada para refazer.'); return; }
+    history.push(cv.toDataURL()); restore(next); dirty = true; };
+  let clearArmed = false;
+  $('#drawClear').onclick = e => {
+    if (!clearArmed) { clearArmed = true; e.target.textContent = 'Apagar o desenho todo? Toque de novo';
+      e.target.classList.add('danger-arm'); setTimeout(() => { clearArmed = false;
+        e.target.textContent = 'limpar tudo'; e.target.classList.remove('danger-arm'); }, 4000); return; }
+    snap(); ctx.fillStyle = BG; ctx.fillRect(0, 0, cv.width, cv.height); dirty = true;
+    clearArmed = false; e.target.textContent = 'limpar tudo'; e.target.classList.remove('danger-arm');
+  };
   $('#drawPhoto').onclick = () => $('#drawPhotoInput').click();
   $('#drawPhotoInput').onchange = e => { const f = e.target.files[0]; if (!f) return;
-    const img = new Image(); img.onload = () => { history.push(cv.toDataURL());
-      const s = Math.max(cv.width / img.width, cv.height / img.height);
-      ctx.drawImage(img, (cv.width - img.width * s) / 2, (cv.height - img.height * s) / 2, img.width * s, img.height * s);
-      URL.revokeObjectURL(img.src); };
+    const img = new Image(); img.onload = () => { snap();
+      const sc = Math.max(cv.width / img.width, cv.height / img.height);
+      ctx.drawImage(img, (cv.width - img.width * sc) / 2, (cv.height - img.height * sc) / 2, img.width * sc, img.height * sc);
+      dirty = true; URL.revokeObjectURL(img.src); };
     img.src = URL.createObjectURL(f); };
-  $('#drawSave').onclick = () => cv.toBlob(async blob => {
-    closeModal();
-    await attachFiles([new File([blob], 'desenho-' + Date.now() + '.png', { type: 'image/png' })]);
-  }, 'image/png');
+  $('#drawSave').onclick = () => {
+    if (!dirty && !existingAtt) { toast('Rabisce alguma coisa primeiro.'); return; }
+    cv.toBlob(async blob => {
+      if (!blob) { toast('Não consegui guardar o desenho.'); return; }
+      closeModal();
+      const before = (n.attachments || []).length;
+      await attachFiles([new File([blob], 'desenho-' + Date.now() + '.png', { type: 'image/png' })], { drawing: true });
+      if (existingAtt && (n.attachments || []).length > before) {
+        n.attachments = n.attachments.filter(a => a.id !== existingAtt.id);
+        putNote(n); renderAll();
+        deleteAttachmentData(existingAtt).catch(() => {});
+      }
+    }, 'image/png');
+  };
   $('#modalDialog [data-close]').onclick = closeModal;
 }
 
