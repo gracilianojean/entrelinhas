@@ -1130,3 +1130,57 @@ body,.main-area,.auth-shell,.sidebar{animation:none}
   .board-view,.graph-view{padding:22px 14px 20px}
   .note-row,.note-line{padding:12px}
 }
+
+/* 2.1: sem pontilhado (Jean: "Tire o pontilhado") — fundo liso */
+body,.main-area,.auth-shell,.sidebar,.graph-canvas{background-image:none!important}
+:root:not([data-theme="light"]) body,:root:not([data-theme="light"]) .main-area,
+:root:not([data-theme="light"]) .auth-shell,:root:not([data-theme="light"]) .sidebar,
+:root:not([data-theme="light"]) .graph-canvas{background-image:none!important}
+.auth-art:before{background-image:none!important}
+
+/* 2.1: notas do tamanho da pasta (Jean) — linhas compactas uniformes */
+.notes-section .note-list{gap:8px;padding:4px 4px 10px 2px}
+.note-lines{gap:8px}
+.note-row,.note-line{padding:6px 8px;min-height:44px;border-radius:999px}
+.note-row-open{grid-template-columns:26px 28px minmax(0,1fr);gap:8px;padding:0;align-items:center}
+.note-line{grid-template-columns:26px 28px minmax(0,1fr);gap:8px;align-items:center}
+.note-row-open::before,.note-line::before{width:26px;height:26px;font-size:12px;border-width:2px;box-shadow:2px 2px 0 var(--ink)}
+.note-row .note-cover,.note-line .note-cover,.note-row .thumb,.note-line .thumb{width:28px;height:28px;font-size:13px;border-width:2px;border-radius:8px}
+.note-row-main,.note-line-main{gap:1px;justify-content:center}
+.note-row-title,.note-line-title,.note-line h3{font-size:14px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.note-row-preview,.note-line p{font-size:11px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.note-row-meta,.note-line-meta{display:none}
+.open-bar{display:none}
+.note-row .row-action{width:24px;height:24px;top:50%;transform:translateY(-50%);right:6px}
+.kanban-row{padding:7px 10px;min-height:40px;margin-bottom:8px;border-radius:999px}
+.kanban-row strong{font-size:13px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kanban-row span{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+@media(max-width:760px){.note-row,.note-line{padding:6px 8px;min-height:44px}}
+
+/* 2.1 cores da ref. do Jean: creme quente, laranja vivo, vermelho-laranja,
+   amarelo, preto — substitui oliva. Letras/bordas/animações mantidas. */
+:root[data-theme="light"]{
+  --bg:#fff3df;--panel:#fffaf0;--panel-2:#ffe3bd;--border:#17110b;--border-2:#17110b;
+  --text:#17110b;--muted:#54402c;--subtle:#6f5138;--accent:#c93312;--accent-soft:#ffd9b8;
+  --danger:#b42318;--hand-red:#c22e1f;--salve-yellow:#ffc61a;--salve-purple:#f06414;--ink:#17110b;
+  --olive:#f06414;--terra:#c93312;--mustard:#ffc61a;--sage:#ff9a3d;--beige:#ffe3bd;
+}
+:root:not([data-theme="light"]){
+  --bg:#1d130c;--panel:#2b1c11;--panel-2:#3a2415;--border:#0d0906;--border-2:#0d0906;
+  --text:#fff3df;--muted:#f0d7b8;--subtle:#d8b98f;--accent:#ff7a1a;--accent-soft:#4a2a12;
+  --danger:#ffb09d;--hand-red:#ff9d8a;--salve-yellow:#ffc61a;--salve-purple:#f06414;--ink:#0d0906;
+  --olive:#f06414;--terra:#ff5a26;--mustard:#ffc61a;--sage:#ff9a3d;--beige:#ffe3bd;
+}
+.topbar{background:var(--olive);color:#17110b}
+:root:not([data-theme="light"]) .topbar{background:var(--terra);color:#17110b}
+.meta-label{background:var(--terra);color:#fffaf0}
+:root:not([data-theme="light"]) .meta-label{color:#17110b}
+.button-primary,.new-note-button,.nav-item.active{background:var(--terra);color:#fffaf0}
+.button-primary:hover,.new-note-button:hover{background:#a82a0e;color:#fffaf0}
+:root:not([data-theme="light"]) .button-primary,:root:not([data-theme="light"]) .new-note-button,
+:root:not([data-theme="light"]) .nav-item.active{background:var(--mustard);color:#17110b}
+.note-row:nth-child(even) .note-row-open::before,.note-line:nth-child(even)::before{background:var(--olive);color:#17110b}
+.open-bar{background:var(--terra);color:#fffaf0}
+/* 2.1 granulado forte em tudo (Jean: "encha de granulado") */
+body::after{opacity:.38;mix-blend-mode:multiply;pointer-events:none!important}
+:root:not([data-theme="light"]) body::after{opacity:.34;mix-blend-mode:overlay;pointer-events:none!important}
