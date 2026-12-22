@@ -18,9 +18,12 @@ const noteById = id => state.notes.find(n => n.id === id);
 const folderById = id => state.folders.find(f => f.id === id);
 const liveNotes = () => state.notes.filter(n => !n.trashed);
 
-function toast(msg, ms = 3200) {
-  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
-  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), ms);
+function toast(msg, ms = 1600) {
+  const t = $('#toast');
+  t.textContent = msg; t.classList.add('show');
+  t.onclick = () => { clearTimeout(t._h); t.classList.remove('show'); };
+  clearTimeout(t._h);
+  t._h = setTimeout(() => t.classList.remove('show'), Math.min(ms, 2800));
 }
 function setSave(mode, text) {
   const el = $('#saveState'); el.className = 'save-state' + (mode ? ' ' + mode : '');
@@ -32,7 +35,7 @@ function modal(html) {
   const first = d.querySelector('input,textarea,select,button'); if (first) setTimeout(() => first.focus(), 30);
   return d;
 }
-function closeModal() { $('#modalOverlay').hidden = true; const d = $('#modalDialog'); d.innerHTML = ''; d.classList.remove('draw-full'); }
+function closeModal() { $('#modalOverlay').hidden = true; const d = $('#modalDialog'); d.innerHTML = ''; }
 $('#modalOverlay').addEventListener('click', e => { if (e.target.id === 'modalOverlay') closeModal(); });
 function confirmBox(title, body, okLabel = 'Confirmar', danger = false) {
   return new Promise(resolve => {
@@ -325,7 +328,7 @@ function longPressNote(el, id) {
       fired = true; el.classList.remove('long-pressing');
       if (navigator.vibrate) navigator.vibrate(35);
       const n = noteById(id); if (n) noteMenu(n);
-    }, 550);
+    }, 380);
   });
   el.addEventListener('pointermove', e => {
     if (timer && Math.hypot(e.clientX - sx, e.clientY - sy) > 12) clear();
@@ -411,8 +414,6 @@ function createNote(template, folderId = null) {
   return n;
 }
 $('#newNote').onclick = () => createNote();
-$('#newDrawNote').onclick = () => { const n = createNote({ title: 'Desenho', content: '' }); closeSidebarMobile(); drawBox(n); };
-const _ed = $('#emptyDraw'); if (_ed) _ed.onclick = () => { const n = createNote({ title: 'Desenho', content: '' }); drawBox(n); };
 $('#topNew').onclick = () => createNote();
 $('#sidebarAdd').onclick = () => createNote();
 $('#emptyCreate').onclick = () => createNote();
@@ -504,7 +505,6 @@ function renderChips(n) {
   const tags = C.extractTags(displayContent(n));
   const cols = X.noteCollections(n);
   $('#noteChips').innerHTML =
-    `<button class="tag-chip draw-chip" data-chip-draw title="Desenhar e rabiscar nesta nota">✎ Desenhar</button>` +
     cols.map(c => `<button class="tag-chip collection-chip" data-chip-collection="${C.esc(c)}">❏ ${C.esc(c)}</button>`).join('') +
     `<button class="tag-chip collection-add" data-chip-collections title="Coleções desta nota">❏ Coleções</button>` +
     tags.map(t => `<button class="tag-chip" data-chip-tag="${C.esc(t)}">#${C.esc(t)}</button>`).join('') +
@@ -516,8 +516,7 @@ function renderChips(n) {
     (n.publicToken ? `<span class="tag-chip">◎ pública por link</span>` : '') +
     (n.locked ? `<span class="tag-chip">⚿ bloqueada</span>` : '');
   wireSliding($('#noteChips'), 'button.tag-chip', b => {
-    if (b.hasAttribute('data-chip-draw')) drawBox(n);
-    else if (b.dataset.chipCollection) setFilter({ kind: 'collection', name: b.dataset.chipCollection }, 'Coleção: ' + b.dataset.chipCollection);
+    if (b.dataset.chipCollection) setFilter({ kind: 'collection', name: b.dataset.chipCollection }, 'Coleção: ' + b.dataset.chipCollection);
     else if (b.hasAttribute('data-chip-collections')) collectionsBox(n);
     else if (b.dataset.chipTag) setFilter({ kind: 'tag', tag: b.dataset.chipTag }, '#' + b.dataset.chipTag);
     else if (b.hasAttribute('data-reminder-chip')) reminderBox(n);
@@ -533,7 +532,6 @@ const TOOLS = [
   ['preview', '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>', 'Visualizar'],
   ['focus', '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></svg>', 'Foco'],
   ['attach', '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 12.5-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8L13 5a3.7 3.7 0 0 1 5.2 5.2l-8.2 8.2a1.8 1.8 0 0 1-2.6-2.6L15 8.2"/></svg>', 'Anexar'],
-  ['draw', '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20c4-1 12-9 14.5-14.5a2.1 2.1 0 0 0-3-3C10 5 4.5 12 4 20Z"/><path d="M4 20c2-4 6-8 10-10"/></svg>', 'Desenhar'],
   ['hashtag', '#', 'Etiqueta'],
   ['highlight', '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 15-4.5 4.5L3 21l1.5-.5L9 16"/><path d="m14.5 4.5 5 5L10 19H5v-5Z"/><path d="M13 6l5 5"/></svg>', 'Marca-texto'],
   ['reminder', '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 9.5V13l2.5 1.5M5 3 2.5 5.5M19 3l2.5 2.5"/></svg>', 'Lembrete'],
@@ -566,7 +564,7 @@ function wireSliding(row, selector, action) {
 }
 function renderTools(n) {
   $('#editorTools').innerHTML = TOOLS.map(([k, sym, label]) =>
-    `<button class="tool-button ${k === 'draw' ? 'draw-tool' : ''} ${k === 'preview' && state.preview ? 'on' : ''}" data-tool="${k}" title="${label}" aria-label="${label}">${sym}${k === 'draw' ? '<span>Desenhar</span>' : ''}</button>`).join('');
+    `<button class="tool-button ${k === 'preview' && state.preview ? 'on' : ''}" data-tool="${k}" title="${label}" aria-label="${label}">${sym}</button>`).join('');
   wireSliding($('#editorTools'), '[data-tool]', b => toolAction(b.dataset.tool));
 }
 function toolAction(k) {
@@ -574,7 +572,6 @@ function toolAction(k) {
   if (k === 'preview') { state.preview = !state.preview; renderEditor(); }
   if (k === 'focus') { document.body.classList.add('focus-mode'); $('#focusExit').hidden = false; $('#noteContent').focus(); }
   if (k === 'attach') $('#attachInput').click();
-  if (k === 'draw') drawBox(n);
   if (k === 'hashtag') insertAtCursor('#');
   if (k === 'reminder') reminderBox(n);
   if (k === 'highlight') highlightBox(n);
@@ -600,7 +597,6 @@ function noteMenu(n) {
     { label: '◐ Cor da nota…', fn: () => colorBox(n) },
     { label: '▦ Propriedades e tipo…', fn: () => propsBox(n) },
     { label: '❏ Coleções (pôr / tirar)…', fn: () => collectionsBox(n) },
-    { label: '✎ Desenhar / sobre foto…', fn: () => drawBox(n) },
     { label: '▣ Digitalizar documento…', fn: () => scanBox(n) },
     { label: '◉ Gravar áudio + transcrever…', fn: () => audioBox(n) },
     { label: n.locked ? '⚿ Desbloquear / tirar senha…' : '⚿ Bloquear com senha…', fn: () => lockBox(n) },
@@ -637,12 +633,15 @@ async function restoreNote(n) {
 function toggleFlag(n, flag) { n[flag] = !n[flag]; n.updatedAt = Date.now(); putNote(n); renderAll(); }
 async function deleteNoteForever(n) {
   if (!await confirmBox('Excluir definitivamente?', `“${C.esc(n.title || 'Sem título')}” e seus anexos serão apagados para sempre.`, 'Excluir', true)) return;
-  for (const a of n.attachments || []) await deleteAttachmentData(a).catch(() => {});
-  for (const v of state.versions.filter(v => v.noteId === n.id)) delDoc('versions', v.id);
+  const atts = n.attachments || [];
+  const vers = state.versions.filter(v => v.noteId === n.id);
   state.versions = state.versions.filter(v => v.noteId !== n.id);
   state.notes = state.notes.filter(x => x.id !== n.id);
   if (state.selectedId === n.id) state.selectedId = null;
-  delDoc('notes', n.id); renderAll(); toast('Nota excluída.');
+  renderAll(); toast('Nota excluída.');
+  delDoc('notes', n.id);
+  for (const v of vers) delDoc('versions', v.id);
+  for (const a of atts) deleteAttachmentData(a).catch(() => {});
 }
 function duplicateNote(n) {
   const copy = { ...JSON.parse(JSON.stringify(n)), id: C.uid(), title: (n.title || 'Sem título') + ' (cópia)',
@@ -1166,7 +1165,7 @@ function renderAttachments(n) {
     <div class="attachment" data-att="${a.id}">
       <div class="attachment-media" data-media></div>
       <div class="attachment-meta"><strong>${C.esc(a.name)}</strong><span>${C.esc(a.type || 'arquivo')} · ${fmtSize(a.size || 0)}</span>
-        ${(a.drawing || /^desenho-/.test(a.name || '')) ? '<button data-att-draw>✎ Editar desenho</button>' : ''}<button data-att-open>Abrir</button><button data-att-down>Baixar</button><button data-att-del>Excluir</button></div>
+        <button data-att-open>Abrir</button><button data-att-down>Baixar</button><button data-att-del>Excluir</button></div>
     </div>`).join('');
   box.querySelectorAll('[data-att]').forEach(el => {
     const att = n.attachments.find(a => a.id === el.dataset.att);
@@ -1180,8 +1179,6 @@ function renderAttachments(n) {
           : `<video controls playsinline src="${url}"></video>`;
       }).catch(() => { media.innerHTML = '<p class="notes-empty">Não consegui carregar o anexo agora.</p>'; });
     }
-    const drawBtn = el.querySelector('[data-att-draw]');
-    if (drawBtn) drawBtn.onclick = () => drawBox(n, att);
     el.querySelector('[data-att-open]').onclick = async () => {
       try { window.open(await load(), '_blank'); } catch (e) { toast(e.message); }
     };
@@ -1648,7 +1645,7 @@ function wireMapNode(g, svg) {
     e.stopPropagation();
     sx = e.clientX; sy = e.clientY; moved = false; longFired = false;
     timer = setTimeout(() => { longFired = true; if (navigator.vibrate) navigator.vibrate(35);
-      setLinkMode(true, id); toast('Agora toque na nota para ligar.'); }, 550);
+      setLinkMode(true, id); toast('Agora toque na nota para ligar.'); }, 380);
     const onMove = ev => {
       if (Math.hypot(ev.clientX - sx, ev.clientY - sy) > 8) { moved = true; clearTimeout(timer); }
       if (!moved || mapState.linkMode) return;
@@ -2131,103 +2128,6 @@ $('#noteContent').addEventListener('input', e => {
   });
 });
 $('#noteContent').addEventListener('blur', () => setTimeout(closeSlash, 200));
-
-/* --- 3.2 desenhar e rabiscar (tela cheia, botão visível na nota) --- */
-const DRAW_PENS = [
-  ['#171310', 'Preto'], ['#f97316', 'Laranja'], ['#b08954', 'Bege'],
-  ['#c93312', 'Vermelho'], ['#2e7d4f', 'Verde'], ['#2563eb', 'Azul'],
-  ['#7c3aed', 'Roxo'], ['#ffffff', 'Branco']
-];
-function drawBox(n, existingAtt = null) {
-  if (!n) return;
-  const d = modal(`<div class="draw-head"><h2>${existingAtt ? 'Editar desenho' : 'Desenhar e rabiscar'}</h2>
-    <p class="modal-text">Rabisce com o dedo ou mouse. “Sobre foto” põe uma foto de fundo. Salva como imagem na nota — dá para reabrir e continuar depois.</p></div>
-    <canvas id="drawCanvas" class="draw-canvas" width="1080" height="1350" aria-label="Área de desenho"></canvas>
-    <div class="draw-tools" role="toolbar" aria-label="Ferramentas de desenho">
-      ${DRAW_PENS.map(([c, label], i) =>
-        `<button data-pen="${c}" class="pen-swatch ${i === 1 ? 'on' : ''}" style="background:${c}" title="Caneta ${label}" aria-label="Caneta ${label}"></button>`).join('')}
-      <label class="draw-size-label">Grossura <input id="drawSize" type="range" min="2" max="42" value="10" aria-label="Grossura da caneta"></label>
-      <button data-size="4">fino</button><button data-size="10" class="on">médio</button><button data-size="24">grosso</button>
-      <button id="drawErase" aria-pressed="false">⌫ borracha</button>
-      <button id="drawUndo">↩ desfazer</button><button id="drawRedo">↪ refazer</button>
-      <button id="drawPhoto">▣ sobre foto…</button><button id="drawClear">limpar tudo</button>
-    </div>
-    <input id="drawPhotoInput" type="file" accept="image/*" hidden>
-    <div class="modal-actions draw-actions"><button class="button" data-close>Cancelar</button>
-    <button class="button button-primary" id="drawSave">Salvar desenho na nota</button></div>`);
-  d.classList.add('draw-full');
-  const cv = $('#drawCanvas'), ctx = cv.getContext('2d');
-  const BG = '#fffaf2';
-  ctx.fillStyle = BG; ctx.fillRect(0, 0, cv.width, cv.height);
-  ctx.lineCap = ctx.lineJoin = 'round';
-  let color = '#f97316', size = 10, erasing = false, drawing = false, last = null, dirty = false;
-  const history = [], redoStack = [];
-  const snap = () => { history.push(cv.toDataURL()); if (history.length > 30) history.shift(); redoStack.length = 0; };
-  const restore = url => { const img = new Image(); img.onload = () => { ctx.fillStyle = BG; ctx.fillRect(0, 0, cv.width, cv.height); ctx.drawImage(img, 0, 0); }; img.src = url; };
-  if (existingAtt) {
-    attachmentBlob(existingAtt).then(blob => {
-      const img = new Image();
-      img.onload = () => { const sc = Math.min(cv.width / img.width, cv.height / img.height);
-        ctx.drawImage(img, (cv.width - img.width * sc) / 2, (cv.height - img.height * sc) / 2, img.width * sc, img.height * sc);
-        URL.revokeObjectURL(img.src); };
-      img.src = URL.createObjectURL(blob);
-    }).catch(() => toast('Não consegui abrir o desenho salvo agora.', 5000));
-  }
-  const pos = e => { const r = cv.getBoundingClientRect();
-    return { x: (e.clientX - r.left) * cv.width / r.width, y: (e.clientY - r.top) * cv.height / r.height }; };
-  const strokeTo = p => { ctx.strokeStyle = erasing ? BG : color; ctx.lineWidth = erasing ? size * 3 : size;
-    ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p; dirty = true; };
-  cv.addEventListener('pointerdown', e => { e.preventDefault(); snap();
-    drawing = true; last = pos(e); try { cv.setPointerCapture(e.pointerId); } catch { /* harness */ }
-    strokeTo({ x: last.x + 0.01, y: last.y + 0.01 }); });
-  cv.addEventListener('pointermove', e => { if (!drawing) return; e.preventDefault(); strokeTo(pos(e)); });
-  const endStroke = () => { drawing = false; };
-  cv.addEventListener('pointerup', endStroke);
-  cv.addEventListener('pointercancel', endStroke);
-  const setErase = on => { erasing = on; const b = $('#drawErase');
-    b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); };
-  $$('#modalDialog [data-pen]').forEach(b => b.onclick = () => { color = b.dataset.pen; setErase(false);
-    $$('#modalDialog [data-pen]').forEach(x => x.classList.toggle('on', x === b)); });
-  const setSize = v => { size = Number(v); $('#drawSize').value = String(size);
-    $$('#modalDialog [data-size]').forEach(x => x.classList.toggle('on', Number(x.dataset.size) === size)); };
-  $$('#modalDialog [data-size]').forEach(b => b.onclick = () => setSize(b.dataset.size));
-  $('#drawSize').addEventListener('input', e => setSize(e.target.value));
-  $('#drawErase').onclick = () => { setErase(!erasing); toast(erasing ? 'Borracha ligada.' : 'Caneta de volta.'); };
-  $('#drawUndo').onclick = () => { const prev = history.pop(); if (!prev) { toast('Nada para desfazer.'); return; }
-    redoStack.push(cv.toDataURL()); restore(prev); dirty = true; };
-  $('#drawRedo').onclick = () => { const next = redoStack.pop(); if (!next) { toast('Nada para refazer.'); return; }
-    history.push(cv.toDataURL()); restore(next); dirty = true; };
-  let clearArmed = false;
-  $('#drawClear').onclick = e => {
-    if (!clearArmed) { clearArmed = true; e.target.textContent = 'Apagar o desenho todo? Toque de novo';
-      e.target.classList.add('danger-arm'); setTimeout(() => { clearArmed = false;
-        e.target.textContent = 'limpar tudo'; e.target.classList.remove('danger-arm'); }, 4000); return; }
-    snap(); ctx.fillStyle = BG; ctx.fillRect(0, 0, cv.width, cv.height); dirty = true;
-    clearArmed = false; e.target.textContent = 'limpar tudo'; e.target.classList.remove('danger-arm');
-  };
-  $('#drawPhoto').onclick = () => $('#drawPhotoInput').click();
-  $('#drawPhotoInput').onchange = e => { const f = e.target.files[0]; if (!f) return;
-    const img = new Image(); img.onload = () => { snap();
-      const sc = Math.max(cv.width / img.width, cv.height / img.height);
-      ctx.drawImage(img, (cv.width - img.width * sc) / 2, (cv.height - img.height * sc) / 2, img.width * sc, img.height * sc);
-      dirty = true; URL.revokeObjectURL(img.src); };
-    img.src = URL.createObjectURL(f); };
-  $('#drawSave').onclick = () => {
-    if (!dirty && !existingAtt) { toast('Rabisce alguma coisa primeiro.'); return; }
-    cv.toBlob(async blob => {
-      if (!blob) { toast('Não consegui guardar o desenho.'); return; }
-      closeModal();
-      const before = (n.attachments || []).length;
-      await attachFiles([new File([blob], 'desenho-' + Date.now() + '.png', { type: 'image/png' })], { drawing: true });
-      if (existingAtt && (n.attachments || []).length > before) {
-        n.attachments = n.attachments.filter(a => a.id !== existingAtt.id);
-        putNote(n); renderAll();
-        deleteAttachmentData(existingAtt).catch(() => {});
-      }
-    }, 'image/png');
-  };
-  $('#modalDialog [data-close]').onclick = closeModal;
-}
 
 /* --- 8 digitalizar documento câmera→PDF (+OCR onde houver) --- */
 function jpegToPdf(jpegBytes, w, h) {
