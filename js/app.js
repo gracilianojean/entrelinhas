@@ -69,7 +69,7 @@ function menuBox(title, items) { // items: [{label, danger, fn}]
 /* ---------- tema: só claro (Jean tirou o noturno na 3.4) ---------- */
 document.documentElement.dataset.theme = 'light';
 localStorage.removeItem('entrelinhas-theme');
-document.querySelector('meta[name=theme-color]').content = '#c2410c';
+document.querySelector('meta[name=theme-color]').content = '#f97316';
 
 /* ---------- sessão e sincronização ---------- */
 const SESSION_KEY = 'entrelinhas-session';
