@@ -1185,73 +1185,73 @@ body,.main-area,.auth-shell,.sidebar,.graph-canvas{background-image:none!importa
 body::after{opacity:.38;mix-blend-mode:multiply;pointer-events:none!important}
 :root:not([data-theme="light"]) body::after{opacity:.34;mix-blend-mode:overlay;pointer-events:none!important}
 
-/* 2.2 cores da ref. do Jean: amarelo manteiga pálido, marrom-preto,
+/* 2.4 cores (Jean: marrom e bege clarinho) sobre a base 2.2: bege clarinho, marrom,
    cartões creme-amarelo, texto preto, pílulas escuras/creme.
    Substitui laranja. Mantém 2.1: serifada/manuscrita, sem pontilhado,
    notas tamanho pasta, granulado forte, bordas/animações, pressionar. */
 :root[data-theme="light"]{
-  --bg:#f6e7a1;--panel:#fff6c9;--panel-2:#fbeeae;--border:#211a12;--border-2:#211a12;
-  --text:#211a12;--muted:#4d4230;--subtle:#63553c;--accent:#5c4320;--accent-soft:#f3df8e;
-  --danger:#a61c1c;--hand-red:#8a3324;--salve-yellow:#f9e79a;--salve-purple:#241d16;--ink:#211a12;
-  --olive:#241d16;--terra:#3a2c1c;--mustard:#f9e79a;--sage:#efe0a0;--beige:#fbeeae;
+  --bg:#f3ead9;--panel:#fbf6ea;--panel-2:#eadfc8;--border:#2e1f14;--border-2:#2e1f14;
+  --text:#2e1f14;--muted:#5d4630;--subtle:#75593d;--accent:#7a4a26;--accent-soft:#e7d7ba;
+  --danger:#a61c1c;--hand-red:#8a3324;--salve-yellow:#e2cda3;--salve-purple:#3a2617;--ink:#2e1f14;
+  --olive:#3a2617;--terra:#4f3620;--mustard:#e2cda3;--sage:#e6d3ae;--beige:#eadfc8;
 }
 :root:not([data-theme="light"]){
-  --bg:#1d1710;--panel:#2e241a;--panel-2:#3a2c1e;--border:#0f0b07;--border-2:#0f0b07;
-  --text:#fff6c9;--muted:#e8d9a8;--subtle:#cdbb85;--accent:#f6e7a1;--accent-soft:#45351f;
-  --danger:#ffb4a2;--hand-red:#ffb4a2;--salve-yellow:#f9e79a;--salve-purple:#f6e7a1;--ink:#0f0b07;
-  --olive:#f6e7a1;--terra:#f9e79a;--mustard:#f9e79a;--sage:#e8d9a8;--beige:#fbeeae;
+  --bg:#241610;--panel:#332016;--panel-2:#402a1c;--border:#0f0b07;--border-2:#0f0b07;
+  --text:#fbf6ea;--muted:#e0cfb2;--subtle:#c4ab84;--accent:#f3ead9;--accent-soft:#4a3421;
+  --danger:#ffb4a2;--hand-red:#ffb4a2;--salve-yellow:#e2cda3;--salve-purple:#f3ead9;--ink:#0f0b07;
+  --olive:#f3ead9;--terra:#e2cda3;--mustard:#e2cda3;--sage:#e0cfb2;--beige:#eadfc8;
 }
 /* Painéis marrom-preto + cartões creme-amarelo */
-.sidebar{background:#241d16;color:#fff6c9}
-.sidebar .wordmark,.sidebar .user-meta strong{color:#fff6c9}
+.sidebar{background:#3a2617;color:#fbf6ea}
+.sidebar .wordmark,.sidebar .user-meta strong{color:#fbf6ea}
 .sidebar .user-meta span,.sidebar .counts-footer,.sidebar .version-label,
-.sidebar .notes-empty,.sidebar .fcount,.sidebar .count{color:#e8d9a8}
-.sidebar .nav-item,.sidebar .tree-row,.sidebar .tag-row{color:#fff6c9}
+.sidebar .notes-empty,.sidebar .fcount,.sidebar .count{color:#e0cfb2}
+.sidebar .nav-item,.sidebar .tree-row,.sidebar .tag-row{color:#fbf6ea}
 .sidebar .nav-item:hover,.sidebar .tree-row:hover,.sidebar .tag-row:hover,
-.sidebar .tree-row.active,.sidebar .tag-row.active{background:#3a2c1c;color:#fff6c9}
-.sidebar .nav-item.active{background:#fff6c9;color:#211a12}
-.sidebar .icon-button,.sidebar .tiny-add,.sidebar .folder-toolbar button{color:#fff6c9}
-.sidebar .icon-button:hover,.sidebar .folder-toolbar button:hover{background:#3a2c1c;color:#fff6c9}
-.sidebar .avatar{background:#f9e79a;color:#211a12}
-.sidebar .new-note-button{background:#fff6c9;color:#211a12}
-.sidebar .new-note-button:hover{background:#f9e79a;color:#211a12}
-.topbar{background:#241d16;color:#fff6c9}
-:root:not([data-theme="light"]) .topbar{background:#241d16;color:#fff6c9}
-.topbar .breadcrumbs,.topbar .breadcrumbs span:last-child,.topbar .save-state{color:#fff6c9}
+.sidebar .tree-row.active,.sidebar .tag-row.active{background:#4f3620;color:#fbf6ea}
+.sidebar .nav-item.active{background:#fbf6ea;color:#2e1f14}
+.sidebar .icon-button,.sidebar .tiny-add,.sidebar .folder-toolbar button{color:#fbf6ea}
+.sidebar .icon-button:hover,.sidebar .folder-toolbar button:hover{background:#4f3620;color:#fbf6ea}
+.sidebar .avatar{background:#e2cda3;color:#2e1f14}
+.sidebar .new-note-button{background:#fbf6ea;color:#2e1f14}
+.sidebar .new-note-button:hover{background:#e2cda3;color:#2e1f14}
+.topbar{background:#3a2617;color:#fbf6ea}
+:root:not([data-theme="light"]) .topbar{background:#3a2617;color:#fbf6ea}
+.topbar .breadcrumbs,.topbar .breadcrumbs span:last-child,.topbar .save-state{color:#fbf6ea}
 .topbar .search-trigger,.topbar .theme-toggle,.topbar .menu-toggle,.topbar .top-new{
-  background:#fff6c9;color:#211a12}
-.topbar .search-trigger kbd,.topbar kbd{background:#fbeeae;color:#211a12;border-color:#211a12}
-.auth-art{background:#241d16}
-.art-note{background:#fff6c9;color:#211a12}
-.art-quote{color:#211a12}.art-caption{color:#4d4230}
-.button-primary{background:#241d16;color:#fff6c9}
-.button-primary:hover{background:#3a2c1c;color:#fff6c9}
+  background:#fbf6ea;color:#2e1f14}
+.topbar .search-trigger kbd,.topbar kbd{background:#eadfc8;color:#2e1f14;border-color:#2e1f14}
+.auth-art{background:#3a2617}
+.art-note{background:#fbf6ea;color:#2e1f14}
+.art-quote{color:#2e1f14}.art-caption{color:#5d4630}
+.button-primary{background:#3a2617;color:#fbf6ea}
+.button-primary:hover{background:#4f3620;color:#fbf6ea}
 :root:not([data-theme="light"]) .button-primary,
-:root:not([data-theme="light"]) .new-note-button{background:#f9e79a;color:#211a12}
+:root:not([data-theme="light"]) .new-note-button{background:#e2cda3;color:#2e1f14}
 :root:not([data-theme="light"]) .button-primary:hover,
-:root:not([data-theme="light"]) .new-note-button:hover{background:#fff6c9;color:#211a12}
-.meta-label{background:#241d16;color:#fff6c9}
-:root:not([data-theme="light"]) .meta-label{background:#f9e79a;color:#211a12}
-.open-bar{background:#241d16;color:#fff6c9}
-:root:not([data-theme="light"]) .open-bar{background:#f9e79a;color:#211a12}
+:root:not([data-theme="light"]) .new-note-button:hover{background:#fbf6ea;color:#2e1f14}
+.meta-label{background:#3a2617;color:#fbf6ea}
+:root:not([data-theme="light"]) .meta-label{background:#e2cda3;color:#2e1f14}
+.open-bar{background:#3a2617;color:#fbf6ea}
+:root:not([data-theme="light"]) .open-bar{background:#e2cda3;color:#2e1f14}
 .note-row:nth-child(even) .note-row-open::before,.note-line:nth-child(even)::before{
-  background:#241d16;color:#fff6c9}
+  background:#3a2617;color:#fbf6ea}
 :root:not([data-theme="light"]) .note-row:nth-child(even) .note-row-open::before,
-:root:not([data-theme="light"]) .note-line:nth-child(even)::before{background:#f6e7a1;color:#211a12}
+:root:not([data-theme="light"]) .note-line:nth-child(even)::before{background:#f3ead9;color:#2e1f14}
 .note-row:nth-child(even) .note-cover,.note-line:nth-child(even) .note-cover{
-  background:var(--note-color,var(--sage));color:#211a12}
-.auth-copy h1 em,.empty-state h1 em{color:#5c4320}
+  background:var(--note-color,var(--sage));color:#2e1f14}
+.auth-copy h1 em,.empty-state h1 em{color:#7a4a26}
 :root:not([data-theme="light"]) .auth-copy h1 em,
-:root:not([data-theme="light"]) .empty-state h1 em{color:#f9e79a}
+:root:not([data-theme="light"]) .empty-state h1 em{color:#e2cda3}
 /* 2.2: rótulos dos blocos legíveis (Jean: fontes nos blocos amarelos ruins)
    — sans forte maiúscula, texto escuro; manuscrita só anotações pequenas */
 .section-label,#notesHeading{
   font-family:var(--display);font-weight:700;font-size:12.5px;line-height:1.25;
-  letter-spacing:.09em;text-transform:uppercase;color:#211a12;background:#f9e79a}
+  letter-spacing:.09em;text-transform:uppercase;color:#2e1f14;background:#e2cda3}
 .kanban-col h3,.cal-head{
   font-family:var(--display);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-:root[data-theme="light"] .kanban-col h3,:root[data-theme="light"] .cal-head{color:#211a12}
-:root:not([data-theme="light"]) .kanban-col h3,:root:not([data-theme="light"]) .cal-head{color:#fff6c9}
+:root[data-theme="light"] .kanban-col h3,:root[data-theme="light"] .cal-head{color:#2e1f14}
+:root:not([data-theme="light"]) .kanban-col h3,:root:not([data-theme="light"]) .cal-head{color:#fbf6ea}
 
 /* 2.2: sem enumerar notas (Jean) — sem bloco de número, só inicial/capa */
 .note-row-open::before,.note-line::before{content:none!important;display:none!important}
@@ -1269,14 +1269,14 @@ body::after{opacity:.38;mix-blend-mode:multiply;pointer-events:none!important}
    sombra dura, ícones grandes; deslizável com animação sob o dedo */
 .folder-toolbar{
   display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none;
-  background:#fff6c9;color:#211a12;border:2.5px solid #211a12;border-radius:999px;
+  background:#fbf6ea;color:#2e1f14;border:2.5px solid #2e1f14;border-radius:999px;
   box-shadow:4px 4px 0 #0f0b07;padding:6px;margin:2px 4px 12px;
   touch-action:pan-y;user-select:none;-webkit-user-select:none;
   animation:salve-pop .45s cubic-bezier(.2,1.4,.4,1) both}
 .folder-toolbar::-webkit-scrollbar{display:none}
 .folder-toolbar button{
   flex:1 0 40px;min-height:42px;border:2px solid transparent;background:transparent;
-  color:#211a12;border-radius:999px;font-size:19px;font-weight:700;line-height:1;
+  color:#2e1f14;border-radius:999px;font-size:19px;font-weight:700;line-height:1;
   display:grid;place-items:center;cursor:pointer;
   transition:transform .18s cubic-bezier(.2,1.6,.4,1),background .15s,color .15s,box-shadow .15s;
   animation:toolbar-icon-in .4s cubic-bezier(.2,1.5,.4,1) both}
@@ -1286,16 +1286,43 @@ body::after{opacity:.38;mix-blend-mode:multiply;pointer-events:none!important}
 .folder-toolbar button:nth-child(5){animation-delay:.2s}
 .folder-toolbar button:nth-child(6){animation-delay:.25s}
 @keyframes toolbar-icon-in{from{opacity:0;transform:translateY(8px) scale(.7)}to{opacity:1;transform:none}}
-.folder-toolbar button:hover{background:#f9e79a;color:#211a12;transform:translateY(-2px) rotate(-2deg)}
+.folder-toolbar button:hover{background:#e2cda3;color:#2e1f14;transform:translateY(-2px) rotate(-2deg)}
 .folder-toolbar button.sliding-active,.folder-toolbar button:active{
-  background:#241d16;color:#fff6c9;border-color:#211a12;
+  background:#3a2617;color:#fbf6ea;border-color:#2e1f14;
   transform:scale(1.18) rotate(-3deg);box-shadow:3px 3px 0 #0f0b07}
 .editor-tools .tool-button.sliding-active,.note-chips .chip.sliding-active{
-  background:#241d16;color:#fff6c9;transform:scale(1.15) rotate(-2deg);
+  background:#3a2617;color:#fbf6ea;transform:scale(1.15) rotate(-2deg);
   transition:transform .18s cubic-bezier(.2,1.6,.4,1),background .15s,color .15s}
 :root:not([data-theme="light"]) .editor-tools .tool-button.sliding-active,
-:root:not([data-theme="light"]) .note-chips .chip.sliding-active{background:#f9e79a;color:#211a12}
+:root:not([data-theme="light"]) .note-chips .chip.sliding-active{background:#e2cda3;color:#2e1f14}
 @media(prefers-reduced-motion:reduce){.folder-toolbar,.folder-toolbar button{animation:none!important}}
 
 /* 2.3: ícone escolhido pelo Jean (linhas + marcador amarelo) */
-.brand-icon{width:34px;height:34px;border-radius:10px;border:2.5px solid var(--ink,#211a12);box-shadow:3px 3px 0 var(--ink,#211a12);object-fit:cover;animation:salve-bob 2.6s ease-in-out infinite}
+.brand-icon{width:34px;height:34px;border-radius:10px;border:2.5px solid var(--ink,#2e1f14);box-shadow:3px 3px 0 var(--ink,#2e1f14);object-fit:cover;animation:salve-bob 2.6s ease-in-out infinite}
+
+/* 2.4 contraste (Jean: partes ilegíveis no escuro) — texto escuro sempre
+   sobre pílula/bloco claro, nos dois temas; ícones escuros na barra creme */
+:root .section-label,:root #notesHeading,
+:root:not([data-theme="light"]) .section-label,
+:root:not([data-theme="light"]) #notesHeading,
+.sidebar .section-label{background:#e2cda3;color:#2e1f14}
+:root .apoie-top,.sidebar .apoie-top,
+:root:not([data-theme="light"]) .apoie-top{background:#e2cda3;color:#2e1f14}
+.apoie-top .apoie-label,.apoie-top .nav-symbol{color:#2e1f14}
+.sidebar .folder-toolbar{background:#fbf6ea;color:#2e1f14}
+.sidebar .folder-toolbar button{color:#2e1f14}
+.sidebar .folder-toolbar button svg{stroke:#2e1f14;fill:none}
+.sidebar .folder-toolbar button:hover{background:#e2cda3;color:#2e1f14}
+.sidebar .folder-toolbar button.sliding-active,.sidebar .folder-toolbar button:active{background:#3a2617;color:#fbf6ea}
+.sidebar .folder-toolbar button.sliding-active svg,.sidebar .folder-toolbar button:active svg{stroke:#fbf6ea}
+:root .meta-label,:root .toast,:root .empty-icon,:root .brand-mark,
+:root .note-cover,:root .kanban-col h3,:root .cal-head{color:#2e1f14}
+:root:not([data-theme="light"]) .kanban-col h3,
+:root:not([data-theme="light"]) .cal-head{background:#e2cda3;color:#2e1f14}
+:root .chip,:root .tag-chip,:root .note-chips .chip{color:#2e1f14}
+:root:not([data-theme="light"]) .chip,
+:root:not([data-theme="light"]) .note-chips .chip{background:#eadfc8;color:#2e1f14}
+:root .editor-tools .tool-button{color:var(--text)}
+:root .note-chips .chip.sliding-active,:root .editor-tools .tool-button.sliding-active{background:#3a2617;color:#fbf6ea}
+:root:not([data-theme="light"]) .note-chips .chip.sliding-active,
+:root:not([data-theme="light"]) .editor-tools .tool-button.sliding-active{background:#e2cda3;color:#2e1f14}
