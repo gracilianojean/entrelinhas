@@ -2910,3 +2910,76 @@ body,.main-area,.editor-view,.editor,.editor-body,.empty-state,
   .sidebar .new-note-top::after,.sidebar .new-note-top .plus,.graph-node circle{
     animation:none!important;transition:none!important}
 }
+
+/* ===== 3.5 (Jean): aba/menu no MESMO laranja da barra de cima (#c2410c,
+   hex idêntico ao da topbar), texto creme forte; notas/blocos/Nova nota/
+   Apoie continuam creme. Xis de apagar centrado de verdade: sem posição
+   absoluta presa na metade da linha, sem sombra deslocada, sem rotação. ===== */
+:root[data-theme="light"] .sidebar{background:#c2410c!important;background-image:none!important;
+  color:#fffaf2!important;border-right:2.5px solid #171310!important}
+.sidebar .sidebar-top,.sidebar .sidebar-scroll,.sidebar .sidebar-bottom{background:transparent!important}
+.sidebar .wordmark{color:#fffaf2!important;font-weight:800!important}
+.sidebar .close-sidebar,.sidebar .logout-button,.sidebar .avatar{
+  background:#f8ecdc!important;color:#171310!important;border:2px solid #171310!important;
+  box-shadow:2px 2px 0 rgba(23,19,16,.55)!important}
+.sidebar .apoie-top{background:#f8ecdc!important;color:#171310!important;
+  border:1.5px solid #171310!important;box-shadow:2px 2px 0 rgba(23,19,16,.55)!important;opacity:1!important}
+.sidebar .new-note-top{background:#f8ecdc!important;color:#171310!important;
+  border:2.5px solid #171310!important;box-shadow:4px 4px 0 rgba(23,19,16,.65)!important}
+.sidebar .new-note-top:hover{background:#fffaf2!important;color:#171310!important}
+.sidebar .new-note-top kbd{background:#171310!important;color:#fffaf2!important;border-color:#171310!important}
+/* blocos creme como estavam (TODAS AS NOTAS, COLEÇÕES e os outros) */
+.sidebar .section-label,.sidebar #notesHeading,
+.sidebar .collections-section .section-label{
+  background:#f8ecdc!important;color:#171310!important;border:2px solid #171310!important;
+  box-shadow:3px 3px 0 rgba(23,19,16,.65)!important}
+.sidebar #sortSelect{background:#f8ecdc!important;color:#171310!important;border:2px solid #171310!important}
+.sidebar .tiny-add{color:#fffaf2!important;font-weight:900!important;background:transparent!important}
+/* linhas de nota creme, texto preto (selecionada mantém o laranja claro) */
+.sidebar .note-row{background:#f8ecdc!important;color:#171310!important}
+.sidebar .note-row.selected{background:#ffb37a!important;color:#171310!important}
+.sidebar .note-row .note-row-title{color:#171310!important}
+.sidebar .note-row .note-row-preview,.sidebar .note-row .note-row-time,
+.sidebar .note-row .note-tag{color:#5c3a1e!important}
+.sidebar .notes-empty{color:#fffaf2!important;font-weight:700!important}
+/* texto direto sobre o laranja: creme forte */
+.sidebar .nav-item,.sidebar .collection-main,.sidebar .tag-row,
+.sidebar .nav-symbol,.sidebar .count,.sidebar #noteCount{
+  color:#fffaf2!important;font-weight:700!important}
+.sidebar .nav-item,.sidebar .tag-row{background:transparent!important}
+.sidebar .nav-item:hover,.sidebar .tag-row:hover{background:rgba(255,250,242,.18)!important;color:#fffaf2!important}
+.sidebar .nav-item.active,.sidebar .tag-row.active,
+.sidebar .collection-row.active .collection-main{
+  background:#f8ecdc!important;color:#171310!important;border-color:#171310!important;
+  box-shadow:3px 3px 0 rgba(23,19,16,.65)!important}
+.sidebar .nav-item.active .count,.sidebar .tag-row.active .count,
+.sidebar .collection-row.active .count{color:#9a3d06!important}
+.sidebar .collection-row .row-menu{color:#fffaf2!important;border:1.5px solid #fffaf2!important;background:transparent!important}
+.sidebar .collection-empty{border:2px dashed #fffaf2!important;color:#fffaf2!important;background:transparent!important}
+.sidebar .collection-empty strong{color:#fffaf2!important}
+.sidebar .template-chip{background:#f8ecdc!important;color:#171310!important;border:2px solid #171310!important;
+  box-shadow:3px 3px 0 rgba(23,19,16,.65)!important}
+.sidebar .active-filter{background:#f8ecdc!important;color:#171310!important;border:1.5px solid #171310!important}
+.sidebar .active-filter button{color:#171310!important}
+.sidebar .counts-footer,.sidebar .version-label{
+  background:#f8ecdc!important;color:#171310!important;border:2px solid #171310!important;
+  box-shadow:3px 3px 0 rgba(23,19,16,.65)!important}
+.sidebar .user-meta strong,.sidebar .user-meta span{color:#fffaf2!important}
+.sidebar .nav-section,.sidebar .sidebar-bottom{border-color:rgba(255,250,242,.45)!important}
+.sidebar :focus-visible{outline:2px solid #fffaf2!important;outline-offset:2px}
+/* xis de apagar: círculo no fluxo da linha, bem no meio, sem sombra/rotação.
+   (Antes: top:50% sem o translate = círculo caído na metade de baixo.) */
+.note-row .row-action,.note-line .row-action{
+  position:static!important;top:auto!important;right:auto!important;
+  flex:none!important;width:28px!important;height:28px!important;min-width:28px!important;
+  margin:0 4px 0 2px!important;padding:0!important;
+  display:grid!important;place-items:center!important;
+  background:#fffaf2!important;color:#171310!important;
+  border:2px solid #171310!important;border-radius:999px!important;
+  box-shadow:none!important;transform:none!important;animation:none!important;
+  line-height:0!important;font-size:0!important}
+.note-row .row-action:hover,.note-line .row-action:hover{
+  background:#ffd9b8!important;color:#171310!important;transform:none!important;box-shadow:none!important}
+.note-row .row-action:active,.note-line .row-action:active{transform:none!important;box-shadow:none!important}
+.note-row .row-action .row-x,.note-line .row-action .row-x{
+  display:block!important;width:12px!important;height:12px!important;margin:0!important;flex:none!important}
