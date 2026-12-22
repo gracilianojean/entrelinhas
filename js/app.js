@@ -1731,7 +1731,7 @@ function renderAll() { renderSidebar(); renderEditor(); if (state.view === 'grap
 window.addEventListener('resize', () => { if (state.view === 'graph') renderMap(); });
 
 if (!isApp && 'serviceWorker' in navigator && location.protocol === 'https:') {
-  navigator.serviceWorker.register('sw.js?v=317').then(r => r.update()).catch(() => {});
+  navigator.serviceWorker.register('sw.js?v=319').then(r => r.update()).catch(() => {});
 }
 window.__entrelinhasBack = () => {
   if (!$('#modalOverlay').hidden) { closeModal(); return true; }
