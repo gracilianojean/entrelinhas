@@ -276,20 +276,6 @@ const ORG = [
   ['reminders', '◷', 'Lembretes'],
   ['archived', '▤', 'Arquivadas'], ['trash', '⌫', 'Lixeira']
 ];
-function applyWhiteNames() {
-  $$('.sidebar .white-name:not(.active)').forEach(el => {
-    el.style.setProperty('color', '#ffffff', 'important');
-    el.style.setProperty('opacity', '1', 'important');
-    el.querySelectorAll('*').forEach(d => {
-      d.style.setProperty('color', '#ffffff', 'important');
-      d.style.setProperty('opacity', '1', 'important');
-    });
-  });
-  try { $$('.sidebar .collection-row:has(.white-name:not(.active)) .row-menu').forEach(el => {
-    el.style.setProperty('color', '#ffffff', 'important');
-    el.style.setProperty('border-color', '#ffffff', 'important');
-  }); } catch (e) {}
-}
 function renderSidebar() {
   const live = liveNotes().filter(n => !n.archived);
   $('#noteCount').textContent = live.length;
@@ -299,10 +285,8 @@ function renderSidebar() {
     const count = kind === 'trash' ? state.notes.filter(n => n.trashed).length
       : kind === 'reminders' ? liveNotes().filter(n => n.reminderAt).length
       : liveNotes().filter(n => kind === 'archived' ? n.archived : n[kind === 'pinned' ? 'pinned' : 'favorite'] && !n.archived).length;
-    const white = ['pinned', 'reminders', 'trash'].includes(kind) && state.filter.kind !== kind;
-    const wst = white ? ' style="color:#ffffff!important"' : '';
-    return `<button class="nav-item ${white ? 'white-name' : ''} ${state.filter.kind === kind ? 'active' : ''}" data-org="${kind}"${wst}>
-      <span class="nav-symbol"${wst}>${sym}</span> <span class="nav-label"${wst}>${label}</span> <span class="count"${wst}>${count}</span></button>`;
+    return `<button class="nav-item ${state.filter.kind === kind ? 'active' : ''}" data-org="${kind}">
+      <span class="nav-symbol">${sym}</span> <span class="nav-label">${label}</span> <span class="count">${count}</span></button>`;
   }).join('');
   $$('#orgList [data-org]').forEach(b => b.onclick = () => setFilter({ kind: b.dataset.org }, b.textContent.trim()));
   renderTags(); renderNoteList(); renderCollectionsSmart();
@@ -314,7 +298,6 @@ function renderSidebar() {
       <button id="clearFilter">limpar ✕</button>`;
     $('#clearFilter').onclick = () => setFilter({ kind: 'all' }, 'Todas as notas');
   } else af.hidden = true;
-  applyWhiteNames();
 }
 function setFilter(filter, label) {
   state.filter = filter; state.view = 'notes';
@@ -1748,7 +1731,7 @@ function renderAll() { renderSidebar(); renderEditor(); if (state.view === 'grap
 window.addEventListener('resize', () => { if (state.view === 'graph') renderMap(); });
 
 if (!isApp && 'serviceWorker' in navigator && location.protocol === 'https:') {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
+  navigator.serviceWorker.register('sw.js?v=314').then(r => r.update()).catch(() => {});
 }
 window.__entrelinhasBack = () => {
   if (!$('#modalOverlay').hidden) { closeModal(); return true; }
@@ -1789,12 +1772,10 @@ function renderCollectionsSmart() {
   const cl = $('#collectionList'); if (!cl) return;
   cl.innerHTML = cols.length ? cols.map(c => {
     const act = state.filter.kind === 'collection' && state.filter.name === c.name;
-    const white = C.norm(c.name) === 'ideias' && !act;
-    const wst = white ? ' style="color:#ffffff!important"' : '';
     return `<div class="collection-row ${act ? 'active' : ''}">
-      <button class="nav-item collection-main ${white ? 'white-name' : ''}" data-collection="${C.esc(c.name)}"${wst}>
-      <span class="nav-symbol"${wst}>❏</span> <span class="nav-label"${wst}>${C.esc(c.name)}</span> <span class="count"${wst}>${c.count}</span></button>
-      <button class="row-menu" data-collection-menu="${C.esc(c.name)}"${white ? ' style="color:#ffffff!important;border-color:#ffffff!important"' : ''} aria-label="Opções da coleção ${C.esc(c.name)}">⋯</button></div>`;
+      <button class="nav-item collection-main ${act ? 'active' : ''}" data-collection="${C.esc(c.name)}">
+      <span class="nav-symbol">❏</span> <span class="nav-label">${C.esc(c.name)}</span> <span class="count">${c.count}</span></button>
+      <button class="row-menu" data-collection-menu="${C.esc(c.name)}" aria-label="Opções da coleção ${C.esc(c.name)}">⋯</button></div>`;
   }).join('')
     : '<button class="collection-empty" id="collectionEmpty">❏ Nenhuma coleção ainda.<br><strong>Criar a primeira coleção</strong></button>';
   $$('#collectionList [data-collection]').forEach(b => b.onclick = () =>
@@ -1802,7 +1783,6 @@ function renderCollectionsSmart() {
   $$('#collectionList [data-collection-menu]').forEach(b => b.onclick = e => {
     e.stopPropagation(); collectionMenu(b.dataset.collectionMenu); });
   const empty = $('#collectionEmpty'); if (empty) empty.onclick = () => createCollection();
-  applyWhiteNames();
 }
 async function createCollection() {
   const name = await promptBox('Nova coleção', 'Nome da coleção', '', 'Criar');
