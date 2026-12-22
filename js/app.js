@@ -1721,9 +1721,18 @@ function closeSidebarMobile() {
   $('#sidebar').classList.remove('open');
   $('#scrim').classList.remove('show');
 }
-$('#menuToggle').onclick = () => { $('#sidebar').classList.add('open'); $('#scrim').classList.add('show'); };
-$('#closeSidebar').onclick = closeSidebarMobile;
-$('#scrim').onclick = closeSidebarMobile;
+function openSidebarMobile() { $('#sidebar').classList.add('open'); $('#scrim').classList.add('show'); }
+$('#menuToggle').addEventListener('click', openSidebarMobile);
+$('#closeSidebar').addEventListener('click', closeSidebarMobile);
+$('#scrim').addEventListener('click', closeSidebarMobile);
+$('#notesHeading').addEventListener('click', () => setFilter({ kind: 'all' }, 'Todas as notas'));
+/* deslizar da borda esquerda abre o menu */
+let edgeX = null;
+document.addEventListener('touchstart', e => { edgeX = e.touches[0].clientX < 28 ? e.touches[0].clientX : null; }, { passive: true });
+document.addEventListener('touchmove', e => {
+  if (edgeX !== null && e.touches[0].clientX - edgeX > 55) { openSidebarMobile(); edgeX = null; }
+}, { passive: true });
+document.addEventListener('touchend', () => { edgeX = null; }, { passive: true });
 function renderAll() { renderSidebar(); renderEditor(); if (state.view === 'graph') renderMap();
   if (state.view === 'grid') renderGrid(); if (state.view === 'calendar') renderCalendar();
   if (state.view === 'kanban') renderKanban(); syncReminders(); syncWidget(); }
