@@ -709,3 +709,32 @@ body::after{
   .editor{padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
   .editor-foot{font-size:11px}
 }
+
+/* ===== 1.6 rodapé limpo: sem linha solta, sem puxador, só contagens ===== */
+textarea,.content-input{resize:none!important}
+.editor-foot{border-top:none!important;margin-top:6px;padding-top:6px;justify-content:flex-start}
+.backlinks,.related{border-top:none!important}
+#countLabel{font-size:11px;font-weight:500;color:var(--muted)}
+
+/* ===== 1.6 menu que abre + menu limpo ===== */
+.topbar{position:sticky;top:0;z-index:800;background:var(--panel)}
+.menu-toggle{display:inline-grid!important;place-items:center;width:44px;min-width:44px;height:44px;
+  border:1.5px solid var(--border-2);border-radius:10px;color:var(--accent);background:var(--panel-2);
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.menu-toggle svg{display:block;pointer-events:none}
+.sidebar{z-index:960}
+.scrim.show{z-index:940}
+body::after{pointer-events:none!important}
+@media(max-width:760px){
+  .sidebar{transform:translateX(-105%);visibility:hidden}
+  .sidebar.open{transform:translateX(0);visibility:visible}
+  .close-sidebar{display:inline-grid!important}
+}
+/* menu sem linhas soltas nem duplicados */
+.sidebar .nav-section,.sidebar-bottom{border:none!important}
+.sidebar [data-folder-tool="close"]{display:none!important}
+#navAllNotes{display:none!important}
+.sidebar-bottom{padding-top:8px}
+.counts-footer,.version-label{display:inline-block;vertical-align:middle}
+.version-label{padding:0 0 0 8px}
+.user-row{margin-top:6px}
