@@ -1704,3 +1704,214 @@ body::after{opacity:.38;mix-blend-mode:multiply;pointer-events:none!important}
 .sidebar .apoie-top{
   font-size:9.5px!important;padding:1px 8px!important;margin:0 4px 7px!important;
   border-width:1px!important;box-shadow:1.5px 1.5px 0 #0f0b07!important;line-height:1.5!important}
+
+/* ===== 2.8 bege em TODOS os cards (Jean: "Quero bege em todos os cards") =====
+   Todos os cards/blocos/pílulas em bege #e2cda3 com texto escuro forte
+   #1d1208, nos DOIS temas. Fundo da página, sidebar e topbar ficam na
+   cor do tema. Só mantêm cor própria o que identifica cor: chip da cor
+   da nota, amostras (swatch), marca-textos no texto, QR Pix (branco p/
+   ler) e tela de desenho (branca). */
+:root[data-theme="light"] .note-row,:root:not([data-theme="light"]) .note-row,
+:root[data-theme="light"] .note-line,:root:not([data-theme="light"]) .note-line,
+:root[data-theme="light"] .kanban-row,:root:not([data-theme="light"]) .kanban-row,
+:root[data-theme="light"] .cal-note,:root:not([data-theme="light"]) .cal-note,
+:root[data-theme="light"] .note-row.selected,:root:not([data-theme="light"]) .note-row.selected,
+:root[data-theme="light"] .note-line.selected,:root:not([data-theme="light"]) .note-line.selected,
+:root[data-theme="light"] .cal-day.today,:root:not([data-theme="light"]) .cal-day.today,
+:root[data-theme="light"] .section-label,:root:not([data-theme="light"]) .section-label,
+:root[data-theme="light"] #notesHeading,:root:not([data-theme="light"]) #notesHeading,
+:root[data-theme="light"] .kanban-col h3,:root:not([data-theme="light"]) .kanban-col h3,
+:root[data-theme="light"] .cal-head,:root:not([data-theme="light"]) .cal-head,
+:root[data-theme="light"] .meta-label,:root:not([data-theme="light"]) .meta-label,
+:root[data-theme="light"] .sidebar .new-note-top,:root:not([data-theme="light"]) .sidebar .new-note-top,
+:root[data-theme="light"] .new-note-button,:root:not([data-theme="light"]) .new-note-button,
+:root[data-theme="light"] .button,:root:not([data-theme="light"]) .button,
+:root[data-theme="light"] .button-primary,:root:not([data-theme="light"]) .button-primary,
+:root[data-theme="light"] .btn,:root:not([data-theme="light"]) .btn,
+:root[data-theme="light"] .btn.primary,:root:not([data-theme="light"]) .btn.primary,
+:root[data-theme="light"] .sidebar .apoie-top,:root:not([data-theme="light"]) .sidebar .apoie-top,
+:root[data-theme="light"] .apoie-top,:root:not([data-theme="light"]) .apoie-top,
+:root[data-theme="light"] .counts-footer,:root:not([data-theme="light"]) .counts-footer,
+:root[data-theme="light"] .version-label,:root:not([data-theme="light"]) .version-label,
+:root[data-theme="light"] .template-chip,:root:not([data-theme="light"]) .template-chip,
+:root[data-theme="light"] .modal-dialog,:root:not([data-theme="light"]) .modal-dialog,
+:root[data-theme="light"] .search-dialog,:root:not([data-theme="light"]) .search-dialog,
+:root[data-theme="light"] .slash-menu,:root:not([data-theme="light"]) .slash-menu,
+:root[data-theme="light"] .verify-box,:root:not([data-theme="light"]) .verify-box,
+:root[data-theme="light"] .menu-list button,:root:not([data-theme="light"]) .menu-list button,
+:root[data-theme="light"] .version-row,:root:not([data-theme="light"]) .version-row,
+:root[data-theme="light"] .reminder-warn,:root:not([data-theme="light"]) .reminder-warn,
+:root[data-theme="light"] .public-note,:root:not([data-theme="light"]) .public-note,
+:root[data-theme="light"] .art-note,:root:not([data-theme="light"]) .art-note,
+:root[data-theme="light"] .auth-art,:root:not([data-theme="light"]) .auth-art,
+:root[data-theme="light"] .link-card,:root:not([data-theme="light"]) .link-card,
+:root[data-theme="light"] .attachment,:root:not([data-theme="light"]) .attachment,
+:root[data-theme="light"] .kanban-col,:root:not([data-theme="light"]) .kanban-col,
+:root[data-theme="light"] .cal-day,:root:not([data-theme="light"]) .cal-day,
+:root[data-theme="light"] .graph-canvas,:root:not([data-theme="light"]) .graph-canvas,
+:root[data-theme="light"] .graph-legend,:root:not([data-theme="light"]) .graph-legend,
+:root[data-theme="light"] .chip,:root:not([data-theme="light"]) .chip,
+:root[data-theme="light"] .tag-chip:not([data-color-chip]),:root:not([data-theme="light"]) .tag-chip:not([data-color-chip]),
+:root[data-theme="light"] .note-chips .chip,:root:not([data-theme="light"]) .note-chips .chip,
+:root[data-theme="light"] .active-filter,:root:not([data-theme="light"]) .active-filter,
+:root[data-theme="light"] .download-chip,:root:not([data-theme="light"]) .download-chip,
+:root[data-theme="light"] .editor-tools .tool-button,:root:not([data-theme="light"]) .editor-tools .tool-button,
+:root[data-theme="light"] .tool-button,:root:not([data-theme="light"]) .tool-button,
+:root[data-theme="light"] .draw-tools button,:root:not([data-theme="light"]) .draw-tools button,
+:root[data-theme="light"] .backlink-item,:root:not([data-theme="light"]) .backlink-item,
+:root[data-theme="light"] .search-result,:root:not([data-theme="light"]) .search-result,
+:root[data-theme="light"] .search-result:hover,:root:not([data-theme="light"]) .search-result:hover,
+:root[data-theme="light"] .search-result.active,:root:not([data-theme="light"]) .search-result.active,
+:root[data-theme="light"] .slash-menu button,:root:not([data-theme="light"]) .slash-menu button,
+:root[data-theme="light"] .slash-menu button.on,:root:not([data-theme="light"]) .slash-menu button.on,
+:root[data-theme="light"] .slash-menu button:hover,:root:not([data-theme="light"]) .slash-menu button:hover,
+:root[data-theme="light"] .reminder-banner,:root:not([data-theme="light"]) .reminder-banner,
+:root[data-theme="light"] .toast,:root:not([data-theme="light"]) .toast,
+:root[data-theme="light"] .empty-icon,:root:not([data-theme="light"]) .empty-icon,
+:root[data-theme="light"] .avatar,:root:not([data-theme="light"]) .avatar,
+:root[data-theme="light"] .icon-button,:root:not([data-theme="light"]) .icon-button,
+:root[data-theme="light"] .close-sidebar,:root:not([data-theme="light"]) .close-sidebar,
+:root[data-theme="light"] .theme-toggle,:root:not([data-theme="light"]) .theme-toggle,
+:root[data-theme="light"] .logout-button,:root:not([data-theme="light"]) .logout-button,
+:root[data-theme="light"] .search-trigger,:root:not([data-theme="light"]) .search-trigger,
+:root[data-theme="light"] .menu-toggle,:root:not([data-theme="light"]) .menu-toggle,
+:root[data-theme="light"] .top-new,:root:not([data-theme="light"]) .top-new,
+:root[data-theme="light"] .fit-button,:root:not([data-theme="light"]) .fit-button,
+:root[data-theme="light"] .focus-exit,:root:not([data-theme="light"]) .focus-exit,
+:root[data-theme="light"] .note-cover,:root:not([data-theme="light"]) .note-cover,
+:root[data-theme="light"] .brand-mark,:root:not([data-theme="light"]) .brand-mark,
+:root[data-theme="light"] kbd,:root:not([data-theme="light"]) kbd,
+:root[data-theme="light"] .auth-panel input,:root:not([data-theme="light"]) .auth-panel input,
+:root[data-theme="light"] .modal-dialog input[type=text],:root:not([data-theme="light"]) .modal-dialog input[type=text],
+:root[data-theme="light"] .modal-dialog input[type=datetime-local],:root:not([data-theme="light"]) .modal-dialog input[type=datetime-local],
+:root[data-theme="light"] .modal-dialog textarea,:root:not([data-theme="light"]) .modal-dialog textarea,
+:root[data-theme="light"] .modal-dialog select,:root:not([data-theme="light"]) .modal-dialog select,
+:root[data-theme="light"] .props-row select,:root:not([data-theme="light"]) .props-row select,
+:root[data-theme="light"] .props-row input,:root:not([data-theme="light"]) .props-row input,
+:root[data-theme="light"] .sidebar #sortSelect,:root:not([data-theme="light"]) .sidebar #sortSelect,
+:root[data-theme="light"] .graph-controls select,:root:not([data-theme="light"]) .graph-controls select,
+:root[data-theme="light"] .notes-section .section-heading select,:root:not([data-theme="light"]) .notes-section .section-heading select,
+:root[data-theme="light"] .sort-row select,:root:not([data-theme="light"]) .sort-row select,
+:root[data-theme="light"] .markdown-preview th,:root:not([data-theme="light"]) .markdown-preview th,
+:root[data-theme="light"] .markdown-preview td,:root:not([data-theme="light"]) .markdown-preview td,
+:root[data-theme="light"] .progress-line,:root:not([data-theme="light"]) .progress-line,
+:root[data-theme="light"] .nav-item.active,:root:not([data-theme="light"]) .nav-item.active,
+:root[data-theme="light"] .tree-row.active,:root:not([data-theme="light"]) .tree-row.active,
+:root[data-theme="light"] .tag-row.active,:root:not([data-theme="light"]) .tag-row.active,
+:root[data-theme="light"] .nav-item:hover,:root:not([data-theme="light"]) .nav-item:hover,
+:root[data-theme="light"] .tree-row:hover,:root:not([data-theme="light"]) .tree-row:hover,
+:root[data-theme="light"] .tag-row:hover,:root:not([data-theme="light"]) .tag-row:hover{
+  background:#e2cda3!important;color:#1d1208!important;border-color:#2e1f14!important;opacity:1!important}
+/* Nova nota bege nos dois temas (hover idem, só levanta) */
+:root[data-theme="light"] .sidebar .new-note-top:hover,
+:root:not([data-theme="light"]) .sidebar .new-note-top:hover{
+  background:#e2cda3!important;color:#1d1208!important;border-color:#2e1f14!important}
+:root[data-theme="light"] .sidebar .new-note-top kbd,:root:not([data-theme="light"]) .sidebar .new-note-top kbd,
+:root[data-theme="light"] .topbar kbd,:root:not([data-theme="light"]) .topbar kbd,
+:root[data-theme="light"] .topbar .search-trigger kbd,:root:not([data-theme="light"]) .topbar .search-trigger kbd{
+  background:#e2cda3!important;color:#1d1208!important;border-color:#2e1f14!important}
+/* texto dentro dos cards: escuro forte; secundário marrom forte */
+:root[data-theme="light"] .note-row .note-row-title,:root:not([data-theme="light"]) .note-row .note-row-title,
+:root[data-theme="light"] .note-line .note-line-title,:root:not([data-theme="light"]) .note-line .note-line-title,
+:root[data-theme="light"] .note-line h3,:root:not([data-theme="light"]) .note-line h3,
+:root[data-theme="light"] .kanban-row strong,:root:not([data-theme="light"]) .kanban-row strong,
+:root[data-theme="light"] .link-card-title,:root:not([data-theme="light"]) .link-card-title,
+:root[data-theme="light"] .attachment-meta strong,:root:not([data-theme="light"]) .attachment-meta strong,
+:root[data-theme="light"] .result-title,:root:not([data-theme="light"]) .result-title,
+:root[data-theme="light"] .modal-dialog h2,:root:not([data-theme="light"]) .modal-dialog h2,
+:root[data-theme="light"] .search-field,:root:not([data-theme="light"]) .search-field,
+:root[data-theme="light"] .search-field input,:root:not([data-theme="light"]) .search-field input,
+:root[data-theme="light"] .graph-empty strong,:root:not([data-theme="light"]) .graph-empty strong,
+:root[data-theme="light"] .art-quote,:root:not([data-theme="light"]) .art-quote,
+:root[data-theme="light"] .counts-footer,:root:not([data-theme="light"]) .counts-footer,
+:root[data-theme="light"] .version-label,:root:not([data-theme="light"]) .version-label,
+:root[data-theme="light"] .section-label,:root:not([data-theme="light"]) .section-label,
+:root[data-theme="light"] .meta-label,:root:not([data-theme="light"]) .meta-label,
+:root[data-theme="light"] .apoie-label,:root:not([data-theme="light"]) .apoie-label,
+:root[data-theme="light"] .cal-day .dnum,:root:not([data-theme="light"]) .cal-day .dnum,
+:root[data-theme="light"] .public-note h1,:root:not([data-theme="light"]) .public-note h1,
+:root[data-theme="light"] .empty-icon,:root:not([data-theme="light"]) .empty-icon,
+:root[data-theme="light"] .avatar,:root:not([data-theme="light"]) .avatar{
+  color:#1d1208!important;opacity:1!important}
+:root[data-theme="light"] .note-row .note-row-preview,:root:not([data-theme="light"]) .note-row .note-row-preview,
+:root[data-theme="light"] .note-line p,:root:not([data-theme="light"]) .note-line p,
+:root[data-theme="light"] .kanban-row span,:root:not([data-theme="light"]) .kanban-row span,
+:root[data-theme="light"] .note-row .note-row-time,:root:not([data-theme="light"]) .note-row .note-row-time,
+:root[data-theme="light"] .note-row .note-tag,:root:not([data-theme="light"]) .note-row .note-tag,
+:root[data-theme="light"] .note-line .note-line-meta,:root:not([data-theme="light"]) .note-line .note-line-meta,
+:root[data-theme="light"] .link-card-desc,:root:not([data-theme="light"]) .link-card-desc,
+:root[data-theme="light"] .link-card-site,:root:not([data-theme="light"]) .link-card-site,
+:root[data-theme="light"] .attachment-meta,:root:not([data-theme="light"]) .attachment-meta,
+:root[data-theme="light"] .modal-dialog p,:root:not([data-theme="light"]) .modal-dialog p,
+:root[data-theme="light"] .result-preview,:root:not([data-theme="light"]) .result-preview,
+:root[data-theme="light"] .search-no-results,:root:not([data-theme="light"]) .search-no-results,
+:root[data-theme="light"] .search-footer,:root:not([data-theme="light"]) .search-footer,
+:root[data-theme="light"] .verify-box p,:root:not([data-theme="light"]) .verify-box p,
+:root[data-theme="light"] .pix-key,:root:not([data-theme="light"]) .pix-key,
+:root[data-theme="light"] .version-row small,:root:not([data-theme="light"]) .version-row small,
+:root[data-theme="light"] .graph-legend,:root:not([data-theme="light"]) .graph-legend,
+:root[data-theme="light"] .graph-empty,:root:not([data-theme="light"]) .graph-empty,
+:root[data-theme="light"] .art-caption,:root:not([data-theme="light"]) .art-caption,
+:root[data-theme="light"] .art-index,:root:not([data-theme="light"]) .art-index,
+:root[data-theme="light"] .public-foot,:root:not([data-theme="light"]) .public-foot,
+:root[data-theme="light"] .reminder-banner button,:root:not([data-theme="light"]) .reminder-banner button{
+  color:#43301f!important;opacity:1!important}
+:root[data-theme="light"] .link-card-actions button,:root:not([data-theme="light"]) .link-card-actions button,
+:root[data-theme="light"] .link-card-actions a,:root:not([data-theme="light"]) .link-card-actions a,
+:root[data-theme="light"] .attachment-meta button,:root:not([data-theme="light"]) .attachment-meta button,
+:root[data-theme="light"] .note-row .row-action,:root:not([data-theme="light"]) .note-row .row-action,
+:root[data-theme="light"] .note-line .row-action,:root:not([data-theme="light"]) .note-line .row-action,
+:root[data-theme="light"] .active-filter button,:root:not([data-theme="light"]) .active-filter button{
+  color:#1d1208!important;opacity:1!important}
+:root[data-theme="light"] .reminder-banner button,:root:not([data-theme="light"]) .reminder-banner button{background:#e2cda3!important;border-color:#2e1f14!important}
+:root[data-theme="light"] .btn.danger,:root:not([data-theme="light"]) .btn.danger,
+:root[data-theme="light"] .menu-list button.danger,:root:not([data-theme="light"]) .menu-list button.danger{color:#7a1f16!important;border-color:#7a1f16!important}
+:root[data-theme="light"] .tool-button.on,:root:not([data-theme="light"]) .tool-button.on,
+:root[data-theme="light"] .draw-tools button.on,:root:not([data-theme="light"]) .draw-tools button.on{outline:2.5px solid #2e1f14!important;outline-offset:1px!important}
+:root[data-theme="light"] .note-row.selected,:root:not([data-theme="light"]) .note-row.selected,
+:root[data-theme="light"] .note-line.selected,:root:not([data-theme="light"]) .note-line.selected{outline:3px solid #2e1f14!important;outline-offset:1px!important}
+:root[data-theme="light"] .cal-day.today,:root:not([data-theme="light"]) .cal-day.today{outline:2.5px solid #2e1f14!important;outline-offset:-2px!important}
+:root[data-theme="light"] .cal-day.out,:root:not([data-theme="light"]) .cal-day.out{opacity:.55!important}
+:root[data-theme="light"] .auth-panel input::placeholder,:root:not([data-theme="light"]) .auth-panel input::placeholder,
+:root[data-theme="light"] .modal-dialog ::placeholder,:root:not([data-theme="light"]) .modal-dialog ::placeholder,
+:root[data-theme="light"] .search-field input::placeholder,:root:not([data-theme="light"]) .search-field input::placeholder{
+  color:#5d4630!important;opacity:1!important;font-weight:600!important}
+:root[data-theme="light"] .graph-edge,:root:not([data-theme="light"]) .graph-edge{stroke:#7a4a26!important}
+:root[data-theme="light"] .graph-node circle,:root:not([data-theme="light"]) .graph-node circle{fill:#e2cda3!important;stroke:#2e1f14!important}
+:root[data-theme="light"] .graph-node:hover circle,:root:not([data-theme="light"]) .graph-node:hover circle,
+:root[data-theme="light"] .graph-node.is-selected circle,:root:not([data-theme="light"]) .graph-node.is-selected circle{fill:#e2cda3!important;stroke:#2e1f14!important;stroke-width:2.5!important}
+:root[data-theme="light"] .graph-node text,:root:not([data-theme="light"]) .graph-node text{fill:#1d1208!important;font-weight:700!important}
+:root[data-theme="light"] .legend-dot,:root:not([data-theme="light"]) .legend-dot{background:#2e1f14!important}
+:root[data-theme="light"] .art-line,:root:not([data-theme="light"]) .art-line{background:#b49b72!important}
+:root[data-theme="light"] .art-rule,:root:not([data-theme="light"]) .art-rule{background:#2e1f14!important}
+:root[data-theme="light"] .progress-line i,:root:not([data-theme="light"]) .progress-line i{background:#2e1f14!important}
+:root[data-theme="light"] .spinner,:root:not([data-theme="light"]) .spinner{border-color:#b49b72!important;border-top-color:#2e1f14!important}
+:root[data-theme="light"] .menu-toggle span,:root:not([data-theme="light"]) .menu-toggle span{background:#1d1208!important}
+:root[data-theme="light"] .theme-toggle svg,:root:not([data-theme="light"]) .theme-toggle svg{stroke:#1d1208!important}
+:root[data-theme="light"] .editor-tools .tool-button svg,:root:not([data-theme="light"]) .editor-tools .tool-button svg,
+:root[data-theme="light"] .tool-button svg,:root:not([data-theme="light"]) .tool-button svg{stroke:#1d1208!important;fill:none!important}
+/* 2.8: botões/modelos dentro da sidebar e ícones de linha ativa também bege */
+:root[data-theme="light"] .sidebar .icon-button,:root:not([data-theme="light"]) .sidebar .icon-button,
+:root[data-theme="light"] .sidebar .close-sidebar,:root:not([data-theme="light"]) .sidebar .close-sidebar,
+:root[data-theme="light"] .sidebar .theme-toggle,:root:not([data-theme="light"]) .sidebar .theme-toggle,
+:root[data-theme="light"] .sidebar .logout-button,:root:not([data-theme="light"]) .sidebar .logout-button,
+:root[data-theme="light"] .sidebar .template-chip,:root:not([data-theme="light"]) .sidebar .template-chip,
+:root[data-theme="light"] .sidebar input,:root:not([data-theme="light"]) .sidebar input,
+:root[data-theme="light"] .sidebar select,:root:not([data-theme="light"]) .sidebar select,
+:root[data-theme="light"] .sidebar textarea,:root:not([data-theme="light"]) .sidebar textarea{
+  background:#e2cda3!important;color:#1d1208!important;border-color:#2e1f14!important}
+:root[data-theme="light"] .sidebar .nav-item.active .nav-symbol,:root:not([data-theme="light"]) .sidebar .nav-item.active .nav-symbol,
+:root[data-theme="light"] .sidebar .nav-item.active .count,:root:not([data-theme="light"]) .sidebar .nav-item.active .count,
+:root[data-theme="light"] .sidebar .nav-item:hover .nav-symbol,:root:not([data-theme="light"]) .sidebar .nav-item:hover .nav-symbol,
+:root[data-theme="light"] .sidebar .nav-item:hover .count,:root:not([data-theme="light"]) .sidebar .nav-item:hover .count,
+:root[data-theme="light"] .sidebar .tree-row:hover .chev,:root:not([data-theme="light"]) .sidebar .tree-row:hover .chev,
+:root[data-theme="light"] .sidebar .tree-row.active .chev,:root:not([data-theme="light"]) .sidebar .tree-row.active .chev,
+:root[data-theme="light"] .sidebar .tree-row:hover .fname,:root:not([data-theme="light"]) .sidebar .tree-row:hover .fname,
+:root[data-theme="light"] .sidebar .tree-row.active .fname,:root:not([data-theme="light"]) .sidebar .tree-row.active .fname,
+:root[data-theme="light"] .sidebar .tree-row:hover .fcount,:root:not([data-theme="light"]) .sidebar .tree-row:hover .fcount,
+:root[data-theme="light"] .sidebar .tree-row.active .fcount,:root:not([data-theme="light"]) .sidebar .tree-row.active .fcount,
+:root[data-theme="light"] .sidebar .tree-row:hover .row-menu,:root:not([data-theme="light"]) .sidebar .tree-row:hover .row-menu,
+:root[data-theme="light"] .sidebar .tree-row.active .row-menu,:root:not([data-theme="light"]) .sidebar .tree-row.active .row-menu,
+:root[data-theme="light"] .sidebar .tag-row:hover .count,:root:not([data-theme="light"]) .sidebar .tag-row:hover .count,
+:root[data-theme="light"] .sidebar .tag-row.active .count,:root:not([data-theme="light"]) .sidebar .tag-row.active .count{
+  color:#1d1208!important;opacity:1!important}
