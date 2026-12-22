@@ -1374,3 +1374,180 @@ body::after{opacity:.38;mix-blend-mode:multiply;pointer-events:none!important}
 .note-chips .chip,.note-chips .tag-chip{flex:none!important;margin:1px!important}
 .meta-label{background:#3a2617!important;color:#fbf6ea!important;border:2px solid #2e1f14!important}
 :root:not([data-theme="light"]) .meta-label{background:#3a2617!important;color:#fbf6ea!important}
+
+/* ===== 2.6 legibilidade total (Jean) =====
+   Causa: no claro a sidebar é creme (regra :root[data-theme=light] vencia
+   o marrom), mas textos/ícones estavam creme sobre creme. Agora:
+   claro = sidebar bege clarinha + texto marrom escuro em TUDO;
+   escuro = sidebar marrom + texto creme em TUDO. */
+/* --- claro --- */
+:root[data-theme="light"] .sidebar{background:#fbf6ea!important;color:#2e1f14!important}
+:root[data-theme="light"] .sidebar .wordmark,
+:root[data-theme="light"] .sidebar .nav-item,
+:root[data-theme="light"] .sidebar .nav-symbol,
+:root[data-theme="light"] .sidebar .tree-row,
+:root[data-theme="light"] .sidebar .tag-row,
+:root[data-theme="light"] .sidebar .chev,
+:root[data-theme="light"] .sidebar .row-menu,
+:root[data-theme="light"] .sidebar .fname,
+:root[data-theme="light"] .sidebar .count,
+:root[data-theme="light"] .sidebar .fcount,
+:root[data-theme="light"] .sidebar #noteCount,
+:root[data-theme="light"] .sidebar .tiny-add,
+:root[data-theme="light"] .sidebar .user-meta strong,
+:root[data-theme="light"] .sidebar .user-meta span,
+:root[data-theme="light"] .sidebar .notes-empty,
+:root[data-theme="light"] .sidebar .active-filter,
+:root[data-theme="light"] .sidebar .note-row-title,
+:root[data-theme="light"] .sidebar .note-row-preview,
+:root[data-theme="light"] .sidebar .note-row-time,
+:root[data-theme="light"] .sidebar .note-tag,
+:root[data-theme="light"] .sidebar .row-action{color:#2e1f14!important;opacity:1!important}
+:root[data-theme="light"] .sidebar .notes-empty,
+:root[data-theme="light"] .sidebar .user-meta span{font-weight:700!important;font-size:12px!important}
+:root[data-theme="light"] .sidebar .tiny-add{font-weight:900!important}
+:root[data-theme="light"] .sidebar .nav-item:hover,
+:root[data-theme="light"] .sidebar .tree-row:hover,
+:root[data-theme="light"] .sidebar .tag-row:hover,
+:root[data-theme="light"] .sidebar .tree-row.active,
+:root[data-theme="light"] .sidebar .tag-row.active{background:#e2cda3!important;color:#1d1208!important}
+:root[data-theme="light"] .sidebar .nav-item.active{background:#3a2617!important;color:#fbf6ea!important}
+:root[data-theme="light"] .sidebar .nav-item.active .nav-symbol,
+:root[data-theme="light"] .sidebar .nav-item.active .count{color:#fbf6ea!important}
+:root[data-theme="light"] .sidebar .icon-button,
+:root[data-theme="light"] .sidebar .close-sidebar,
+:root[data-theme="light"] .sidebar .theme-toggle,
+:root[data-theme="light"] .sidebar .logout-button{background:#fbf6ea!important;color:#2e1f14!important;border:2px solid #2e1f14!important}
+:root[data-theme="light"] .sidebar .new-note-button{background:#3a2617!important;color:#fbf6ea!important}
+:root[data-theme="light"] .sidebar .new-note-button:hover{background:#4f3620!important;color:#fbf6ea!important}
+:root[data-theme="light"] .sidebar .template-chip{background:#e2cda3!important;color:#1d1208!important;border:2px solid #2e1f14!important;font-weight:700!important}
+:root[data-theme="light"] .sidebar #sortSelect{background:#fbf6ea!important;color:#2e1f14!important;border:2px solid #2e1f14!important;font-weight:700!important}
+:root[data-theme="light"] .sidebar input,
+:root[data-theme="light"] .sidebar select,
+:root[data-theme="light"] .sidebar textarea{background:#fffdf6!important;color:#2e1f14!important}
+:root[data-theme="light"] .sidebar ::placeholder{color:#5d4630!important;opacity:1!important;font-weight:600!important}
+/* --- escuro --- */
+:root:not([data-theme="light"]) .sidebar{background:#2e1d12!important;color:#fbf6ea!important}
+:root:not([data-theme="light"]) .sidebar .wordmark,
+:root:not([data-theme="light"]) .sidebar .nav-item,
+:root:not([data-theme="light"]) .sidebar .nav-symbol,
+:root:not([data-theme="light"]) .sidebar .tree-row,
+:root:not([data-theme="light"]) .sidebar .tag-row,
+:root:not([data-theme="light"]) .sidebar .chev,
+:root:not([data-theme="light"]) .sidebar .row-menu,
+:root:not([data-theme="light"]) .sidebar .fname,
+:root:not([data-theme="light"]) .sidebar .count,
+:root:not([data-theme="light"]) .sidebar .fcount,
+:root:not([data-theme="light"]) .sidebar #noteCount,
+:root:not([data-theme="light"]) .sidebar .tiny-add,
+:root:not([data-theme="light"]) .sidebar .user-meta strong,
+:root:not([data-theme="light"]) .sidebar .user-meta span,
+:root:not([data-theme="light"]) .sidebar .notes-empty,
+:root:not([data-theme="light"]) .sidebar .active-filter,
+:root:not([data-theme="light"]) .sidebar .note-row-title,
+:root:not([data-theme="light"]) .sidebar .note-row-preview,
+:root:not([data-theme="light"]) .sidebar .note-row-time,
+:root:not([data-theme="light"]) .sidebar .note-tag,
+:root:not([data-theme="light"]) .sidebar .row-action{color:#fbf6ea!important;opacity:1!important}
+:root:not([data-theme="light"]) .sidebar .notes-empty,
+:root:not([data-theme="light"]) .sidebar .user-meta span{font-weight:700!important;font-size:12px!important}
+:root:not([data-theme="light"]) .sidebar .tiny-add{font-weight:900!important}
+:root:not([data-theme="light"]) .sidebar .nav-item:hover,
+:root:not([data-theme="light"]) .sidebar .tree-row:hover,
+:root:not([data-theme="light"]) .sidebar .tag-row:hover,
+:root:not([data-theme="light"]) .sidebar .tree-row.active,
+:root:not([data-theme="light"]) .sidebar .tag-row.active{background:#4f3620!important;color:#fbf6ea!important}
+:root:not([data-theme="light"]) .sidebar .nav-item.active{background:#e2cda3!important;color:#1d1208!important}
+:root:not([data-theme="light"]) .sidebar .nav-item.active .nav-symbol,
+:root:not([data-theme="light"]) .sidebar .nav-item.active .count{color:#1d1208!important}
+:root:not([data-theme="light"]) .sidebar .icon-button,
+:root:not([data-theme="light"]) .sidebar .close-sidebar,
+:root:not([data-theme="light"]) .sidebar .theme-toggle,
+:root:not([data-theme="light"]) .sidebar .logout-button{background:#fbf6ea!important;color:#2e1f14!important;border:2px solid #0f0b07!important}
+:root:not([data-theme="light"]) .sidebar .new-note-button{background:#e2cda3!important;color:#1d1208!important}
+:root:not([data-theme="light"]) .sidebar .template-chip{background:#4f3620!important;color:#fbf6ea!important;border:2px solid #e2cda3!important;font-weight:700!important}
+:root:not([data-theme="light"]) .sidebar #sortSelect{background:#fbf6ea!important;color:#2e1f14!important;border:2px solid #0f0b07!important;font-weight:700!important}
+:root:not([data-theme="light"]) .sidebar input,
+:root:not([data-theme="light"]) .sidebar select,
+:root:not([data-theme="light"]) .sidebar textarea{background:#fbf6ea!important;color:#2e1f14!important}
+:root:not([data-theme="light"]) .sidebar ::placeholder{color:#5d4630!important;opacity:1!important;font-weight:600!important}
+/* sem nota / nome legível (Jean) */
+.notes-empty{font-size:12.5px!important;font-weight:700!important;line-height:1.6!important;opacity:1!important}
+:root[data-theme="light"] .notes-empty{color:#43301f!important}
+:root:not([data-theme="light"]) .notes-empty{color:#f0dfc2!important}
+:root[data-theme="light"] .empty-state h1{color:#2e1f14!important}
+:root:not([data-theme="light"]) .empty-state h1{color:#fbf6ea!important}
+:root[data-theme="light"] .empty-state>p:not(.eyebrow),
+:root[data-theme="light"] .empty-state .empty-hint{color:#43301f!important;font-weight:600!important;opacity:1!important}
+:root:not([data-theme="light"]) .empty-state>p:not(.eyebrow),
+:root:not([data-theme="light"]) .empty-state .empty-hint{color:#f0dfc2!important;font-weight:600!important;opacity:1!important}
+:root[data-theme="light"] .empty-state .eyebrow{color:#8a3324!important}
+:root:not([data-theme="light"]) .empty-state .eyebrow{color:#ffb4a2!important}
+:root[data-theme="light"] .title-input{color:#2e1f14!important}
+:root:not([data-theme="light"]) .title-input{color:#fbf6ea!important}
+:root[data-theme="light"] .title-input::placeholder{color:#6b4a2a!important;opacity:1!important}
+:root:not([data-theme="light"]) .title-input::placeholder{color:#e2cda3!important;opacity:1!important}
+:root[data-theme="light"] .content-input::placeholder{color:#6b4a2a!important;opacity:1!important}
+:root:not([data-theme="light"]) .content-input::placeholder{color:#e2cda3!important;opacity:1!important}
+.note-row-title,.note-line-title{font-weight:800!important;opacity:1!important}
+
+/* 2.6 primeiro card menor e animado (Jean) — barra de ícones compacta,
+   fixa no topo do menu, ícones escuros visíveis, deslizar destaca */
+.sidebar .folder-toolbar{
+  position:sticky!important;top:0!important;z-index:6!important;
+  display:flex!important;align-items:center!important;gap:3px!important;
+  width:fit-content!important;max-width:252px!important;min-height:46px!important;
+  margin:0 4px 10px!important;padding:4px 6px!important;
+  background:#fbf6ea!important;color:#2e1f14!important;
+  border:2.5px solid #2e1f14!important;border-radius:999px!important;
+  box-shadow:3px 3px 0 #0f0b07!important;overflow:visible!important;
+  touch-action:none!important;user-select:none!important;-webkit-user-select:none!important;
+  animation:toolbar-card-in .5s cubic-bezier(.2,1.5,.35,1) both!important}
+@keyframes toolbar-card-in{from{opacity:0;transform:translateY(-12px) scale(.9)}60%{opacity:1;transform:translateY(2px) scale(1.03)}to{opacity:1;transform:none}}
+.sidebar .folder-toolbar button{
+  flex:0 0 38px!important;width:38px!important;height:36px!important;min-height:36px!important;
+  display:grid!important;place-items:center!important;
+  background:transparent!important;color:#1d1208!important;opacity:1!important;
+  border:2px solid transparent!important;border-radius:999px!important;
+  font-size:17px!important;font-weight:900!important;line-height:1!important;cursor:pointer!important;
+  transition:transform .18s cubic-bezier(.2,1.7,.4,1),background .15s,color .15s,box-shadow .15s!important;
+  animation:toolbar-bob 2.4s ease-in-out infinite!important}
+.sidebar .folder-toolbar button:nth-child(2){animation-delay:.18s!important}
+.sidebar .folder-toolbar button:nth-child(3){animation-delay:.36s!important}
+.sidebar .folder-toolbar button:nth-child(4){animation-delay:.54s!important}
+.sidebar .folder-toolbar button:nth-child(5){animation-delay:.72s!important}
+@keyframes toolbar-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px) rotate(-2deg)}}
+.sidebar .folder-toolbar button:hover{background:#e2cda3!important;color:#1d1208!important}
+.sidebar .folder-toolbar button.sliding-active,
+.sidebar .folder-toolbar button:active{
+  background:#3a2617!important;color:#fbf6ea!important;border-color:#2e1f14!important;
+  transform:scale(1.22) rotate(-4deg)!important;box-shadow:3px 3px 0 #0f0b07!important;
+  animation:none!important;z-index:2!important}
+@media(prefers-reduced-motion:reduce){
+  .sidebar .folder-toolbar,.sidebar .folder-toolbar button{animation:none!important}}
+/* 2.6 topbar: breadcrumb creme forte sobre marrom (Jean) */
+.topbar{background:#3a2617!important;color:#fbf6ea!important}
+.topbar .breadcrumbs,.topbar .breadcrumbs span,
+.topbar #crumbSection,.topbar #crumbTitle,.topbar .crumb-sep,
+.topbar .save-state,.topbar #saveText{color:#fbf6ea!important;opacity:1!important;font-weight:800!important}
+.topbar .crumb-sep{color:#e2cda3!important}
+.topbar .search-trigger,.topbar .menu-toggle,.topbar .top-new,.topbar .theme-toggle{
+  background:#fbf6ea!important;color:#2e1f14!important;border:2px solid #0f0b07!important;font-weight:800!important}
+.topbar .search-trigger kbd,.topbar kbd{background:#e2cda3!important;color:#1d1208!important;border-color:#2e1f14!important}
+/* 2.6 contraste das notas = Nova nota (Jean): fundo bege, texto escuro forte */
+.note-row,.note-line,.kanban-row{
+  background:#e2cda3!important;color:#1d1208!important;
+  border:2.5px solid #2e1f14!important;box-shadow:3px 3px 0 #0f0b07!important;opacity:1!important}
+.note-row .note-row-title,.note-line .note-line-title,.note-line h3,
+.kanban-row strong{color:#1d1208!important;font-weight:800!important;opacity:1!important}
+.note-row .note-row-preview,.note-line p,.kanban-row span,
+.note-row .note-row-time,.note-row .note-tag,.note-line .note-line-meta{
+  color:#43301f!important;font-weight:700!important;opacity:1!important}
+.note-row .row-action,.note-line .row-action{color:#1d1208!important;opacity:1!important}
+.note-row.selected,.note-line.selected{background:#fbf6ea!important;color:#1d1208!important;outline:3px solid #3a2617!important;outline-offset:1px!important}
+.note-row .note-cover,.note-line .note-cover{color:#1d1208!important;border-color:#2e1f14!important}
+:root .sidebar .note-row .note-row-title,:root .sidebar .note-row .note-row-preview,
+:root .sidebar .note-row .note-row-time,:root .sidebar .note-row .note-tag,
+:root .sidebar .note-row .row-action{color:#1d1208!important;opacity:1!important}
+:root .sidebar .note-row .note-row-preview,
+:root .sidebar .note-row .note-row-time{color:#43301f!important}
