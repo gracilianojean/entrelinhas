@@ -3586,3 +3586,15 @@ button:active{transform:scale(.96)}
 :root[data-theme="light"] body .sidebar #exportAllBtn:not(.active) *,
 :root[data-theme="light"] body .sidebar #downloadAppBtn:not(.active) *{
   color:#171310!important;opacity:1!important;font-weight:900!important}
+
+/* ===== 3.12 (Jean): brancos FORCADOS em tudo — botao e TODOS os
+   descendentes (simbolo, rotulo, contagem), sem depender de tema.
+   Inline via applyWhiteNames() apos cada render da aba. ===== */
+.sidebar .white-name:not(.active),
+.sidebar .white-name:not(.active):hover,
+.sidebar .white-name:not(.active):focus-visible,
+.sidebar .white-name:not(.active) *,
+.sidebar .white-name:not(.active):hover *,
+html body .sidebar .nav-item.white-name:not(.active),
+html body .sidebar .nav-item.white-name:not(.active) *{
+  color:#ffffff!important;opacity:1!important;font-weight:900!important}
