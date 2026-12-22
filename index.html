@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171714">
+  <meta name="description" content="Um espaço tranquilo para organizar suas ideias.">
+  <title>Entrelinhas — seu espaço de ideias</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div id="authView" class="auth-shell" hidden>
+    <button class="theme-toggle auth-theme-toggle" type="button" aria-label="Ativar modo claro" title="Ativar modo claro" aria-pressed="false"><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.4A8.5 8.5 0 0 1 8.6 3.5 8.6 8.6 0 1 0 20.5 15.4Z"></path></svg><span class="theme-label">Modo claro</span></button>
+    <section class="auth-panel">
+      <a class="wordmark auth-brand" href="#" aria-label="Entrelinhas início"><span class="brand-mark">e<span>.</span></span><span>entrelinhas</span></a>
+      <div class="auth-copy"><p class="eyebrow">UM ESPAÇO SEU</p><h1 id="authTitle">Suas ideias, <em>no lugar.</em></h1><p id="authSubtitle">Um canto tranquilo para escrever, conectar e voltar às suas ideias.</p></div>
+      <form id="authForm" novalidate>
+        <label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" required>
+        <label for="password">Senha</label><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Pelo menos 8 caracteres" minlength="8" required>
+        <p id="authError" class="form-error" role="alert"></p>
+        <button id="forgotPassword" class="text-button" type="button">Esqueci minha senha</button>
+        <button class="button button-primary auth-submit" type="submit"><span id="authSubmitText">Entrar</span><span aria-hidden="true">→</span></button>
+      </form>
+      <p class="auth-switch"><span id="switchPrompt">Ainda não tem uma conta?</span> <button id="switchAuth" class="text-button" type="button">Criar conta</button></p>
+      <p class="auth-footnote">Suas notas ficam sincronizadas com segurança na sua conta. Escreva sem pressa.</p>
+    </section>
+    <aside class="auth-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-note"><span class="eyebrow">NOTA DE HOJE</span><div class="art-rule"></div><div class="art-line long"></div><div class="art-line"></div><div class="art-line short"></div><div class="art-quote">“Toda ideia começa<br>em algum lugar.”</div><div class="art-caption">um pensamento puxa o outro <span>↗</span></div></div><div class="art-index">01 — 03 <span>•</span> UM LUGAR PARA PENSAR</div></aside>
+  </div>
+
+  <div id="appView" class="app-shell" hidden>
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top"><a class="wordmark" href="#"><span class="brand-mark">e<span>.</span></span><span>entrelinhas</span></a><button id="closeSidebar" class="icon-button close-sidebar" aria-label="Fechar menu">×</button></div>
+      <button id="newNote" class="new-note-button"><span class="plus">＋</span><span>Nova nota</span><kbd>⌘ N</kbd></button>
+      <button id="importMarkdown" class="import-note-button" type="button" aria-label="Importar arquivo Markdown">↓ <span>Importar Markdown</span></button><input id="markdownFile" type="file" accept=".md,.markdown,text/markdown,text/plain" hidden>
+      <div class="nav-section"><p class="section-label">ESPAÇO</p><button class="nav-item active" data-view="notes"><span class="nav-symbol">▤</span> Todas as notas <span id="noteCount" class="count">0</span></button><button class="nav-item" data-view="graph"><span class="nav-symbol graph-symbol">⌘</span> Mapa de ideias</button></div>
+      <div class="notes-section"><div class="section-heading"><p class="section-label">SUAS NOTAS</p><button id="sidebarAdd" class="tiny-add" aria-label="Criar nota">＋</button></div><div id="noteList" class="note-list"></div></div>
+      <div class="sidebar-bottom"><div class="user-row"><div class="avatar" id="userAvatar">e</div><div class="user-meta"><strong id="userEmail">conta</strong><span>Seu espaço pessoal</span></div><button id="logout" class="icon-button logout-button" aria-label="Sair" title="Sair">↗</button></div></div>
+    </aside>
+    <div id="scrim" class="scrim"></div>
+    <main class="main-area">
+      <header class="topbar"><button id="menuToggle" class="icon-button menu-toggle" aria-label="Abrir menu"><span></span><span></span></button><div class="breadcrumbs"><span id="crumbSection">Todas as notas</span><span class="crumb-sep">/</span><span id="crumbTitle">Seu espaço</span></div><div class="top-actions"><div class="save-state" id="saveState"><span class="save-dot"></span><span id="saveText">Em dia</span></div><button class="theme-toggle app-theme-toggle" type="button" aria-label="Ativar modo claro" title="Ativar modo claro" aria-pressed="false"><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.4A8.5 8.5 0 0 1 8.6 3.5 8.6 8.6 0 1 0 20.5 15.4Z"></path></svg><span class="theme-label">Modo claro</span></button><button id="searchButton" class="search-trigger" aria-label="Buscar notas"><span>⌕</span><span class="search-label">Buscar</span><kbd>⌘ K</kbd></button><button id="topNew" class="icon-button top-new" aria-label="Nova nota">＋</button></div></header>
+      <section id="editorView" class="editor-view"><div id="emptyState" class="empty-state"><div class="empty-icon">✳</div><p class="eyebrow">UM COMEÇO TRANQUILO</p><h1>O que está na sua cabeça?</h1><p>Crie uma nota e deixe as ideias encontrarem seu caminho.</p><button id="emptyCreate" class="button button-primary">Escrever uma nota <span>→</span></button><div class="empty-hint">Dica: conecte ideias com <code>[[nome da nota]]</code></div></div><article id="editor" class="editor" hidden><div class="editor-meta"><span class="meta-label">NOTA</span><span class="meta-separator">·</span><span id="updatedLabel">Agora</span><div class="editor-tools"><button id="previewToggle" class="tool-button" title="Alternar visualização Markdown">◉ <span>Visualizar</span></button><button id="exportMarkdown" class="tool-button export-note-button" type="button" title="Baixar nota em Markdown" aria-label="Exportar nota em Markdown">↓ <span>Exportar .md</span></button><button id="copyLink" class="tool-button" title="Copiar link privado da nota">↗ <span>Copiar link</span></button><button id="deleteNote" class="tool-button danger-tool" title="Excluir nota">⌫ <span>Excluir</span></button></div></div><input id="noteTitle" class="title-input" type="text" placeholder="Título da nota" maxlength="200" aria-label="Título da nota"><div class="editor-body"><textarea id="noteContent" class="content-input" placeholder="Comece a escrever...&#10;&#10;Você pode usar Markdown e conectar notas com [[colchetes duplos]]." aria-label="Conteúdo da nota" spellcheck="true"></textarea><div id="markdownPreview" class="markdown-preview" hidden></div><section class="backlinks" id="backlinks" hidden><div class="backlinks-heading"><span class="backlink-symbol">↖</span><span>REFERENCIADA POR</span><span class="backlink-count" id="backlinkCount">0</span></div><div id="backlinkItems" class="backlink-items"></div></section></div><div class="editor-foot"><span>Markdown simples · links com <code>[[nota]]</code></span><span><span id="wordCount">0 palavras</span></span></div></article></section>
+      <section id="graphView" class="graph-view" hidden><div class="graph-heading"><div><p class="eyebrow">VISÃO GERAL</p><h1>Mapa de ideias</h1><p>Explore como suas notas se conectam. Arraste para mover, use a roda para aproximar.</p></div><div class="graph-controls"><button id="zoomOut" class="icon-button" aria-label="Diminuir zoom">−</button><button id="zoomIn" class="icon-button" aria-label="Aumentar zoom">＋</button><button id="zoomFit" class="fit-button">Enquadrar</button></div></div><div id="graphCanvas" class="graph-canvas"><svg id="graphSvg" role="img" aria-label="Grafo de conexões entre suas notas"></svg><div id="graphEmpty" class="graph-empty" hidden><div class="empty-icon">⌁</div><strong>Ainda não há conexões</strong><span>Use <code>[[nome da nota]]</code> para ligar suas ideias.</span></div><div class="graph-legend"><span class="legend-dot"></span> Suas notas <span id="graphTotal">0 notas</span></div></div></section>
+    </main>
+  </div>
+  <div id="searchOverlay" class="overlay" hidden><div class="search-dialog" role="dialog" aria-modal="true" aria-label="Buscar notas"><div class="search-field"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar por título ou conteúdo..." autocomplete="off"><kbd>ESC</kbd></div><div id="searchResults" class="search-results"></div><div class="search-footer">↑ ↓ navegar <span>↵ abrir</span><span>ESC fechar</span></div></div></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript>Este aplicativo precisa de JavaScript para funcionar.</noscript>
+</body>
+</html>
