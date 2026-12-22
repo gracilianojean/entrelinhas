@@ -66,21 +66,10 @@ function menuBox(title, items) { // items: [{label, danger, fn}]
   d.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { closeModal(); items[Number(b.dataset.i)].fn(); });
 }
 
-/* ---------- tema ---------- */
-function applyTheme(theme) {
-  document.documentElement.dataset.theme = theme;
-  localStorage.setItem('entrelinhas-theme', theme);
-  document.querySelector('meta[name=theme-color]').content = theme === 'light' ? '#f3ead9' : '#241610';
-  $$('[data-theme-toggle]').forEach(b => {
-    b.innerHTML = theme === 'light'
-      ? '<svg class="theme-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.5 15.4A8.5 8.5 0 0 1 8.6 3.5 8.6 8.6 0 1 0 20.5 15.4Z"/></svg><span class="theme-label">Modo escuro</span>'
-      : '<svg class="theme-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span class="theme-label">Modo claro</span>';
-    b.setAttribute('aria-label', theme === 'light' ? 'Ativar modo escuro' : 'Ativar modo claro');
-  });
-}
-applyTheme(localStorage.getItem('entrelinhas-theme') || 'light');
-$$('[data-theme-toggle]').forEach(b => b.onclick = () =>
-  applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'));
+/* ---------- tema: só claro (Jean tirou o noturno na 3.4) ---------- */
+document.documentElement.dataset.theme = 'light';
+localStorage.removeItem('entrelinhas-theme');
+document.querySelector('meta[name=theme-color]').content = '#c2410c';
 
 /* ---------- sessão e sincronização ---------- */
 const SESSION_KEY = 'entrelinhas-session';
@@ -356,8 +345,8 @@ function renderNoteList() {
       </button>
       ${n.trashed
         ? `<button class="row-action" data-restore="${n.id}" title="Restaurar" aria-label="Restaurar nota">↺</button>
-           <button class="row-action danger" data-purge="${n.id}" title="Excluir definitivamente" aria-label="Excluir definitivamente">⌫</button>`
-        : `<button class="row-action danger" data-delete="${n.id}" title="Apagar nota" aria-label="Apagar nota">⌫</button>`}
+           <button class="row-action danger" data-purge="${n.id}" title="Excluir definitivamente" aria-label="Excluir definitivamente"><svg class="row-x" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`
+        : `<button class="row-action danger" data-delete="${n.id}" title="Apagar nota" aria-label="Apagar nota"><svg class="row-x" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`}
     </div>`).join('')
     : '<p class="notes-empty">Nada por aqui ainda.</p>';
   $$('#noteList [data-note]').forEach(b => { b.onclick = () => openNote(b.dataset.note); longPressNote(b, b.dataset.note); });
@@ -417,14 +406,6 @@ $('#newNote').onclick = () => createNote();
 $('#topNew').onclick = () => createNote();
 $('#sidebarAdd').onclick = () => createNote();
 $('#emptyCreate').onclick = () => createNote();
-$('#dailyNote').onclick = () => {
-  const today = new Date().toISOString().slice(0, 10);
-  const found = liveNotes().find(n => n.dailyDate === today);
-  if (found) return openNote(found.id);
-  const label = new Date().toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
-  const n = newNoteData({ title: 'Diário — ' + label, content: TEMPLATES.diario.content, dailyDate: today });
-  state.notes.unshift(n); putNote(n); openNote(n.id);
-};
 $('#navAllNotes').onclick = () => setFilter({ kind: 'all' }, 'Todas as notas');
 $('#navMap').onclick = () => { state.mapLocalId = ''; state.view = 'graph'; showView(); renderMap(); closeSidebarMobile(); };
 $('#sortSelect').value = state.sort;
@@ -962,20 +943,19 @@ function printNote(n) {
   w.document.close();
 }
 function poemImage(n) {
-  const light = document.documentElement.dataset.theme === 'light';
   const lines = (n.content || '').split('\n');
   const perPage = 26, pages = Math.max(1, Math.ceil(lines.length / perPage));
   for (let p = 0; p < pages; p++) {
     const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350;
     const ctx = cv.getContext('2d');
-    ctx.fillStyle = light ? '#f7f5ef' : '#171714'; ctx.fillRect(0, 0, 1080, 1350);
-    ctx.fillStyle = light ? '#95613c' : '#d49a6a';
+    ctx.fillStyle = '#f8ecdc'; ctx.fillRect(0, 0, 1080, 1350);
+    ctx.fillStyle = '#c2410c';
     ctx.font = '500 30px "DM Mono", monospace'; ctx.fillText('ENTRELINHAS', 90, 110);
-    ctx.fillStyle = light ? '#302e28' : '#eeeae1';
+    ctx.fillStyle = '#171310';
     ctx.font = 'italic 600 54px "Playfair Display", Georgia, serif';
     wrapText(ctx, n.title || 'Sem título', 90, 200, 900, 64);
     ctx.font = '40px "DM Sans", sans-serif';
-    ctx.fillStyle = light ? '#48463f' : '#cbc8bd';
+    ctx.fillStyle = '#3d332a';
     let y = 330;
     for (const line of lines.slice(p * perPage, (p + 1) * perPage)) {
       y = wrapText(ctx, line.replace(/^#+\s*/, ''), 90, y, 900, 58) + 6;
