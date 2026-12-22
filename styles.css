@@ -300,13 +300,13 @@ body{transition:background .25s,color .25s}
    Nothing You Could Do (manuscrita fina), Bricolage Grotesque
    (sans forte p/ títulos e números), Instrument Sans (interface).
    ============================================================ */
-@font-face{font-family:'Lora';src:url('assets/fonts/Lora-Regular.ttf?v=315') format('truetype');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Lora';src:url('assets/fonts/Lora-Italic.ttf?v=315') format('truetype');font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:'Lora';src:url('assets/fonts/Lora-Bold.ttf?v=315') format('truetype');font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:'Nothing You Could Do';src:url('assets/fonts/NothingYouCouldDo-Regular.ttf?v=315') format('truetype');font-display:swap}
-@font-face{font-family:'Bricolage Grotesque';src:url('assets/fonts/BricolageGrotesque-Bold.ttf?v=315') format('truetype');font-weight:700;font-display:swap}
-@font-face{font-family:'Instrument Sans';src:url('assets/fonts/InstrumentSans-Regular.ttf?v=315') format('truetype');font-weight:400;font-display:swap}
-@font-face{font-family:'Instrument Sans';src:url('assets/fonts/InstrumentSans-Bold.ttf?v=315') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Lora';src:url('assets/fonts/Lora-Regular.ttf?v=317') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Lora';src:url('assets/fonts/Lora-Italic.ttf?v=317') format('truetype');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Lora';src:url('assets/fonts/Lora-Bold.ttf?v=317') format('truetype');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Nothing You Could Do';src:url('assets/fonts/NothingYouCouldDo-Regular.ttf?v=317') format('truetype');font-display:swap}
+@font-face{font-family:'Bricolage Grotesque';src:url('assets/fonts/BricolageGrotesque-Bold.ttf?v=317') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Instrument Sans';src:url('assets/fonts/InstrumentSans-Regular.ttf?v=317') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Instrument Sans';src:url('assets/fonts/InstrumentSans-Bold.ttf?v=317') format('truetype');font-weight:700;font-display:swap}
 :root{
   --sans:'Instrument Sans',system-ui,sans-serif;
   --serif:'Lora',Georgia,serif;
@@ -3827,3 +3827,246 @@ html body .sidebar .new-note-top,html body .button-primary,html body .btn.primar
 html body .sidebar .new-note-top *,html body .button-primary *,html body .btn.primary *{
   color:#171310!important;-webkit-text-fill-color:#171310!important}
 html body .topbar,html body .sidebar{background-color:#f97316!important}
+
+/* ===== 3.17 (Jean: layout a meu criterio) — papel editorial.
+   Branco quente de fundo, aba laranja vivo (o tom dele, intacto),
+   cards brancos de texto preto, serifada nos titulos, sombras
+   macias no lugar das duras, respiro generoso. Barra de cima
+   branca com acentos laranja; selecionada com filete laranja. ===== */
+html body{background:#fffaf2!important;color:#171310!important;
+  font-family:'Instrument Sans',system-ui,sans-serif!important}
+html body .main-area{background:#fffaf2!important;background-image:none!important}
+html body .editor-view,html body .board-view,html body .graph-view{
+  background:#fffaf2!important}
+/* --- aba: laranja vivo, mais estreita e respirando --- */
+html body .sidebar{background:#f97316!important;background-color:#f97316!important;
+  background-image:none!important;color:#171310!important;
+  border-right:2px solid #171310!important;width:276px!important}
+html body .sidebar-scroll{padding:14px 14px 22px!important}
+html body .sidebar-top{padding:16px 16px 6px!important}
+html body .sidebar .wordmark{font-family:'Lora',Georgia,serif!important;
+  font-size:21px!important;font-weight:700!important;letter-spacing:-.01em!important;
+  color:#171310!important;-webkit-text-fill-color:#171310!important}
+html body .sidebar .brand-icon{border-radius:10px!important;
+  box-shadow:0 2px 0 rgba(23,19,16,.85)!important}
+html body .sidebar .close-sidebar{background:#ffffff!important;color:#171310!important;
+  border:1.5px solid #171310!important;border-radius:999px!important;
+  box-shadow:0 2px 0 rgba(23,19,16,.85)!important}
+/* Apoie: miudinho e discreto, acima de Nova nota */
+html body .sidebar .apoie-top{background:#ffffff!important;color:#171310!important;
+  -webkit-text-fill-color:#171310!important;border:1.5px solid #171310!important;
+  border-radius:999px!important;box-shadow:none!important;
+  font-size:10.5px!important;font-weight:700!important;letter-spacing:.04em!important;
+  padding:3px 10px!important;margin:4px 0 8px!important;width:auto!important}
+/* Nova nota: pilula preta editorial, + em circulo laranja */
+html body .sidebar .new-note-top{background:#171310!important;background-color:#171310!important;
+  color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;
+  border:2px solid #171310!important;border-radius:16px!important;
+  box-shadow:0 3px 0 rgba(23,19,16,.45)!important;
+  font-size:15px!important;font-weight:800!important;
+  padding:13px 16px!important;margin:0 0 18px!important;width:100%!important}
+html body .sidebar .new-note-top *{color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important}
+html body .sidebar .new-note-top .plus{background:#f97316!important;
+  color:#171310!important;-webkit-text-fill-color:#171310!important;
+  border-radius:999px!important;width:24px!important;height:24px!important;
+  display:inline-grid!important;place-items:center!important;font-weight:900!important}
+html body .sidebar .new-note-top kbd{background:#ffffff!important;color:#171310!important;
+  -webkit-text-fill-color:#171310!important;border:0!important;border-radius:6px!important}
+/* rotulos de secao: miudos, espacados, sem bloco pesado */
+html body .sidebar .section-label{background:transparent!important;
+  background-color:transparent!important;color:#171310!important;
+  -webkit-text-fill-color:#171310!important;border:0!important;box-shadow:none!important;
+  font-size:11px!important;font-weight:900!important;letter-spacing:.14em!important;
+  padding:0!important;margin:20px 2px 8px!important}
+html body .sidebar .section-heading{align-items:center!important;margin-top:6px!important}
+html body .sidebar .tiny-add,html body .sidebar #addCollection,
+html body .sidebar #sidebarAdd{background:#ffffff!important;color:#171310!important;
+  -webkit-text-fill-color:#171310!important;border:1.5px solid #171310!important;
+  border-radius:999px!important;box-shadow:0 2px 0 rgba(23,19,16,.85)!important;
+  width:26px!important;height:26px!important;font-weight:900!important}
+html body .sidebar #sortSelect{background:#ffffff!important;color:#171310!important;
+  border:1.5px solid #171310!important;border-radius:999px!important;
+  font-size:11px!important;font-weight:700!important;padding:3px 8px!important}
+/* nomes da aba: pilulas brancas macias, texto preto */
+html body .sidebar .nav-item,html body .sidebar .tag-row,
+html body .sidebar .collection-row,html body .sidebar .collection-empty,
+html body .sidebar .template-chip,html body .sidebar .user-row{
+  background:#ffffff!important;background-color:#ffffff!important;
+  color:#171310!important;-webkit-text-fill-color:#171310!important;
+  border:1.5px solid #171310!important;border-radius:14px!important;
+  box-shadow:0 2px 0 rgba(23,19,16,.85)!important;
+  padding:9px 13px!important;margin:5px 0!important;
+  font-size:13.5px!important;font-weight:700!important}
+html body .sidebar .nav-item *,html body .sidebar .tag-row *,
+html body .sidebar .collection-row *,html body .sidebar .template-chip *,
+html body .sidebar .user-row *{color:#171310!important;
+  -webkit-text-fill-color:#171310!important}
+html body .sidebar .collection-row .collection-main{background:transparent!important;
+  background-color:transparent!important;border:0!important;box-shadow:none!important;
+  padding:0!important;margin:0!important}
+html body .sidebar .row-menu{background:#ffffff!important;color:#171310!important;
+  border:1.5px solid #171310!important;border-radius:999px!important;
+  box-shadow:none!important}
+html body .sidebar .count{background:#fff1e2!important;color:#171310!important;
+  -webkit-text-fill-color:#171310!important;border-radius:999px!important;
+  font-size:11px!important;font-weight:800!important;padding:1px 8px!important}
+/* ativo: branco com filete laranja grosso a esquerda */
+html body .sidebar .nav-item.active,html body .sidebar .tag-row.active,
+html body .sidebar .collection-row.active{
+  background:#ffffff!important;background-color:#ffffff!important;
+  color:#171310!important;-webkit-text-fill-color:#171310!important;
+  border:1.5px solid #171310!important;border-left:6px solid #171310!important;
+  box-shadow:inset 5px 0 0 #f97316,0 2px 0 rgba(23,19,16,.85)!important}
+/* notas na aba: linhas brancas, selecionada com filete laranja */
+html body .sidebar .note-row{background:#ffffff!important;background-color:#ffffff!important;
+  color:#171310!important;-webkit-text-fill-color:#171310!important;
+  border:1.5px solid #171310!important;border-radius:14px!important;
+  box-shadow:0 2px 0 rgba(23,19,16,.85)!important;
+  padding:10px 12px!important;margin:6px 0!important}
+html body .sidebar .note-row *{color:#171310!important;
+  -webkit-text-fill-color:#171310!important}
+html body .sidebar .note-row.selected{background:#ffffff!important;
+  background-color:#ffffff!important;border:1.5px solid #171310!important;
+  box-shadow:inset 5px 0 0 #f97316,0 2px 0 rgba(23,19,16,.85)!important}
+html body .sidebar .note-row-title,html body .note-line-title{
+  font-family:'Lora',Georgia,serif!important;font-weight:700!important}
+html body .sidebar .counts-footer,html body .sidebar .version-label{
+  background:transparent!important;background-color:transparent!important;
+  color:#171310!important;-webkit-text-fill-color:#171310!important;
+  border:0!important;box-shadow:none!important;font-size:11px!important;
+  font-weight:700!important;letter-spacing:.05em!important}
+html body .sidebar-bottom{padding:10px 14px 16px!important}
+/* --- barra de cima: branca, acentos laranja --- */
+html body .topbar{background:#ffffff!important;background-color:#ffffff!important;
+  background-image:none!important;color:#171310!important;
+  border-bottom:2px solid #171310!important;
+  padding:10px 16px!important;min-height:58px!important}
+html body .breadcrumbs{font-family:'Lora',Georgia,serif!important;
+  font-size:16px!important;font-weight:700!important;color:#171310!important;
+  -webkit-text-fill-color:#171310!important}
+html body .breadcrumbs *{color:#171310!important;
+  -webkit-text-fill-color:#171310!important}
+html body .crumb-sep{color:#f97316!important;-webkit-text-fill-color:#f97316!important;
+  font-weight:900!important}
+html body .topbar .menu-toggle,html body .topbar .top-new{
+  background:#f97316!important;background-color:#f97316!important;
+  color:#171310!important;-webkit-text-fill-color:#171310!important;
+  border:1.5px solid #171310!important;border-radius:999px!important;
+  box-shadow:0 2px 0 rgba(23,19,16,.85)!important;
+  width:40px!important;height:40px!important}
+html body .search-trigger{background:#ffffff!important;color:#171310!important;
+  -webkit-text-fill-color:#171310!important;border:1.5px solid #171310!important;
+  border-radius:999px!important;box-shadow:0 2px 0 rgba(23,19,16,.85)!important;
+  padding:8px 14px!important;font-weight:700!important}
+html body .save-state{color:#171310!important;font-size:12px!important;font-weight:700!important}
+html body .save-dot{background:#f97316!important;border:1.5px solid #171310!important}
+/* --- editor: folha branca editorial --- */
+html body .editor{background:#ffffff!important;background-color:#ffffff!important;
+  border:1.5px solid #171310!important;border-radius:20px!important;
+  box-shadow:0 4px 0 rgba(23,19,16,.85)!important;
+  max-width:760px!important;margin:22px auto!important;
+  padding:26px 30px 20px!important}
+html body .title-input{font-family:'Lora',Georgia,serif!important;
+  font-size:32px!important;font-weight:700!important;line-height:1.18!important;
+  letter-spacing:-.015em!important;color:#171310!important;
+  -webkit-text-fill-color:#171310!important}
+html body .content-input,html body .markdown-preview{
+  font-family:'Lora',Georgia,serif!important;font-size:17.5px!important;
+  line-height:1.75!important;color:#171310!important;
+  -webkit-text-fill-color:#171310!important}
+html body .meta-label{background:#f97316!important;color:#171310!important;
+  -webkit-text-fill-color:#171310!important;border:1.5px solid #171310!important;
+  border-radius:999px!important;font-size:10.5px!important;font-weight:900!important;
+  letter-spacing:.12em!important;padding:3px 10px!important}
+html body .note-chips button,html body .tag-chip,html body .collection-chip,
+html body .tool-button{background:#ffffff!important;color:#171310!important;
+  -webkit-text-fill-color:#171310!important;border:1.5px solid #171310!important;
+  border-radius:999px!important;box-shadow:0 2px 0 rgba(23,19,16,.7)!important;
+  font-weight:700!important}
+html body .tool-button.on{background:#ffd9b8!important;background-color:#ffd9b8!important}
+html body .editor-foot{color:#5c5248!important;font-size:12px!important;
+  border-top:1px dashed #d8c9b4!important;padding-top:10px!important}
+/* vazio: frase manuscrita grande, asterisco laranja */
+html body .empty-state{max-width:560px!important;margin:9vh auto 0!important;
+  padding:0 22px!important;text-align:center!important}
+html body .empty-icon{background:transparent!important;border:0!important;
+  box-shadow:none!important;color:#f97316!important;
+  -webkit-text-fill-color:#f97316!important;font-size:44px!important}
+html body .empty-state p{font-size:15.5px!important;line-height:1.65!important;
+  color:#3d352c!important}
+html body .empty-hint{background:#ffffff!important;color:#171310!important;
+  border:1.5px dashed #171310!important;border-radius:14px!important;
+  padding:10px 14px!important;font-size:13px!important}
+/* titulos das vistas: serifada grande, sobrancelha laranja escuro */
+html body .graph-heading h1{font-family:'Lora',Georgia,serif!important;
+  font-size:32px!important;font-weight:700!important;letter-spacing:-.015em!important;
+  color:#171310!important}
+html body .eyebrow{color:#c2410c!important;-webkit-text-fill-color:#c2410c!important;
+  font-size:11px!important;font-weight:900!important;letter-spacing:.16em!important}
+html body .graph-heading p{font-size:14.5px!important;line-height:1.6!important;
+  color:#3d352c!important}
+html body .note-line,html body .kanban-col,html body .kanban-row,
+html body .cal-day,html body .link-card,html body .attachment,
+html body .backlink-item{background:#ffffff!important;background-color:#ffffff!important;
+  color:#171310!important;-webkit-text-fill-color:#171310!important;
+  border:1.5px solid #171310!important;border-radius:16px!important;
+  box-shadow:0 3px 0 rgba(23,19,16,.8)!important}
+html body .note-line.selected{background:#ffffff!important;
+  box-shadow:inset 5px 0 0 #f97316,0 3px 0 rgba(23,19,16,.8)!important}
+html body .cal-day.today{background:#ffd9b8!important;background-color:#ffd9b8!important}
+html body .graph-canvas{background:#ffffff!important;border:1.5px solid #171310!important;
+  border-radius:20px!important;box-shadow:0 4px 0 rgba(23,19,16,.8)!important}
+/* dialogos e busca: folha branca macia */
+html body .modal-dialog,html body .search-dialog{background:#ffffff!important;
+  color:#171310!important;border:2px solid #171310!important;
+  border-radius:20px!important;box-shadow:0 6px 0 rgba(23,19,16,.85)!important}
+html body .search-result{background:#ffffff!important;color:#171310!important;
+  border-radius:12px!important}
+html body .search-result.active{background:#ffd9b8!important;
+  background-color:#ffd9b8!important}
+html body .toast{background:#171310!important;color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;border:2px solid #171310!important;
+  border-radius:999px!important;box-shadow:0 3px 0 rgba(23,19,16,.5)!important;
+  font-weight:700!important}
+html body .button-primary,html body .btn.primary{background:#f97316!important;
+  background-color:#f97316!important;color:#171310!important;
+  -webkit-text-fill-color:#171310!important;border:2px solid #171310!important;
+  border-radius:999px!important;box-shadow:0 3px 0 rgba(23,19,16,.85)!important;
+  font-weight:900!important;padding:13px 22px!important}
+html body .btn:not(.primary){background:#ffffff!important;color:#171310!important;
+  -webkit-text-fill-color:#171310!important;border:1.5px solid #171310!important;
+  border-radius:999px!important;box-shadow:0 2px 0 rgba(23,19,16,.8)!important;
+  font-weight:800!important}
+/* entrada: papel quente, painel branco, arte laranja */
+html body .auth-shell{background:#fffaf2!important}
+html body .auth-panel{background:#ffffff!important;border:1.5px solid #171310!important;
+  border-radius:24px!important;box-shadow:0 5px 0 rgba(23,19,16,.85)!important;
+  padding:34px 32px!important}
+html body .auth-copy h1{font-family:'Lora',Georgia,serif!important;
+  font-size:38px!important;font-weight:700!important;line-height:1.14!important;
+  color:#171310!important}
+html body .auth-copy h1 em{color:#c2410c!important;font-style:italic!important}
+html body .auth-panel input{background:#ffffff!important;color:#171310!important;
+  border:1.5px solid #171310!important;border-radius:14px!important;
+  padding:13px 15px!important;font-size:15px!important}
+html body .auth-art{background:#f97316!important;border:2px solid #171310!important;
+  border-radius:24px!important}
+html body .art-note{background:#ffffff!important;border:1.5px solid #171310!important;
+  border-radius:16px!important;box-shadow:0 5px 0 rgba(23,19,16,.8)!important}
+html body .public-note{background:#ffffff!important;border:1.5px solid #171310!important;
+  border-radius:20px!important;box-shadow:0 4px 0 rgba(23,19,16,.85)!important}
+html body .app-splash{background:#f97316!important}
+@media (max-width:820px){
+  html body .sidebar{width:min(86vw,320px)!important}
+  html body .editor{margin:14px 12px!important;padding:20px 18px 16px!important;
+    border-radius:18px!important}
+  html body .title-input{font-size:27px!important}
+  html body .content-input,html body .markdown-preview{font-size:16.5px!important}
+  html body .graph-heading h1{font-size:27px!important}
+  html body .auth-panel{padding:26px 20px!important}
+  html body .topbar{padding:8px 12px!important}
+}
+@media (prefers-reduced-motion:reduce){
+  html body .sidebar .nav-item:hover,html body .sidebar .note-row:hover{
+    transform:none!important}}
