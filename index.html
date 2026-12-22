@@ -3,49 +3,217 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#171714">
-  <meta name="description" content="Um espaço tranquilo para organizar suas ideias.">
+  <meta name="theme-color" content="#f3ead9">
+  <meta name="description" content="Entrelinhas — notas em Markdown com pastas, etiquetas e mapa de ideias. Grátis, com a sua conta.">
   <title>Entrelinhas — seu espaço de ideias</title>
-  <link rel="stylesheet" href="/styles.css">
-  <script src="/app.js" defer></script>
+  <meta property="og:title" content="Entrelinhas — seu espaço de ideias">
+  <meta property="og:description" content="Notas em Markdown com pastas, etiquetas e mapa de ideias. Grátis, com a sua conta.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://gracilianojean.github.io/entrelinhas/assets/og-entrelinhas.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icone-192.png">
+  <link rel="apple-touch-icon" href="assets/icone-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script src="js/config.js"></script>
+  <script src="js/pix.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/extra.js"></script>
+  <script src="js/vault.js"></script>
+  <script src="js/firebase.js"></script>
+  <script src="js/app.js" defer></script>
 </head>
 <body>
   <div id="authView" class="auth-shell" hidden>
-    <button class="theme-toggle auth-theme-toggle" type="button" aria-label="Ativar modo claro" title="Ativar modo claro" aria-pressed="false"><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.4A8.5 8.5 0 0 1 8.6 3.5 8.6 8.6 0 1 0 20.5 15.4Z"></path></svg><span class="theme-label">Modo claro</span></button>
+    <button class="theme-toggle auth-theme-toggle" type="button" data-theme-toggle aria-label="Alternar tema"></button>
     <section class="auth-panel">
       <a class="wordmark auth-brand" href="#" aria-label="Entrelinhas início"><span class="brand-mark">e<span>.</span></span><span>entrelinhas</span></a>
-      <div class="auth-copy"><p class="eyebrow">UM ESPAÇO SEU</p><h1 id="authTitle">Suas ideias, <em>no lugar.</em></h1><p id="authSubtitle">Um canto tranquilo para escrever, conectar e voltar às suas ideias.</p></div>
+      <div class="auth-copy"><p class="eyebrow">UM ESPAÇO SEU · GRÁTIS</p><h1>Suas ideias, <em>no lugar.</em></h1><p>Um canto tranquilo para escrever, conectar e voltar às suas ideias — no celular e no computador, com a mesma conta.</p></div>
+      <div id="verifyBox" class="verify-box" hidden>
+        <strong>Confirme seu e-mail</strong>
+        <p>Enviamos um link de confirmação para <span id="verifyEmail"></span>. Toque no link e depois volte aqui.</p>
+        <div class="verify-actions">
+          <button id="verifyDone" class="button button-primary" type="button">Já confirmei</button>
+          <button id="verifyResend" class="text-button" type="button">Reenviar e-mail</button>
+          <button id="verifyLogout" class="text-button" type="button">Usar outra conta</button>
+        </div>
+      </div>
       <form id="authForm" novalidate>
         <label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" required>
-        <label for="password">Senha</label><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Pelo menos 8 caracteres" minlength="8" required>
+        <label for="password">Senha</label><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Pelo menos 6 caracteres" minlength="6" required>
         <p id="authError" class="form-error" role="alert"></p>
         <button id="forgotPassword" class="text-button" type="button">Esqueci minha senha</button>
         <button class="button button-primary auth-submit" type="submit"><span id="authSubmitText">Entrar</span><span aria-hidden="true">→</span></button>
       </form>
-      <p class="auth-switch"><span id="switchPrompt">Ainda não tem uma conta?</span> <button id="switchAuth" class="text-button" type="button">Criar conta</button></p>
-      <p class="auth-footnote">Suas notas ficam sincronizadas com segurança na sua conta. Escreva sem pressa.</p>
+      <p class="auth-switch"><span id="switchPrompt">Ainda não tem uma conta?</span> <button id="switchAuth" class="text-button" type="button">Criar conta grátis</button></p>
+      <p class="auth-footnote">Suas notas ficam na sua conta — só você lê. Sem assinatura: se gostar, apoie o projeto dentro do app.</p>
+      <p class="auth-download" id="authDownload" hidden><a class="download-chip" href="entrelinhas.apk" download>Baixar o aplicativo (Android)</a></p>
     </section>
     <aside class="auth-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-note"><span class="eyebrow">NOTA DE HOJE</span><div class="art-rule"></div><div class="art-line long"></div><div class="art-line"></div><div class="art-line short"></div><div class="art-quote">“Toda ideia começa<br>em algum lugar.”</div><div class="art-caption">um pensamento puxa o outro <span>↗</span></div></div><div class="art-index">01 — 03 <span>•</span> UM LUGAR PARA PENSAR</div></aside>
   </div>
 
   <div id="appView" class="app-shell" hidden>
-    <aside id="sidebar" class="sidebar">
+    <aside id="sidebar" class="sidebar" aria-label="Menu">
       <div class="sidebar-top"><a class="wordmark" href="#"><span class="brand-mark">e<span>.</span></span><span>entrelinhas</span></a><button id="closeSidebar" class="icon-button close-sidebar" aria-label="Fechar menu">×</button></div>
-      <button id="newNote" class="new-note-button"><span class="plus">＋</span><span>Nova nota</span><kbd>⌘ N</kbd></button>
-      <button id="importMarkdown" class="import-note-button" type="button" aria-label="Importar arquivo Markdown">↓ <span>Importar Markdown</span></button><input id="markdownFile" type="file" accept=".md,.markdown,text/markdown,text/plain" hidden>
-      <div class="nav-section"><p class="section-label">ESPAÇO</p><button class="nav-item active" data-view="notes"><span class="nav-symbol">▤</span> Todas as notas <span id="noteCount" class="count">0</span></button><button class="nav-item" data-view="graph"><span class="nav-symbol graph-symbol">⌘</span> Mapa de ideias</button></div>
-      <div class="notes-section"><div class="section-heading"><p class="section-label">SUAS NOTAS</p><button id="sidebarAdd" class="tiny-add" aria-label="Criar nota">＋</button></div><div id="noteList" class="note-list"></div></div>
-      <div class="sidebar-bottom"><div class="user-row"><div class="avatar" id="userAvatar">e</div><div class="user-meta"><strong id="userEmail">conta</strong><span>Seu espaço pessoal</span></div><button id="logout" class="icon-button logout-button" aria-label="Sair" title="Sair">↗</button></div></div>
+      <div class="sidebar-scroll" id="sidebarScroll">
+          <div class="folder-toolbar" role="toolbar" aria-label="Pastas">
+            <button data-folder-tool="note" title="Nova nota" aria-label="Nova nota">✎</button>
+            <button data-folder-tool="folder" title="Nova pasta" aria-label="Nova pasta">▱＋</button>
+            <button data-folder-tool="sort" title="Ordenar" aria-label="Ordenar">⇅</button>
+            <button data-folder-tool="expand" title="Expandir tudo" aria-label="Expandir tudo">⊞</button>
+            <button data-folder-tool="collapse" title="Recolher tudo" aria-label="Recolher tudo">⊟</button>
+            <button data-folder-tool="close" title="Fechar menu" aria-label="Fechar menu">×</button>
+          </div>
+        <button class="nav-item apoie-item apoie-top" id="apoieBtn"><span class="apoie-label">Apoie o projeto</span></button>
+        <div class="notes-section"><div class="section-heading"><p class="section-label" id="notesHeading">TODAS AS NOTAS</p><select id="sortSelect" aria-label="Ordenar notas"><option value="recent">Recentes</option><option value="old">Antigas</option><option value="title">Título</option><option value="manual">Manual</option></select><button id="sidebarAdd" class="tiny-add" aria-label="Criar nota">＋</button></div>
+          <div id="activeFilter" class="active-filter" hidden></div>
+          <div id="noteList" class="note-list"></div>
+        </div>
+        <button class="nav-item" id="navAllNotes"><span class="nav-symbol">▤</span> Todas as notas <span id="noteCount" class="count">0</span></button>
+        <button class="nav-item" id="navMap"><span class="nav-symbol graph-symbol">⌘</span> Mapa de ideias</button>
+        <button id="newNote" class="new-note-button"><span class="plus">＋</span><span>Nova nota</span><kbd>⌘ N</kbd></button>
+        <div class="template-row" id="templateRow" aria-label="Modelos"></div>
+        <button class="nav-item" id="dailyNote"><span class="nav-symbol">☀</span> Nota do dia</button>
+
+        <div class="nav-section"><p class="section-label">ORGANIZAÇÃO</p>
+          <div id="orgList"></div>
+        </div>
+
+        <div class="nav-section"><div class="section-heading"><p class="section-label">PASTAS</p><button id="addFolder" class="tiny-add" aria-label="Nova pasta">＋</button></div>
+          <div id="folderTree" class="folder-tree"></div>
+        </div>
+
+        <div class="nav-section" id="tagsSection"><p class="section-label">#ETIQUETAS</p><div id="tagList" class="tag-list"></div></div>
+
+
+        <div class="nav-section"><p class="section-label">VISTAS</p>
+          <button class="nav-item" id="navGrid"><span class="nav-symbol">▦</span> Grade de cartões</button>
+          <button class="nav-item" id="navCalendar"><span class="nav-symbol">▤</span> Calendário</button>
+          <button class="nav-item" id="navKanban"><span class="nav-symbol">▥</span> Kanban</button>
+        </div>
+        <div class="nav-section"><div class="section-heading"><p class="section-label">COLEÇÕES</p><button id="addCollection" class="tiny-add" aria-label="Nova coleção">＋</button></div>
+          <div id="collectionList"></div>
+        </div>
+        <div class="nav-section"><div class="section-heading"><p class="section-label">PASTAS INTELIGENTES</p><button id="addSmart" class="tiny-add" aria-label="Nova pasta inteligente">＋</button></div>
+          <div id="smartList"></div>
+        </div>
+
+        <div class="nav-section import-export"><p class="section-label">IMPORTAR E EXPORTAR</p>
+          <button class="nav-item" id="importMdBtn"><span class="nav-symbol">↓</span> Importar Markdown</button>
+          <button class="nav-item" id="importFolderBtn"><span class="nav-symbol">↓</span> Importar pasta (.zip)</button>
+          <button class="nav-item" id="exportAllBtn"><span class="nav-symbol">↑</span> Exportar tudo (.zip)</button>
+          <button class="nav-item" id="backupBtn"><span class="nav-symbol">⛉</span> Backup completo</button>
+          <button class="nav-item" id="downloadAppBtn" hidden><span class="nav-symbol">⇩</span> Baixar o aplicativo</button>
+        </div>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="counts-footer" id="countsFooter">0 notas, 0 pastas</div>
+        <div class="user-row"><div class="avatar" id="userAvatar">e</div><div class="user-meta"><strong id="userEmail">conta</strong><span>Seu espaço pessoal</span></div>
+          <button class="theme-toggle mini" type="button" data-theme-toggle aria-label="Alternar tema"></button>
+          <button id="logout" class="icon-button logout-button" aria-label="Sair" title="Sair">↗</button></div>
+      </div>
     </aside>
     <div id="scrim" class="scrim"></div>
+
     <main class="main-area">
-      <header class="topbar"><button id="menuToggle" class="icon-button menu-toggle" aria-label="Abrir menu"><span></span><span></span></button><div class="breadcrumbs"><span id="crumbSection">Todas as notas</span><span class="crumb-sep">/</span><span id="crumbTitle">Seu espaço</span></div><div class="top-actions"><div class="save-state" id="saveState"><span class="save-dot"></span><span id="saveText">Em dia</span></div><button class="theme-toggle app-theme-toggle" type="button" aria-label="Ativar modo claro" title="Ativar modo claro" aria-pressed="false"><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.4A8.5 8.5 0 0 1 8.6 3.5 8.6 8.6 0 1 0 20.5 15.4Z"></path></svg><span class="theme-label">Modo claro</span></button><button id="searchButton" class="search-trigger" aria-label="Buscar notas"><span>⌕</span><span class="search-label">Buscar</span><kbd>⌘ K</kbd></button><button id="topNew" class="icon-button top-new" aria-label="Nova nota">＋</button></div></header>
-      <section id="editorView" class="editor-view"><div id="emptyState" class="empty-state"><div class="empty-icon">✳</div><p class="eyebrow">UM COMEÇO TRANQUILO</p><h1>O que está na sua cabeça?</h1><p>Crie uma nota e deixe as ideias encontrarem seu caminho.</p><button id="emptyCreate" class="button button-primary">Escrever uma nota <span>→</span></button><div class="empty-hint">Dica: conecte ideias com <code>[[nome da nota]]</code></div></div><article id="editor" class="editor" hidden><div class="editor-meta"><span class="meta-label">NOTA</span><span class="meta-separator">·</span><span id="updatedLabel">Agora</span><div class="editor-tools"><button id="previewToggle" class="tool-button" title="Alternar visualização Markdown">◉ <span>Visualizar</span></button><button id="exportMarkdown" class="tool-button export-note-button" type="button" title="Baixar nota em Markdown" aria-label="Exportar nota em Markdown">↓ <span>Exportar .md</span></button><button id="copyLink" class="tool-button" title="Copiar link privado da nota">↗ <span>Copiar link</span></button><button id="deleteNote" class="tool-button danger-tool" title="Excluir nota">⌫ <span>Excluir</span></button></div></div><input id="noteTitle" class="title-input" type="text" placeholder="Título da nota" maxlength="200" aria-label="Título da nota"><div class="editor-body"><textarea id="noteContent" class="content-input" placeholder="Comece a escrever...&#10;&#10;Você pode usar Markdown e conectar notas com [[colchetes duplos]]." aria-label="Conteúdo da nota" spellcheck="true"></textarea><div id="markdownPreview" class="markdown-preview" hidden></div><section class="backlinks" id="backlinks" hidden><div class="backlinks-heading"><span class="backlink-symbol">↖</span><span>REFERENCIADA POR</span><span class="backlink-count" id="backlinkCount">0</span></div><div id="backlinkItems" class="backlink-items"></div></section></div><div class="editor-foot"><span>Markdown simples · links com <code>[[nota]]</code></span><span><span id="wordCount">0 palavras</span></span></div></article></section>
-      <section id="graphView" class="graph-view" hidden><div class="graph-heading"><div><p class="eyebrow">VISÃO GERAL</p><h1>Mapa de ideias</h1><p>Explore como suas notas se conectam. Arraste para mover, use a roda para aproximar.</p></div><div class="graph-controls"><button id="zoomOut" class="icon-button" aria-label="Diminuir zoom">−</button><button id="zoomIn" class="icon-button" aria-label="Aumentar zoom">＋</button><button id="zoomFit" class="fit-button">Enquadrar</button></div></div><div id="graphCanvas" class="graph-canvas"><svg id="graphSvg" role="img" aria-label="Grafo de conexões entre suas notas"></svg><div id="graphEmpty" class="graph-empty" hidden><div class="empty-icon">⌁</div><strong>Ainda não há conexões</strong><span>Use <code>[[nome da nota]]</code> para ligar suas ideias.</span></div><div class="graph-legend"><span class="legend-dot"></span> Suas notas <span id="graphTotal">0 notas</span></div></div></section>
+      <header class="topbar">
+        <button id="menuToggle" class="icon-button menu-toggle" aria-label="Abrir menu"><span></span><span></span></button>
+        <div class="breadcrumbs"><span id="crumbSection">Todas as notas</span><span class="crumb-sep">/</span><span id="crumbTitle">Seu espaço</span></div>
+        <div class="top-actions">
+          <div class="save-state" id="saveState"><span class="save-dot"></span><span id="saveText">Em dia</span></div>
+          <button id="searchButton" class="search-trigger" aria-label="Buscar notas"><span>⌕</span><span class="search-label">Buscar</span><kbd>⌘ K</kbd></button>
+          <button id="topNew" class="icon-button top-new" aria-label="Nova nota">＋</button>
+        </div>
+      </header>
+      <div id="reminderBanner" class="reminder-banner" hidden></div>
+
+      <section id="editorView" class="editor-view">
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">✳</div><p class="eyebrow">UM COMEÇO TRANQUILO</p>
+          <h1>O que está na sua cabeça?</h1><p>Crie uma nota e deixe as ideias encontrarem seu caminho.</p>
+          <button id="emptyCreate" class="button button-primary">Escrever uma nota <span>→</span></button>
+          <div class="empty-hint">Dica: conecte ideias com <code>[[nome da nota]]</code> e organize com <code>#etiquetas</code></div>
+        </div>
+        <article id="editor" class="editor" hidden>
+          <div class="editor-meta"><span class="meta-label">NOTA</span><span class="meta-separator">·</span><span id="updatedLabel">Agora</span>
+            <div class="editor-tools" id="editorTools"></div>
+          </div>
+          <div id="noteChips" class="note-chips"></div>
+          <input id="noteTitle" class="title-input" type="text" placeholder="Título da nota" maxlength="200" aria-label="Título da nota">
+          <div id="tagSuggest" class="tag-suggest" hidden></div>
+          <div class="editor-body" id="editorBody">
+            <textarea id="noteContent" class="content-input" placeholder="Comece a escrever...&#10;&#10;Markdown, [[links]] e #etiquetas funcionam aqui." aria-label="Conteúdo da nota" spellcheck="true"></textarea>
+            <div id="markdownPreview" class="markdown-preview" hidden></div>
+            <div id="linkCards" class="link-cards"></div>
+            <div id="attachments" class="attachments"></div>
+            <section class="backlinks" id="backlinks" hidden><div class="backlinks-heading"><span class="backlink-symbol">↖</span><span>REFERENCIADA POR</span><span class="backlink-count" id="backlinkCount">0</span></div><div id="backlinkItems" class="backlink-items"></div></section>
+            <section class="related" id="related" hidden><div class="backlinks-heading"><span class="backlink-symbol">⌘</span><span>RELACIONADAS</span></div><div id="relatedItems" class="backlink-items"></div></section>
+          </div>
+          <div class="editor-foot"><span id="footHint">Markdown simples · <code>[[nota]]</code> · <code>#etiqueta</code></span><span id="countLabel">0 palavras</span></div>
+        </article>
+        <button id="focusExit" class="focus-exit" hidden>Sair do foco ✕</button>
+      </section>
+
+      <section id="gridView" class="board-view" hidden>
+        <div class="graph-heading"><div><p class="eyebrow">SUAS NOTAS</p><h1>Grade de cartões</h1><p>Arraste um cartão para reordenar (no celular, segure e arraste).</p></div></div>
+        <div id="cardGrid" class="card-grid"></div>
+      </section>
+      <section id="calendarView" class="board-view" hidden>
+        <div class="graph-heading"><div><p class="eyebrow">PRAZOS E LEMBRETES</p><h1 id="calendarTitle">Calendário</h1></div>
+          <div class="graph-controls"><button id="calPrev" class="icon-button" aria-label="Mês anterior">‹</button>
+          <button id="calToday" class="fit-button">Hoje</button>
+          <button id="calNext" class="icon-button" aria-label="Próximo mês">›</button></div></div>
+        <div id="calendarGrid" class="calendar-grid"></div>
+      </section>
+      <section id="kanbanView" class="board-view" hidden>
+        <div class="graph-heading"><div><p class="eyebrow">POR STATUS</p><h1>Kanban</h1><p>Arraste o cartão entre colunas ou toque nele para abrir.</p></div></div>
+        <div id="kanbanBoard" class="kanban-board"></div>
+      </section>
+
+      <section id="graphView" class="graph-view" hidden>
+        <div class="graph-heading"><div><p class="eyebrow">VISÃO GERAL</p><h1>Mapa de ideias</h1><p>Arraste para mover, pinçe ou use a roda para aproximar. Toque num nó para abrir.</p></div>
+          <div class="graph-controls">
+            <select id="mapTagFilter" aria-label="Filtrar mapa por etiqueta"></select>
+            <select id="mapFolderFilter" aria-label="Filtrar mapa por pasta"></select>
+            <button id="mapClearFilter" class="fit-button" hidden>Limpar filtro</button>
+            <button id="zoomOut" class="icon-button" aria-label="Diminuir zoom">−</button>
+            <button id="zoomIn" class="icon-button" aria-label="Aumentar zoom">＋</button>
+            <button id="zoomFit" class="fit-button">Enquadrar</button>
+          </div>
+        </div>
+        <div id="graphCanvas" class="graph-canvas">
+          <svg id="graphSvg" role="img" aria-label="Grafo de conexões entre suas notas"></svg>
+          <div id="graphEmpty" class="graph-empty" hidden><div class="empty-icon">⌁</div><strong>Ainda não há conexões</strong><span>Use <code>[[nome da nota]]</code> para ligar suas ideias.</span></div>
+          <div class="graph-legend"><span class="legend-dot"></span> Suas notas <span id="graphTotal">0 notas</span></div>
+        </div>
+      </section>
     </main>
   </div>
-  <div id="searchOverlay" class="overlay" hidden><div class="search-dialog" role="dialog" aria-modal="true" aria-label="Buscar notas"><div class="search-field"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar por título ou conteúdo..." autocomplete="off"><kbd>ESC</kbd></div><div id="searchResults" class="search-results"></div><div class="search-footer">↑ ↓ navegar <span>↵ abrir</span><span>ESC fechar</span></div></div></div>
+
+  <div id="publicView" class="public-shell" hidden>
+    <article class="public-note">
+      <p class="eyebrow">nota compartilhada · só leitura</p>
+      <h1 id="publicTitle"></h1>
+      <div id="publicBody" class="markdown-preview"></div>
+      <p class="public-foot">Feito no <strong>entrelinhas</strong> — notas grátis, com a sua conta.</p>
+    </article>
+  </div>
+
+  <div id="searchOverlay" class="overlay" hidden><div class="search-dialog" role="dialog" aria-modal="true" aria-label="Buscar notas">
+    <div class="search-field"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar título, texto, #etiqueta ou link..." autocomplete="off"><kbd>ESC</kbd></div>
+    <div id="searchResults" class="search-results"></div>
+    <div class="search-footer">↑ ↓ navegar <span>↵ abrir</span><span>ESC fechar</span></div>
+  </div></div>
+
+  <div id="modalOverlay" class="overlay modal-overlay" hidden><div class="modal-dialog" role="dialog" aria-modal="true" id="modalDialog"></div></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <input id="mdFileInput" type="file" accept=".md,.markdown,text/markdown,text/plain" multiple hidden>
+  <input id="folderZipInput" type="file" accept=".zip,application/zip" hidden>
+  <input id="folderDirInput" type="file" webkitdirectory multiple hidden>
+  <input id="backupFileInput" type="file" accept=".json,application/json" hidden>
+  <input id="attachInput" type="file" multiple hidden>
+  <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>
   <noscript>Este aplicativo precisa de JavaScript para funcionar.</noscript>
 </body>
 </html>
