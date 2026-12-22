@@ -345,8 +345,8 @@ function renderNoteList() {
       </button>
       ${n.trashed
         ? `<button class="row-action" data-restore="${n.id}" title="Restaurar" aria-label="Restaurar nota">↺</button>
-           <button class="row-action danger" data-purge="${n.id}" title="Excluir definitivamente" aria-label="Excluir definitivamente"><svg class="row-x" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`
-        : `<button class="row-action danger" data-delete="${n.id}" title="Apagar nota" aria-label="Apagar nota"><svg class="row-x" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`}
+           <button class="row-action danger" data-purge="${n.id}" title="Excluir definitivamente" aria-label="Excluir definitivamente"><svg class="row-x" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`
+        : `<button class="row-action danger" data-delete="${n.id}" title="Apagar nota" aria-label="Apagar nota"><svg class="row-x" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`}
     </div>`).join('')
     : '<p class="notes-empty">Nada por aqui ainda.</p>';
   $$('#noteList [data-note]').forEach(b => { b.onclick = () => openNote(b.dataset.note); longPressNote(b, b.dataset.note); });
