@@ -320,13 +320,13 @@ function noteThumb(n) {
 function renderNoteList() {
   const list = filteredNotes();
   $('#noteList').innerHTML = list.length ? list.map((n, i) => `
-    <div class="note-row ${n.color ? '' : 'bento-' + (i % 6)} ${n.id === state.selectedId ? 'selected' : ''}" ${n.color ? `style="background:${X.colorById(n.color).bg}"` : ''}>
+    <div class="note-row ${n.id === state.selectedId ? 'selected' : ''}" ${n.color ? `style="--note-color:${X.colorById(n.color).bg}"` : ''}>
       <button class="note-row-open" data-note="${n.id}">
-        ${noteThumb(n) || '<span class="note-bullet"></span>'}
+        ${noteThumb(n) || `<span class="note-cover" aria-hidden="true">${C.esc((n.title || 'S').trim().charAt(0).toUpperCase() || 'S')}</span>`}
         <span class="note-row-main"><span class="note-row-title">${n.pinned ? '<span class="pin">⚑</span> ' : ''}${n.locked ? '⚿ ' : ''}${C.esc(n.title || 'Sem título')}</span>
-        <span class="note-row-preview">${n.locked && !unlocked.has(n.id) ? 'Nota bloqueada' : C.esc(displayContent(n).replace(/\s+/g, ' ').slice(0, 70))}</span></span>
-        ${C.extractTags(displayContent(n)).slice(0, 2).map(t => `<span class="bento-tag">#${C.esc(t)}</span>`).join('')}
-        <span class="note-row-time">${n.reminderAt ? '◷ ' : ''}${shortDate(n.updatedAt)}</span>
+        <span class="note-row-preview">${n.locked && !unlocked.has(n.id) ? 'Nota bloqueada' : C.esc(displayContent(n).replace(/\s+/g, ' ').slice(0, 110))}</span>
+        <span class="note-row-meta">${C.extractTags(displayContent(n)).slice(0, 2).map(t => `<span class="note-tag">#${C.esc(t)}</span>`).join('')}<span class="note-row-time">${n.reminderAt ? '◷ ' : ''}${shortDate(n.updatedAt)}</span></span></span>
+        <span class="open-bar">Abrir nota</span>
       </button>
       ${n.trashed
         ? `<button class="row-action" data-restore="${n.id}" title="Restaurar" aria-label="Restaurar nota">↺</button>
@@ -1813,7 +1813,7 @@ $('#addSmart').onclick = async () => {
   setFilter({ kind: 'smart', query: query.trim() }, '✦ ' + name.trim());
 };
 function colorBox(n) {
-  modal(`<h2>Cor da nota</h2><p class="modal-text">A cor pinta o cartão e a lista. Busque depois pelo nome da cor (ex.: “rosa”).</p>
+  modal(`<h2>Cor da nota</h2><p class="modal-text">A cor pinta a capa da linha. Busque depois pelo nome da cor (ex.: “rosa”).</p>
     <div class="swatch-row">${X.COLORS.map(c =>
       `<button class="swatch ${n.color === c.id ? 'on' : ''}" data-color="${c.id}" title="${c.label}" aria-label="${c.label}"
         style="background:${c.bg || 'var(--panel)'}"></button>`).join('')}</div>
@@ -1895,16 +1895,18 @@ function propsBox(n) {
   d.querySelector('[data-close]').onclick = closeModal;
 }
 
-/* --- 2 grade / 5 arrastar p/ reordenar / 13 calendário+kanban --- */
+/* --- 2 linhas / 5 arrastar p/ reordenar / 13 calendário+kanban --- */
 function cardHtml(n, i = 0) {
   const p = X.normalizeProps(n);
-  return `<button class="note-card ${n.color ? '' : 'bento-' + (i % 6)}" draggable="true" data-card="${n.id}" ${n.color ? `style="background:${X.colorById(n.color).bg}"` : ''}>
-    <h3>${n.pinned ? '⚑ ' : ''}${n.locked ? '⚿ ' : ''}${C.esc(n.title || 'Sem título')}</h3>
+  return `<button class="note-line" draggable="true" data-card="${n.id}" ${n.color ? `style="--note-color:${X.colorById(n.color).bg}"` : ''}>
+    ${noteThumb(n) || `<span class="note-cover" aria-hidden="true">${C.esc((n.title || 'S').trim().charAt(0).toUpperCase() || 'S')}</span>`}
+    <span class="note-line-main"><h3>${n.pinned ? '⚑ ' : ''}${n.locked ? '⚿ ' : ''}${C.esc(n.title || 'Sem título')}</h3>
     <p>${n.locked && !unlocked.has(n.id) ? 'Nota bloqueada' : C.esc(displayContent(n).replace(/[#>*`]/g, '').replace(/\s+/g, ' ').slice(0, 220))}</p>
-    <span class="card-meta">${p.status ? `<span>${X.STATUS_LIST.find(s => s.id === p.status)?.label}</span>` : ''}
+    <span class="note-line-meta">${p.status ? `<span>${X.STATUS_LIST.find(s => s.id === p.status)?.label}</span>` : ''}
     ${p.dueDate ? `<span>▦ ${p.dueDate.split('-').reverse().join('/')}</span>` : ''}
-    ${C.extractTags(displayContent(n)).slice(0, 3).map(t => `<span class="bento-tag">#${C.esc(t)}</span>`).join('')}
-    ${n.reminderAt ? '<span>◷</span>' : ''}<span>${shortDate(n.updatedAt)}</span></span></button>`;
+    ${C.extractTags(displayContent(n)).slice(0, 3).map(t => `<span class="note-tag">#${C.esc(t)}</span>`).join('')}
+    ${n.reminderAt ? '<span>◷</span>' : ''}<span>${shortDate(n.updatedAt)}</span></span></span>
+    <span class="open-bar">Abrir nota</span></button>`;
 }
 let dragId = null;
 function wireDrag(container, onDrop) {
@@ -1944,7 +1946,7 @@ function renderKanban() {
   const { columns, semStatus } = X.kanbanColumns(liveNotes().filter(n => !n.archived));
   $('#kanbanBoard').innerHTML = columns.map(col =>
     `<div class="kanban-col" data-col-status="${col.status}"><h3>${col.label} · ${col.notes.length}</h3>
-      ${col.notes.map(n => `<button class="kanban-card" draggable="true" data-card="${n.id}" ${n.color ? `style="background:${X.colorById(n.color).bg}"` : ''}>
+      ${col.notes.map(n => `<button class="kanban-row" draggable="true" data-card="${n.id}" ${n.color ? `style="background:${X.colorById(n.color).bg}"` : ''}>
         <strong>${C.esc(n.title || 'Sem título')}</strong><span>${shortDate(n.updatedAt)}</span></button>`).join('') || '<p class="notes-empty">Vazio.</p>'}
     </div>`).join('') +
     (semStatus.length ? `<p class="notes-empty">${semStatus.length} nota(s) sem status ficam fora do quadro — ponha o status abaixo do título da nota.</p>` : '');
