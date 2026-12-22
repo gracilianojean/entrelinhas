@@ -3179,60 +3179,6 @@ body,.main-area,.editor-view,.editor,.editor-body,.empty-state,
 :root[data-theme="light"] .sidebar #sidebarAdd:hover{
   background:rgba(255,250,242,.35)!important;color:#171310!important;opacity:1!important}
 
-/* 3.8b (captura 42009): alternar nome a nome descendo a lista solta.
-   Colecoes: 1a preta, 2a branca... Organizacao: Fixadas preta,
-   Favoritas branca, Lembretes preta, Arquivadas branca, Lixeira preta.
-   #etiquetas comecam brancas alternando. Vistas branca/preta/branca,
-   importar preto/branco/preto. Icone e contagem na cor do nome. */
-:root[data-theme="light"] .sidebar .collection-row:nth-child(even) .collection-main:not(.active),
-:root[data-theme="light"] .sidebar .collection-row:nth-child(even) .collection-main:not(.active) .nav-symbol,
-:root[data-theme="light"] .sidebar .collection-row:nth-child(even) .collection-main:not(.active) .count,
-:root[data-theme="light"] .sidebar #orgList .nav-item:nth-child(even):not(.active),
-:root[data-theme="light"] .sidebar #orgList .nav-item:nth-child(even):not(.active) .nav-symbol,
-:root[data-theme="light"] .sidebar #orgList .nav-item:nth-child(even):not(.active) .count,
-:root[data-theme="light"] .sidebar .tag-row:nth-child(odd):not(.active),
-:root[data-theme="light"] .sidebar .tag-row:nth-child(odd):not(.active) .nav-symbol,
-:root[data-theme="light"] .sidebar .tag-row:nth-child(odd):not(.active) .count,
-:root[data-theme="light"] .sidebar #exportAllBtn:not(.active),
-:root[data-theme="light"] .sidebar #exportAllBtn:not(.active) .nav-symbol,
-:root[data-theme="light"] .sidebar #downloadAppBtn:not(.active),
-:root[data-theme="light"] .sidebar #downloadAppBtn:not(.active) .nav-symbol{
-  color:#ffffff!important;opacity:1!important;font-weight:900!important}
-:root[data-theme="light"] .sidebar .collection-row:nth-child(odd) .collection-main:not(.active),
-:root[data-theme="light"] .sidebar .collection-row:nth-child(odd) .collection-main:not(.active) .nav-symbol,
-:root[data-theme="light"] .sidebar .collection-row:nth-child(odd) .collection-main:not(.active) .count,
-:root[data-theme="light"] .sidebar #orgList .nav-item:nth-child(odd):not(.active),
-:root[data-theme="light"] .sidebar #orgList .nav-item:nth-child(odd):not(.active) .nav-symbol,
-:root[data-theme="light"] .sidebar #orgList .nav-item:nth-child(odd):not(.active) .count,
-:root[data-theme="light"] .sidebar .tag-row:nth-child(even):not(.active),
-:root[data-theme="light"] .sidebar .tag-row:nth-child(even):not(.active) .nav-symbol,
-:root[data-theme="light"] .sidebar .tag-row:nth-child(even):not(.active) .count,
-:root[data-theme="light"] .sidebar #navCalendar:not(.active),
-:root[data-theme="light"] .sidebar #navCalendar:not(.active) .nav-symbol,
-:root[data-theme="light"] .sidebar #importMdBtn:not(.active),
-:root[data-theme="light"] .sidebar #importMdBtn:not(.active) .nav-symbol,
-:root[data-theme="light"] .sidebar #backupBtn:not(.active),
-:root[data-theme="light"] .sidebar #backupBtn:not(.active) .nav-symbol{
-  color:#171310!important;opacity:1!important;font-weight:900!important}
-/* botao ... da colecao acompanha a cor do nome */
-:root[data-theme="light"] .sidebar .collection-row:nth-child(even) .row-menu{
-  color:#ffffff!important;border-color:#ffffff!important;background:transparent!important;opacity:1!important}
-:root[data-theme="light"] .sidebar .collection-row:nth-child(odd) .row-menu{
-  color:#171310!important;border-color:#171310!important;background:transparent!important;opacity:1!important}
-/* hover mantem preto/branco de cada nome */
-:root[data-theme="light"] .sidebar .collection-row:nth-child(even) .collection-main:not(.active):hover,
-:root[data-theme="light"] .sidebar #orgList .nav-item:nth-child(even):not(.active):hover,
-:root[data-theme="light"] .sidebar .tag-row:nth-child(odd):not(.active):hover,
-:root[data-theme="light"] .sidebar #exportAllBtn:not(.active):hover{
-  background:rgba(23,19,16,.22)!important;color:#ffffff!important;opacity:1!important}
-:root[data-theme="light"] .sidebar .collection-row:nth-child(odd) .collection-main:not(.active):hover,
-:root[data-theme="light"] .sidebar #orgList .nav-item:nth-child(odd):not(.active):hover,
-:root[data-theme="light"] .sidebar .tag-row:nth-child(even):not(.active):hover,
-:root[data-theme="light"] .sidebar #navCalendar:not(.active):hover,
-:root[data-theme="light"] .sidebar #importMdBtn:not(.active):hover,
-:root[data-theme="light"] .sidebar #backupBtn:not(.active):hover{
-  background:rgba(255,250,242,.35)!important;color:#171310!important;opacity:1!important}
-
 /* ===== 3.8 tema ESCURO (Jean pediu de volta): fundo preto quente,
    aba e barra no laranja vivo #f97316 (nomes alternando preto/branco
    igual ao claro, preto so sobre laranja/creme), texto creme no resto.
@@ -3488,60 +3434,6 @@ body,.main-area,.editor-view,.editor,.editor-body,.empty-state,
 :root[data-theme="dark"] .sidebar #sidebarAdd:hover{
   background:rgba(255,250,242,.35)!important;color:#171310!important;opacity:1!important}
 
-/* 3.8b (captura 42009): alternar nome a nome descendo a lista solta.
-   Colecoes: 1a preta, 2a branca... Organizacao: Fixadas preta,
-   Favoritas branca, Lembretes preta, Arquivadas branca, Lixeira preta.
-   #etiquetas comecam brancas alternando. Vistas branca/preta/branca,
-   importar preto/branco/preto. Icone e contagem na cor do nome. */
-:root[data-theme="dark"] .sidebar .collection-row:nth-child(even) .collection-main:not(.active),
-:root[data-theme="dark"] .sidebar .collection-row:nth-child(even) .collection-main:not(.active) .nav-symbol,
-:root[data-theme="dark"] .sidebar .collection-row:nth-child(even) .collection-main:not(.active) .count,
-:root[data-theme="dark"] .sidebar #orgList .nav-item:nth-child(even):not(.active),
-:root[data-theme="dark"] .sidebar #orgList .nav-item:nth-child(even):not(.active) .nav-symbol,
-:root[data-theme="dark"] .sidebar #orgList .nav-item:nth-child(even):not(.active) .count,
-:root[data-theme="dark"] .sidebar .tag-row:nth-child(odd):not(.active),
-:root[data-theme="dark"] .sidebar .tag-row:nth-child(odd):not(.active) .nav-symbol,
-:root[data-theme="dark"] .sidebar .tag-row:nth-child(odd):not(.active) .count,
-:root[data-theme="dark"] .sidebar #exportAllBtn:not(.active),
-:root[data-theme="dark"] .sidebar #exportAllBtn:not(.active) .nav-symbol,
-:root[data-theme="dark"] .sidebar #downloadAppBtn:not(.active),
-:root[data-theme="dark"] .sidebar #downloadAppBtn:not(.active) .nav-symbol{
-  color:#ffffff!important;opacity:1!important;font-weight:900!important}
-:root[data-theme="dark"] .sidebar .collection-row:nth-child(odd) .collection-main:not(.active),
-:root[data-theme="dark"] .sidebar .collection-row:nth-child(odd) .collection-main:not(.active) .nav-symbol,
-:root[data-theme="dark"] .sidebar .collection-row:nth-child(odd) .collection-main:not(.active) .count,
-:root[data-theme="dark"] .sidebar #orgList .nav-item:nth-child(odd):not(.active),
-:root[data-theme="dark"] .sidebar #orgList .nav-item:nth-child(odd):not(.active) .nav-symbol,
-:root[data-theme="dark"] .sidebar #orgList .nav-item:nth-child(odd):not(.active) .count,
-:root[data-theme="dark"] .sidebar .tag-row:nth-child(even):not(.active),
-:root[data-theme="dark"] .sidebar .tag-row:nth-child(even):not(.active) .nav-symbol,
-:root[data-theme="dark"] .sidebar .tag-row:nth-child(even):not(.active) .count,
-:root[data-theme="dark"] .sidebar #navCalendar:not(.active),
-:root[data-theme="dark"] .sidebar #navCalendar:not(.active) .nav-symbol,
-:root[data-theme="dark"] .sidebar #importMdBtn:not(.active),
-:root[data-theme="dark"] .sidebar #importMdBtn:not(.active) .nav-symbol,
-:root[data-theme="dark"] .sidebar #backupBtn:not(.active),
-:root[data-theme="dark"] .sidebar #backupBtn:not(.active) .nav-symbol{
-  color:#171310!important;opacity:1!important;font-weight:900!important}
-/* botao ... da colecao acompanha a cor do nome */
-:root[data-theme="dark"] .sidebar .collection-row:nth-child(even) .row-menu{
-  color:#ffffff!important;border-color:#ffffff!important;background:transparent!important;opacity:1!important}
-:root[data-theme="dark"] .sidebar .collection-row:nth-child(odd) .row-menu{
-  color:#171310!important;border-color:#171310!important;background:transparent!important;opacity:1!important}
-/* hover mantem preto/branco de cada nome */
-:root[data-theme="dark"] .sidebar .collection-row:nth-child(even) .collection-main:not(.active):hover,
-:root[data-theme="dark"] .sidebar #orgList .nav-item:nth-child(even):not(.active):hover,
-:root[data-theme="dark"] .sidebar .tag-row:nth-child(odd):not(.active):hover,
-:root[data-theme="dark"] .sidebar #exportAllBtn:not(.active):hover{
-  background:rgba(23,19,16,.22)!important;color:#ffffff!important;opacity:1!important}
-:root[data-theme="dark"] .sidebar .collection-row:nth-child(odd) .collection-main:not(.active):hover,
-:root[data-theme="dark"] .sidebar #orgList .nav-item:nth-child(odd):not(.active):hover,
-:root[data-theme="dark"] .sidebar .tag-row:nth-child(even):not(.active):hover,
-:root[data-theme="dark"] .sidebar #navCalendar:not(.active):hover,
-:root[data-theme="dark"] .sidebar #importMdBtn:not(.active):hover,
-:root[data-theme="dark"] .sidebar #backupBtn:not(.active):hover{
-  background:rgba(255,250,242,.35)!important;color:#171310!important;opacity:1!important}
-
 /* ===== 3.8 mais animacoes (Jean) — visiveis e rapidas, sem segurar toque ===== */
 @keyframes anim-name-slide{from{transform:translateX(-16px);opacity:0}to{transform:translateX(0);opacity:1}}
 @keyframes anim-block-pop{0%{transform:scale(.9) rotate(-1deg);opacity:0}70%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
@@ -3666,3 +3558,31 @@ button:active{transform:scale(.96)}
 :root[data-theme="light"] .sidebar .collection-row.active .white-name,
 :root[data-theme="light"] .sidebar .collection-row.active .white-name *{
   color:#171310!important;opacity:1!important}
+
+/* ===== 3.11 (Jean, captura 42015): brancos Ideias/Fixadas/Lembretes/
+   Lixeira/Calendario/Importar/Backup; resto preto (Mapa, Favoritas,
+   Arquivadas, etiquetas...). Causa do erro: regras antigas nth-child
+   de alternancia tinham especificidade maior que .white-name. Removidas
+   acima; aqui seletores longos + inline !important no JS/HTML. ===== */
+:root[data-theme="light"] body .sidebar .nav-item.white-name:not(.active),
+:root[data-theme="light"] body .sidebar .nav-item.white-name:not(.active):hover,
+:root[data-theme="light"] body .sidebar .nav-item.white-name:not(.active):focus-visible,
+:root[data-theme="light"] body .sidebar .nav-item.white-name:not(.active) .nav-symbol,
+:root[data-theme="light"] body .sidebar .nav-item.white-name:not(.active) .count,
+:root[data-theme="light"] body .sidebar .collection-row:not(.active):has(.white-name) .row-menu{
+  color:#ffffff!important;opacity:1!important;font-weight:900!important}
+:root[data-theme="light"] body .sidebar .collection-row:not(.active):has(.white-name) .row-menu{
+  border-color:#ffffff!important;background:transparent!important}
+:root[data-theme="light"] body .sidebar #navMap:not(.active),
+:root[data-theme="light"] body .sidebar #navMap:not(.active) .nav-symbol,
+:root[data-theme="light"] body .sidebar #orgList .nav-item[data-org="favorites"]:not(.active),
+:root[data-theme="light"] body .sidebar #orgList .nav-item[data-org="archived"]:not(.active),
+:root[data-theme="light"] body .sidebar #orgList .nav-item[data-org="favorites"]:not(.active) *,
+:root[data-theme="light"] body .sidebar #orgList .nav-item[data-org="archived"]:not(.active) *,
+:root[data-theme="light"] body .sidebar .tag-row:not(.active),
+:root[data-theme="light"] body .sidebar .tag-row:not(.active) *,
+:root[data-theme="light"] body .sidebar #exportAllBtn:not(.active),
+:root[data-theme="light"] body .sidebar #downloadAppBtn:not(.active),
+:root[data-theme="light"] body .sidebar #exportAllBtn:not(.active) *,
+:root[data-theme="light"] body .sidebar #downloadAppBtn:not(.active) *{
+  color:#171310!important;opacity:1!important;font-weight:900!important}

@@ -1,5 +1,5 @@
 /* Entrelinhas — HTML sempre da rede (nunca versão velha); ícones em cache. */
-const CACHE = 'entrelinhas-v21';
+const CACHE = 'entrelinhas-v22';
 self.addEventListener('install', e => { self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys =>
