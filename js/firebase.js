@@ -19,9 +19,16 @@
         const id = ++bridgeSeq;
         bridgeWaiters.set(id, r => {
           let data = null; try { data = r.body ? JSON.parse(r.body) : null; } catch { /* mantém null */ }
+          // status < 0: a ponte nativa não conseguiu falar com o servidor
+          // (sem internet, DNS, TLS). Vira erro nomeado, nunca silêncio.
+          if (r.status < 0 && !(data && data.error)) data = { error: { message: 'CONNECTION_FAILED' } };
           resolve({ ok: r.status >= 200 && r.status < 300, status: r.status, data });
         });
-        try { bridge.http(id, method, url, body ? JSON.stringify(body) : '', JSON.stringify(headers || {})); }
+        // Content-Type explícito: sem ele o HttpsURLConnection manda
+        // application/x-www-form-urlencoded e o Google não lê o JSON
+        // (login/criar conta falhavam no APK com MISSING_EMAIL).
+        try { bridge.http(id, method, url, body ? JSON.stringify(body) : '',
+          JSON.stringify({ 'Content-Type': 'application/json', ...(headers || {}) })); }
         catch (e) { bridgeWaiters.delete(id); reject(e); }
         setTimeout(() => { if (bridgeWaiters.delete(id)) reject(new Error('Tempo esgotado falando com o servidor.')); }, 30000);
       });
@@ -42,10 +49,22 @@
       WEAK_PASSWORD: 'A senha precisa de pelo menos 6 caracteres.',
       INVALID_EMAIL: 'E-mail inválido.',
       TOO_MANY_ATTEMPTS_TRY_LATER: 'Muitas tentativas. Espere um pouco e tente de novo.',
-      USER_DISABLED: 'Esta conta foi desativada.'
+      USER_DISABLED: 'Esta conta foi desativada.',
+      CONNECTION_FAILED: 'Sem conexão com o servidor. Confira a internet e tente de novo.',
+      MISSING_EMAIL: 'Escreva seu e-mail.',
+      MISSING_PASSWORD: 'Escreva sua senha.',
+      OPERATION_NOT_ALLOWED: 'Login por e-mail não está liberado no servidor.',
+      ADMIN_ONLY_OPERATION: 'O servidor recusou o pedido. Tente de novo; se continuar, avise o Jean.',
+      INVALID_ID_TOKEN: 'Sessão expirada. Entre de novo.',
+      TOKEN_EXPIRED: 'Sessão expirada. Entre de novo.',
+      USER_NOT_FOUND: 'Não achei conta com este e-mail.'
     };
     const key = Object.keys(map).find(k => msg.startsWith(k));
-    return new Error(key ? map[key] : (fallback || 'Não deu certo agora. Tente de novo.'));
+    if (key) return new Error(map[key]);
+    const code = msg.split(/[\s:]/)[0];
+    return new Error(fallback || (code
+      ? `Não deu certo agora (${code}). Tente de novo.`
+      : 'Não deu certo agora. Tente de novo.'));
   }
   async function authCall(action, body, fallback) {
     if (!configured()) throw new Error('Login ainda não configurado nesta cópia.');
@@ -80,7 +99,7 @@
     async refresh(session) {
       const r = await httpJson('POST', `https://securetoken.googleapis.com/v1/token?key=${encodeURIComponent(cfg().apiKey)}`,
         { grant_type: 'refresh_token', refresh_token: session.refreshToken });
-      if (!r.ok) throw new Error('Sessão expirada. Entre de novo.');
+      if (!r.ok) throw authError(r.data, 'Sessão expirada. Entre de novo.');
       return { ...session, uid: r.data.user_id, idToken: r.data.id_token, refreshToken: r.data.refresh_token,
         expiresAt: Date.now() + (Number(r.data.expires_in || 3600) - 60) * 1000 };
     }
@@ -118,6 +137,7 @@
       if (Date.now() > s.expiresAt) { s = await Auth.refresh(s); root.__entrelinhasSessionRefreshed && root.__entrelinhasSessionRefreshed(s); }
       const r = await httpJson(method, base() + path, body, { Authorization: 'Bearer ' + s.idToken });
       if (!r.ok) {
+        if (r.status < 0) throw new Error('Sem conexão com o servidor. Confira a internet e tente de novo.');
         const msg = r.data && r.data.error && r.data.error.message;
         throw new Error(msg || ('Erro do servidor (' + r.status + ').'));
       }

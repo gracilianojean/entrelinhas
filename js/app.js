@@ -162,7 +162,17 @@ function showAuth() {
   if (!FB.configured()) $('#authError').textContent = 'Login ainda não configurado nesta cópia (falta a configuração do Firebase).';
 }
 async function enterApp() {
-  const info = await FB.Auth.lookup(state.session.idToken).catch(() => ({ emailVerified: false }));
+  let info;
+  try { info = await FB.Auth.lookup(state.session.idToken); }
+  catch (err) {
+    // Não deu para confirmar a conta (rede/servidor): dizer isso, em vez
+    // de fingir que o e-mail não foi confirmado.
+    showAuth();
+    $('#verifyBox').hidden = true; $('#authForm').hidden = false; $('.auth-switch').hidden = false;
+    $('#authError').textContent = 'Entrei, mas não consegui confirmar sua conta agora: '
+      + err.message + ' Toque em Entrar de novo.';
+    return;
+  }
   state.emailVerified = info.emailVerified;
   if (!state.emailVerified) {
     showAuth();
