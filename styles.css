@@ -3642,3 +3642,27 @@ button:active{transform:scale(.96)}
 :root[data-theme="light"] .sidebar #backupBtn:not(.active):hover{
   background:rgba(23,19,16,.22)!important;color:#ffffff!important;opacity:1!important}
 @media (prefers-reduced-motion:reduce){.app-splash,.app-splash img,.app-splash strong,.app-splash .head-phrase{animation:none!important}}
+
+/* ===== 3.10 (Jean): tirar o granulado SÓ da aba; nomes brancos =====
+   Aba lisa (laranja vivo sem ruído/pontinhos); granulado do resto fica
+   como estava (body::after z900, aba z960 por cima dele). */
+:root[data-theme="light"] .sidebar{background-color:#f97316!important;
+  background-image:none!important;background-blend-mode:normal!important}
+/* Brancos exatos com classe própria (não depende de atributo): Ideias,
+   Fixadas, Lembretes, Calendário, Importar, Backup — nome, ícone e
+   contagem em branco puro em repouso, hover e foco. */
+:root[data-theme="light"] .sidebar .white-name:not(.active),
+:root[data-theme="light"] .sidebar .white-name:not(.active):hover,
+:root[data-theme="light"] .sidebar .white-name:not(.active):focus-visible,
+:root[data-theme="light"] .sidebar .white-name:not(.active) *,
+:root[data-theme="light"] .sidebar .collection-row:not(.active):has(.white-name) .row-menu{
+  color:#ffffff!important;opacity:1!important;font-weight:900!important}
+:root[data-theme="light"] .sidebar .collection-row:not(.active):has(.white-name) .row-menu{
+  border-color:#ffffff!important;background:transparent!important}
+:root[data-theme="light"] .sidebar .white-name:not(.active):hover{background:rgba(23,19,16,.22)!important}
+/* Ativo continua bloco creme com texto preto (legível). */
+:root[data-theme="light"] .sidebar .white-name.active,
+:root[data-theme="light"] .sidebar .white-name.active *,
+:root[data-theme="light"] .sidebar .collection-row.active .white-name,
+:root[data-theme="light"] .sidebar .collection-row.active .white-name *{
+  color:#171310!important;opacity:1!important}
