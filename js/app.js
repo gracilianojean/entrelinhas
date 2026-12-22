@@ -66,10 +66,20 @@ function menuBox(title, items) { // items: [{label, danger, fn}]
   d.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { closeModal(); items[Number(b.dataset.i)].fn(); });
 }
 
-/* ---------- tema: só claro (Jean tirou o noturno na 3.4) ---------- */
-document.documentElement.dataset.theme = 'light';
-localStorage.removeItem('entrelinhas-theme');
-document.querySelector('meta[name=theme-color]').content = '#f97316';
+/* ---------- tema claro/escuro (Jean pediu o escuro de volta na 3.8) ---------- */
+function applyTheme(t) {
+  const dark = t === 'dark';
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  try { localStorage.setItem('entrelinhas-theme', dark ? 'dark' : 'light'); } catch { /* sem storage */ }
+  document.querySelector('meta[name=theme-color]').content = dark ? '#16100c' : '#f97316';
+  document.querySelectorAll('[data-theme-toggle]').forEach(b => {
+    b.setAttribute('aria-label', dark ? 'Tema claro' : 'Tema escuro');
+    b.title = dark ? 'Tema claro' : 'Tema escuro';
+  });
+}
+applyTheme(localStorage.getItem('entrelinhas-theme') === 'dark' ? 'dark' : 'light');
+document.querySelectorAll('[data-theme-toggle]').forEach(b =>
+  b.addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark')));
 
 /* ---------- sessão e sincronização ---------- */
 const SESSION_KEY = 'entrelinhas-session';
@@ -1982,7 +1992,6 @@ function wireNoteDrag(container, ids, rerender) {
         }
         if (targetId && targetId !== id) {
           applyManualOrder(X.moveInList(ids, id, targetId));
-          toast('Ordem guardada (ordenar: manual).');
         }
         if (rerender) rerender(); else renderSidebar();
       };
