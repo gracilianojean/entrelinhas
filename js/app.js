@@ -285,8 +285,10 @@ function renderSidebar() {
     const count = kind === 'trash' ? state.notes.filter(n => n.trashed).length
       : kind === 'reminders' ? liveNotes().filter(n => n.reminderAt).length
       : liveNotes().filter(n => kind === 'archived' ? n.archived : n[kind === 'pinned' ? 'pinned' : 'favorite'] && !n.archived).length;
-    return `<button class="nav-item ${kind === 'pinned' || kind === 'reminders' ? 'white-name' : ''} ${state.filter.kind === kind ? 'active' : ''}" data-org="${kind}">
-      <span class="nav-symbol">${sym}</span> ${label} <span class="count">${count}</span></button>`;
+    const white = ['pinned', 'reminders', 'trash'].includes(kind) && state.filter.kind !== kind;
+    const wst = white ? ' style="color:#ffffff!important"' : '';
+    return `<button class="nav-item ${white ? 'white-name' : ''} ${state.filter.kind === kind ? 'active' : ''}" data-org="${kind}"${wst}>
+      <span class="nav-symbol"${wst}>${sym}</span> ${label} <span class="count"${wst}>${count}</span></button>`;
   }).join('');
   $$('#orgList [data-org]').forEach(b => b.onclick = () => setFilter({ kind: b.dataset.org }, b.textContent.trim()));
   renderTags(); renderNoteList(); renderCollectionsSmart();
@@ -1770,11 +1772,15 @@ function allCollectionNames() {
 function renderCollectionsSmart() {
   const cols = allCollectionNames();
   const cl = $('#collectionList'); if (!cl) return;
-  cl.innerHTML = cols.length ? cols.map(c =>
-    `<div class="collection-row ${state.filter.kind === 'collection' && state.filter.name === c.name ? 'active' : ''}">
-      <button class="nav-item collection-main ${C.norm(c.name) === 'ideias' ? 'white-name' : ''}" data-collection="${C.esc(c.name)}">
-      <span class="nav-symbol">❏</span> ${C.esc(c.name)} <span class="count">${c.count}</span></button>
-      <button class="row-menu" data-collection-menu="${C.esc(c.name)}" aria-label="Opções da coleção ${C.esc(c.name)}">⋯</button></div>`).join('')
+  cl.innerHTML = cols.length ? cols.map(c => {
+    const act = state.filter.kind === 'collection' && state.filter.name === c.name;
+    const white = C.norm(c.name) === 'ideias' && !act;
+    const wst = white ? ' style="color:#ffffff!important"' : '';
+    return `<div class="collection-row ${act ? 'active' : ''}">
+      <button class="nav-item collection-main ${white ? 'white-name' : ''}" data-collection="${C.esc(c.name)}"${wst}>
+      <span class="nav-symbol"${wst}>❏</span> ${C.esc(c.name)} <span class="count"${wst}>${c.count}</span></button>
+      <button class="row-menu" data-collection-menu="${C.esc(c.name)}"${white ? ' style="color:#ffffff!important;border-color:#ffffff!important"' : ''} aria-label="Opções da coleção ${C.esc(c.name)}">⋯</button></div>`;
+  }).join('')
     : '<button class="collection-empty" id="collectionEmpty">❏ Nenhuma coleção ainda.<br><strong>Criar a primeira coleção</strong></button>';
   $$('#collectionList [data-collection]').forEach(b => b.onclick = () =>
     setFilter({ kind: 'collection', name: b.dataset.collection }, 'Coleção: ' + b.dataset.collection));
