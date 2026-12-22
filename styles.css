@@ -2703,3 +2703,40 @@ body::after{opacity:.38;mix-blend-mode:multiply;pointer-events:none!important}
   padding:1px 8px!important;margin:2px 0 5px 2px!important;font-size:9.5px!important;
   line-height:1.5!important;letter-spacing:.02em!important;opacity:.85}
 .sidebar .apoie-top .apoie-label{font-size:9.5px!important;font-weight:700!important}
+/* ===== 3.2 desenhar e rabiscar: botão visível + tela cheia ===== */
+.new-draw-button{display:flex;align-items:center;gap:9px;width:100%;margin:7px 0 2px;
+  padding:9px 12px;border-radius:999px;cursor:pointer;font:inherit;font-weight:800;font-size:13px;
+  background:#f8ecdc;color:#171310;border:2px solid #171310;box-shadow:3px 3px 0 rgba(23,19,16,.9);
+  transition:transform .15s ease,box-shadow .15s ease}
+.new-draw-button:hover{transform:translateY(-1px) rotate(-.4deg)}
+.new-draw-button:active{transform:translateY(2px);box-shadow:1px 1px 0 rgba(23,19,16,.9)}
+:root:not([data-theme="light"]) .new-draw-button{background:#2a211a;color:#fff6ea;border-color:#f97316;box-shadow:3px 3px 0 rgba(249,115,22,.8)}
+.empty-draw{margin-left:8px;background:#f8ecdc;color:#171310;border:2px solid #171310;box-shadow:3px 3px 0 rgba(23,19,16,.9)}
+:root:not([data-theme="light"]) .empty-draw{background:#2a211a;color:#fff6ea;border-color:#f97316}
+.editor-tools .tool-button.draw-tool{display:inline-flex;align-items:center;gap:5px;width:auto!important;
+  padding:0 12px!important;border-radius:999px!important;background:#f97316!important;color:#171310!important;
+  border:2px solid #171310!important;font-weight:900;font-size:12px;box-shadow:2px 2px 0 rgba(23,19,16,.9)}
+.editor-tools .tool-button.draw-tool:active{transform:translateY(1px);box-shadow:1px 1px 0 rgba(23,19,16,.9)}
+.tag-chip.draw-chip{background:#f97316!important;color:#171310!important;border:2px solid #171310!important;font-weight:900}
+.modal-dialog.draw-full{width:100vw!important;max-width:100vw!important;height:100dvh;max-height:100dvh!important;
+  border-radius:0!important;padding:14px 14px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+.draw-head h2{margin:0}
+.draw-head .modal-text{margin:2px 0 0}
+.modal-dialog.draw-full .draw-canvas{flex:1;min-height:0;width:100%;height:auto;object-fit:contain;
+  background:#fffaf2;border:2.5px solid #171310;border-radius:18px;box-shadow:4px 4px 0 rgba(249,115,22,.85);touch-action:none;cursor:crosshair}
+.draw-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0}
+.draw-tools button{border:2px solid #171310;background:#f8ecdc;color:#171310;border-radius:999px;
+  padding:8px 13px;font-size:13px;font-weight:700;cursor:pointer;min-height:40px}
+.draw-tools button.on{background:#f97316;color:#171310;outline:2.5px solid #171310;outline-offset:1px}
+.draw-tools .pen-swatch{width:40px;height:40px;padding:0;border-radius:50%;flex:none}
+.draw-tools .pen-swatch.on{outline:3px solid #171310;outline-offset:2px;transform:scale(1.12)}
+.draw-size-label{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:inherit}
+.draw-size-label input[type=range]{width:110px;accent-color:#f97316}
+.draw-tools button.danger-arm{background:#c93312;color:#fffaf2}
+.draw-actions{margin-top:0}
+.draw-actions .button-primary{background:#f97316;color:#171310;border:2px solid #171310;font-weight:900}
+:root:not([data-theme="light"]) .draw-tools button{background:#2a211a;color:#fff6ea;border-color:#8a7358}
+:root:not([data-theme="light"]) .draw-tools button.on{background:#f97316;color:#171310;border-color:#171310}
+:root:not([data-theme="light"]) .modal-dialog.draw-full .draw-canvas{border-color:#f97316}
+.attachment-meta button[data-att-draw]{background:#f97316!important;color:#171310!important;border:2px solid #171310!important;font-weight:900}
+@media (prefers-reduced-motion:reduce){.new-draw-button,.draw-tools .pen-swatch{transition:none}}
