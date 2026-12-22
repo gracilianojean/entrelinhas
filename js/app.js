@@ -442,12 +442,17 @@ $$('#templateRow [data-template]').forEach(b => b.onclick = () => createNote(TEM
 
 function newNoteData(partial = {}) {
   const now = Date.now();
-  return { id: C.uid(), title: '', content: '', folderId: state.filter.kind === 'folder' ? state.filter.id : null,
+  return { id: C.uid(), title: '', content: '', folderId: null, // 2.6: nota nova nasce sem pasta (Jean); só entra em pasta se ele pedir explicitamente
     pinned: false, favorite: false, archived: false, trashed: false, reminderAt: 0, reminderRepeat: '',
     attachments: [], previews: [], dailyDate: '', createdAt: now, updatedAt: now, ...partial };
 }
-function createNote(template) {
-  const n = newNoteData(template ? { title: template.title, content: template.content } : {});
+function createNote(template, folderId = null) {
+  const n = newNoteData({ ...(template ? { title: template.title, content: template.content } : {}), folderId });
+  if (!folderId && state.filter.kind !== 'all') {
+    state.filter = { kind: 'all' };
+    $('#crumbSection').textContent = 'Todas as notas';
+    $('#notesHeading').textContent = 'TODAS AS NOTAS';
+  }
   state.notes.unshift(n); putNote(n); openNote(n.id);
   setTimeout(() => $('#noteTitle').focus(), 60);
   return n;
@@ -1055,13 +1060,16 @@ async function createFolder(parentId) {
 }
 $('#addFolder').onclick = () => createFolder(null);
 const folderToolButtons = $$('.folder-toolbar [data-folder-tool]');
-folderToolButtons.forEach(b => b.onclick = e => {
-  if (e.detail !== 0) return; // toque/arrastar é tratado abaixo; clique só teclado
-  folderToolAction(b.dataset.folderTool);
-});
-/* Barra de ícones deslizável: arrastar destaca o ícone sob o dedo e soltar
-   aciona; toque direto também funciona. touch-action:pan-y preserva a
-   rolagem vertical do menu — se o dedo descer, o gesto cancela. */
+/* 2.6: toque, clique e deslizar-soltar acionam; guarda anti-duplo
+   (pointerup + click do mesmo toque só dispara uma vez). */
+let lastToolFire = { k: '', t: 0 };
+function fireFolderTool(k) {
+  const now = Date.now();
+  if (lastToolFire.k === k && now - lastToolFire.t < 700) return;
+  lastToolFire = { k, t: now };
+  folderToolAction(k);
+}
+folderToolButtons.forEach(b => b.onclick = () => fireFolderTool(b.dataset.folderTool));
 (function slidingToolbar() {
   const bar = $('.folder-toolbar');
   if (!bar) return;
@@ -1069,28 +1077,27 @@ folderToolButtons.forEach(b => b.onclick = e => {
   const clear = () => { folderToolButtons.forEach(b => b.classList.remove('sliding-active')); active = null; };
   const under = (x, y) => folderToolButtons.find(b => {
     const r = b.getBoundingClientRect();
-    return x >= r.left && x <= r.right && y >= r.top - 14 && y <= r.bottom + 14;
+    return r.width > 0 && x >= r.left && x <= r.right && y >= r.top - 16 && y <= r.bottom + 16;
   }) || null;
   bar.addEventListener('pointerdown', e => {
     cancelled = false; startY = e.clientY;
-    active = under(e.clientX, e.clientY);
+    active = under(e.clientX, e.clientY) || (e.target.closest ? e.target.closest('[data-folder-tool]') : null);
     if (active) active.classList.add('sliding-active');
+    try { if (bar.setPointerCapture && e.pointerId !== undefined) bar.setPointerCapture(e.pointerId); } catch (_) {}
   });
   bar.addEventListener('pointermove', e => {
-    if (!active && !cancelled) return;
-    if (Math.abs(e.clientY - startY) > 26) { cancelled = true; clear(); return; }
-    if (cancelled) return;
+    if (!active || cancelled) return;
+    if (Math.abs(e.clientY - startY) > 40) { cancelled = true; clear(); return; }
     const b = under(e.clientX, e.clientY);
-    if (b !== active) { clear(); active = b; if (active) active.classList.add('sliding-active'); }
+    if (b && b !== active) { clear(); active = b; active.classList.add('sliding-active'); }
   });
   const finish = fire => {
     const b = active; clear();
-    if (fire && b && !cancelled) folderToolAction(b.dataset.folderTool);
+    if (fire && b && !cancelled) fireFolderTool(b.dataset.folderTool);
     cancelled = false;
   };
   bar.addEventListener('pointerup', () => finish(true));
   bar.addEventListener('pointercancel', () => finish(false));
-  bar.addEventListener('pointerleave', () => { if (active) finish(false); });
 })();
 function folderToolAction(k) {
   if (k === 'note') createNote();
@@ -1104,7 +1111,7 @@ function folderToolAction(k) {
 function folderMenu(id) {
   const f = folderById(id); if (!f) return;
   menuBox('▱ ' + f.name, [
-    { label: '✎ Nova nota aqui', fn: () => { state.filter = { kind: 'folder', id }; createNote(); } },
+    { label: '✎ Nova nota aqui', fn: () => { state.filter = { kind: 'folder', id }; createNote(null, id); } },
     { label: '▱＋ Nova subpasta', fn: () => createFolder(id) },
     { label: 'Renomear', fn: async () => { const name = await promptBox('Renomear pasta', 'Nome', f.name); if (name) { f.name = name; f.updatedAt = Date.now(); putFolder(f); renderSidebar(); } } },
     { label: 'Mover para dentro de…', fn: () => moveFolderMenu(f) },
