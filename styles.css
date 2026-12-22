@@ -1551,3 +1551,156 @@ body::after{opacity:.38;mix-blend-mode:multiply;pointer-events:none!important}
 :root .sidebar .note-row .row-action{color:#1d1208!important;opacity:1!important}
 :root .sidebar .note-row .note-row-preview,
 :root .sidebar .note-row .note-row-time{color:#43301f!important}
+
+/* 2.7 primeiro card apagado; Nova nota no lugar dele (Jean) —
+   logo abaixo da marca, acima do Apoie/TODAS AS NOTAS, animada e
+   legível nos dois temas (claro: marrom/creme; escuro: bege/marrom). */
+.sidebar .new-note-top{
+  width:calc(100% - 8px)!important;margin:0 4px 12px!important;
+  min-height:52px!important;padding:12px 16px!important;
+  border:2.5px solid #2e1f14!important;border-radius:999px!important;
+  box-shadow:3px 3px 0 #0f0b07!important;
+  font-size:15px!important;font-weight:900!important;letter-spacing:.01em!important;
+  display:flex!important;align-items:center!important;gap:10px!important;
+  position:relative!important;overflow:hidden!important;cursor:pointer!important;
+  animation:nova-nota-in .55s cubic-bezier(.2,1.5,.35,1) both!important;
+  transition:transform .18s cubic-bezier(.2,1.7,.4,1),box-shadow .18s,background .15s!important}
+@keyframes nova-nota-in{from{opacity:0;transform:translateY(-14px) scale(.92)}60%{opacity:1;transform:translateY(2px) scale(1.03)}to{opacity:1;transform:none}}
+.sidebar .new-note-top .plus{
+  font-size:22px!important;font-weight:900!important;line-height:1!important;
+  display:inline-block!important;animation:nova-nota-plus 2.2s ease-in-out infinite!important}
+@keyframes nova-nota-plus{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.25) rotate(90deg)}}
+.sidebar .new-note-top:hover{transform:translateY(-2px) rotate(-.5deg)!important;box-shadow:5px 5px 0 #0f0b07!important}
+.sidebar .new-note-top:active{transform:translateY(2px) scale(.98)!important;box-shadow:1px 1px 0 #0f0b07!important}
+:root[data-theme="light"] .sidebar .new-note-top{background:#3a2617!important;color:#fbf6ea!important}
+:root[data-theme="light"] .sidebar .new-note-top:hover{background:#4f3620!important;color:#fbf6ea!important}
+:root[data-theme="light"] .sidebar .new-note-top kbd{background:#e2cda3!important;color:#1d1208!important;border-color:#2e1f14!important}
+:root:not([data-theme="light"]) .sidebar .new-note-top{background:#e2cda3!important;color:#1d1208!important;border-color:#0f0b07!important}
+:root:not([data-theme="light"]) .sidebar .new-note-top:hover{background:#fbf6ea!important;color:#1d1208!important}
+:root:not([data-theme="light"]) .sidebar .new-note-top kbd{background:#3a2617!important;color:#fbf6ea!important;border-color:#0f0b07!important}
+/* expandir/recolher discretos no título PASTAS, sem card */
+.sidebar .folder-mini{font-size:14px!important;padding:2px 5px!important;opacity:1!important;cursor:pointer!important;
+  transition:transform .15s cubic-bezier(.2,1.7,.4,1)!important}
+.sidebar .folder-mini:hover{transform:scale(1.25) rotate(-4deg)!important}
+@media(prefers-reduced-motion:reduce){
+  .sidebar .new-note-top,.sidebar .new-note-top .plus{animation:none!important}}
+
+/* 2.7 tema branco: cards/blocos/pílulas na cor do tema (Jean) —
+   só bege clarinho #f3ead9/#fbf6ea, bege #e2cda3/#eadfc8 e marrom
+   #3a2617/#2e1f14; nada de branco/cinza/colorido fora do tema. */
+:root[data-theme="light"] .note-row,
+:root[data-theme="light"] .note-line,
+:root[data-theme="light"] .kanban-row,
+:root[data-theme="light"] .section-label,
+:root[data-theme="light"] #notesHeading,
+:root[data-theme="light"] .apoie-top,
+:root[data-theme="light"] .counts-footer,
+:root[data-theme="light"] .version-label,
+:root[data-theme="light"] .template-chip,
+:root[data-theme="light"] .kanban-col h3,
+:root[data-theme="light"] .cal-head{
+  background:#e2cda3!important;color:#1d1208!important;border-color:#2e1f14!important}
+:root[data-theme="light"] .note-row.selected,
+:root[data-theme="light"] .note-line.selected,
+:root[data-theme="light"] .link-card,
+:root[data-theme="light"] .attachment,
+:root[data-theme="light"] .modal-dialog,
+:root[data-theme="light"] .search-dialog,
+:root[data-theme="light"] .slash-menu,
+:root[data-theme="light"] .verify-box,
+:root[data-theme="light"] .art-note,
+:root[data-theme="light"] .kanban-col,
+:root[data-theme="light"] .cal-day,
+:root[data-theme="light"] .graph-canvas{
+  background:#fbf6ea!important;color:#2e1f14!important;border-color:#2e1f14!important}
+:root[data-theme="light"] .chip,
+:root[data-theme="light"] .tag-chip:not([data-color-chip]),
+:root[data-theme="light"] .note-chips .chip,
+:root[data-theme="light"] .editor-tools .tool-button,
+:root[data-theme="light"] .backlink-item,
+:root[data-theme="light"] .active-filter,
+:root[data-theme="light"] .download-chip,
+:root[data-theme="light"] .empty-icon,
+:root[data-theme="light"] .menu-list button,
+:root[data-theme="light"] .search-result:hover,
+:root[data-theme="light"] .search-result.active,
+:root[data-theme="light"] .cal-day.today{
+  background:#eadfc8!important;color:#1d1208!important;border-color:#2e1f14!important}
+:root[data-theme="light"] .reminder-banner,
+:root[data-theme="light"] .toast,
+:root[data-theme="light"] .meta-label,
+:root[data-theme="light"] .button-primary,
+:root[data-theme="light"] .nav-item.active{
+  background:#3a2617!important;color:#fbf6ea!important;border-color:#2e1f14!important}
+:root[data-theme="light"] .link-card-title,
+:root[data-theme="light"] .link-card-desc,
+:root[data-theme="light"] .link-card-site,
+:root[data-theme="light"] .attachment-meta,
+:root[data-theme="light"] .modal-dialog p,
+:root[data-theme="light"] .search-result,
+:root[data-theme="light"] .result-title{color:#2e1f14!important;opacity:1!important}
+:root[data-theme="light"] .link-card-desc,
+:root[data-theme="light"] .link-card-site,
+:root[data-theme="light"] .result-preview{color:#43301f!important}
+:root[data-theme="light"] .note-cover{background:#eadfc8!important;color:#1d1208!important;border-color:#2e1f14!important}
+
+/* 2.7 tema escuro: cards/blocos/pílulas na cor do tema (Jean) —
+   marrom escuro #241610/#332016/#402a1c, bege #e2cda3, creme #fbf6ea. */
+:root:not([data-theme="light"]) .note-row,
+:root:not([data-theme="light"]) .note-line,
+:root:not([data-theme="light"]) .kanban-row,
+:root:not([data-theme="light"]) .section-label,
+:root:not([data-theme="light"]) #notesHeading,
+:root:not([data-theme="light"]) .apoie-top,
+:root:not([data-theme="light"]) .counts-footer,
+:root:not([data-theme="light"]) .version-label,
+:root:not([data-theme="light"]) .kanban-col h3,
+:root:not([data-theme="light"]) .cal-head,
+:root:not([data-theme="light"]) .reminder-banner,
+:root:not([data-theme="light"]) .toast,
+:root:not([data-theme="light"]) .button-primary,
+:root:not([data-theme="light"]) .nav-item.active{
+  background:#e2cda3!important;color:#1d1208!important;border-color:#0f0b07!important}
+:root:not([data-theme="light"]) .note-row.selected,
+:root:not([data-theme="light"]) .note-line.selected{
+  background:#fbf6ea!important;color:#1d1208!important;border-color:#0f0b07!important}
+:root:not([data-theme="light"]) .link-card,
+:root:not([data-theme="light"]) .attachment,
+:root:not([data-theme="light"]) .modal-dialog,
+:root:not([data-theme="light"]) .search-dialog,
+:root:not([data-theme="light"]) .slash-menu,
+:root:not([data-theme="light"]) .verify-box,
+:root:not([data-theme="light"]) .kanban-col,
+:root:not([data-theme="light"]) .cal-day,
+:root:not([data-theme="light"]) .graph-canvas{
+  background:#332016!important;color:#fbf6ea!important;border-color:#0f0b07!important}
+:root:not([data-theme="light"]) .chip,
+:root:not([data-theme="light"]) .tag-chip:not([data-color-chip]),
+:root:not([data-theme="light"]) .note-chips .chip,
+:root:not([data-theme="light"]) .template-chip,
+:root:not([data-theme="light"]) .editor-tools .tool-button,
+:root:not([data-theme="light"]) .backlink-item,
+:root:not([data-theme="light"]) .active-filter,
+:root:not([data-theme="light"]) .download-chip,
+:root:not([data-theme="light"]) .empty-icon,
+:root:not([data-theme="light"]) .menu-list button,
+:root:not([data-theme="light"]) .search-result:hover,
+:root:not([data-theme="light"]) .search-result.active,
+:root:not([data-theme="light"]) .cal-day.today{
+  background:#402a1c!important;color:#fbf6ea!important;border-color:#0f0b07!important}
+:root:not([data-theme="light"]) .meta-label{
+  background:#3a2617!important;color:#fbf6ea!important;border-color:#e2cda3!important}
+:root:not([data-theme="light"]) .link-card-title,
+:root:not([data-theme="light"]) .attachment-meta,
+:root:not([data-theme="light"]) .modal-dialog p,
+:root:not([data-theme="light"]) .search-result,
+:root:not([data-theme="light"]) .result-title{color:#fbf6ea!important;opacity:1!important}
+:root:not([data-theme="light"]) .link-card-desc,
+:root:not([data-theme="light"]) .link-card-site,
+:root:not([data-theme="light"]) .result-preview{color:#e0cfb2!important;opacity:1!important}
+:root:not([data-theme="light"]) .note-cover{background:#eadfc8!important;color:#1d1208!important;border-color:#0f0b07!important}
+
+/* 2.7 Apoie o projeto menor ainda (Jean): chipzinho bem discreto */
+.sidebar .apoie-top{
+  font-size:9.5px!important;padding:1px 8px!important;margin:0 4px 7px!important;
+  border-width:1px!important;box-shadow:1.5px 1.5px 0 #0f0b07!important;line-height:1.5!important}

@@ -56,14 +56,7 @@
     <aside id="sidebar" class="sidebar" aria-label="Menu">
       <div class="sidebar-top"><a class="wordmark" href="#"><img class="brand-icon" src="assets/icone-192.png" alt="" width="34" height="34"><span>entrelinhas</span></a><button id="closeSidebar" class="icon-button close-sidebar" aria-label="Fechar menu">×</button></div>
       <div class="sidebar-scroll" id="sidebarScroll">
-          <div class="folder-toolbar" role="toolbar" aria-label="Pastas">
-            <button data-folder-tool="note" title="Nova nota" aria-label="Nova nota">✎</button>
-            <button data-folder-tool="folder" title="Nova pasta" aria-label="Nova pasta">▱＋</button>
-            <button data-folder-tool="sort" title="Ordenar" aria-label="Ordenar">⇅</button>
-            <button data-folder-tool="expand" title="Expandir tudo" aria-label="Expandir tudo">⊞</button>
-            <button data-folder-tool="collapse" title="Recolher tudo" aria-label="Recolher tudo">⊟</button>
-            <button data-folder-tool="close" title="Fechar menu" aria-label="Fechar menu">×</button>
-          </div>
+        <button id="newNote" class="new-note-button new-note-top"><span class="plus">＋</span><span>Nova nota</span><kbd>⌘ N</kbd></button>
         <button class="nav-item apoie-item apoie-top" id="apoieBtn"><span class="apoie-label">Apoie o projeto</span></button>
         <div class="notes-section"><div class="section-heading"><p class="section-label" id="notesHeading">TODAS AS NOTAS</p><select id="sortSelect" aria-label="Ordenar notas"><option value="recent">Recentes</option><option value="old">Antigas</option><option value="title">Título</option><option value="manual">Manual</option></select><button id="sidebarAdd" class="tiny-add" aria-label="Criar nota">＋</button></div>
           <div id="activeFilter" class="active-filter" hidden></div>
@@ -71,7 +64,6 @@
         </div>
         <button class="nav-item" id="navAllNotes"><span class="nav-symbol">▤</span> Todas as notas <span id="noteCount" class="count">0</span></button>
         <button class="nav-item" id="navMap"><span class="nav-symbol graph-symbol">⌘</span> Mapa de ideias</button>
-        <button id="newNote" class="new-note-button"><span class="plus">＋</span><span>Nova nota</span><kbd>⌘ N</kbd></button>
         <div class="template-row" id="templateRow" aria-label="Modelos"></div>
         <button class="nav-item" id="dailyNote"><span class="nav-symbol">☀</span> Nota do dia</button>
 
@@ -79,7 +71,7 @@
           <div id="orgList"></div>
         </div>
 
-        <div class="nav-section"><div class="section-heading"><p class="section-label">PASTAS</p><button id="addFolder" class="tiny-add" aria-label="Nova pasta">＋</button></div>
+        <div class="nav-section"><div class="section-heading"><p class="section-label">PASTAS</p><button id="expandFolders" class="tiny-add folder-mini" aria-label="Expandir tudo" title="Expandir tudo">⊞</button><button id="collapseFolders" class="tiny-add folder-mini" aria-label="Recolher tudo" title="Recolher tudo">⊟</button><button id="addFolder" class="tiny-add" aria-label="Nova pasta">＋</button></div>
           <div id="folderTree" class="folder-tree"></div>
         </div>
 
@@ -108,7 +100,7 @@
       </div>
       <div class="sidebar-bottom">
         <div class="counts-footer" id="countsFooter">0 notas, 0 pastas</div>
-        <div class="version-label">entrelinhas 2.6</div>
+        <div class="version-label">entrelinhas 2.7</div>
         <div class="user-row"><div class="avatar" id="userAvatar">e</div><div class="user-meta"><strong id="userEmail">conta</strong><span>Seu espaço pessoal</span></div>
           <button class="theme-toggle mini" type="button" data-theme-toggle aria-label="Alternar tema"></button>
           <button id="logout" class="icon-button logout-button" aria-label="Sair" title="Sair">↗</button></div>
