@@ -67,7 +67,7 @@ function menuBox(title, items) { // items: [{label, danger, fn}]
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
   localStorage.setItem('entrelinhas-theme', theme);
-  document.querySelector('meta[name=theme-color]').content = theme === 'light' ? '#f3ead9' : '#211c16';
+  document.querySelector('meta[name=theme-color]').content = theme === 'light' ? '#efe6d0' : '#211d18';
   $$('[data-theme-toggle]').forEach(b => {
     b.innerHTML = theme === 'light'
       ? '<svg class="theme-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.5 15.4A8.5 8.5 0 0 1 8.6 3.5 8.6 8.6 0 1 0 20.5 15.4Z"/></svg><span class="theme-label">Modo escuro</span>'
@@ -276,7 +276,7 @@ function filteredNotes() {
 }
 const ORG = [
   ['pinned', '⚑', 'Fixadas'], ['favorites', '★', 'Favoritas'],
-  ['reminders', '⏰', 'Lembretes'],
+  ['reminders', '◷', 'Lembretes'],
   ['archived', '▤', 'Arquivadas'], ['trash', '⌫', 'Lixeira']
 ];
 function renderSidebar() {
@@ -323,9 +323,9 @@ function renderNoteList() {
     <div class="note-row ${n.id === state.selectedId ? 'selected' : ''}" ${n.color ? `style="background:${X.colorById(n.color).bg}"` : ''}>
       <button class="note-row-open" data-note="${n.id}">
         ${noteThumb(n) || '<span class="note-bullet"></span>'}
-        <span class="note-row-main"><span class="note-row-title">${n.pinned ? '<span class="pin">⚑</span> ' : ''}${n.locked ? '🔒 ' : ''}${C.esc(n.title || 'Sem título')}</span>
+        <span class="note-row-main"><span class="note-row-title">${n.pinned ? '<span class="pin">⚑</span> ' : ''}${n.locked ? '⚿ ' : ''}${C.esc(n.title || 'Sem título')}</span>
         <span class="note-row-preview">${n.locked && !unlocked.has(n.id) ? 'Nota bloqueada' : C.esc(displayContent(n).replace(/\s+/g, ' ').slice(0, 70))}</span></span>
-        <span class="note-row-time">${n.reminderAt ? '⏰ ' : ''}${shortDate(n.updatedAt)}</span>
+        <span class="note-row-time">${n.reminderAt ? '◷ ' : ''}${shortDate(n.updatedAt)}</span>
       </button>
       ${n.trashed
         ? `<button class="row-action" data-restore="${n.id}" title="Restaurar" aria-label="Restaurar nota">↺</button>
@@ -374,7 +374,7 @@ function renderTree() {
       h += '<div class="tree-children">';
       h += subs.map(folderHtml).join('');
       h += notes.map(n => `<button class="tree-row tree-note ${n.id === state.selectedId ? 'active' : ''}" data-tree-note="${n.id}">
-        ${noteThumb(n)}<span class="fname">${n.locked ? '🔒 ' : ''}${C.esc(n.title || 'Sem título')}</span></button>`).join('');
+        ${noteThumb(n)}<span class="fname">${n.locked ? '⚿ ' : ''}${C.esc(n.title || 'Sem título')}</span></button>`).join('');
       if (!subs.length && !notes.length) h += '<p class="notes-empty">Pasta vazia</p>';
       h += '</div>';
     }
@@ -384,7 +384,7 @@ function renderTree() {
   const loose = notesIn(null);
   $('#folderTree').innerHTML = (roots.map(folderHtml).join('') +
     loose.map(n => `<button class="tree-row tree-note ${n.id === state.selectedId ? 'active' : ''}" data-tree-note="${n.id}">
-      ${noteThumb(n)}<span class="fname">${n.locked ? '🔒 ' : ''}${C.esc(n.title || 'Sem título')}</span></button>`).join(''))
+      ${noteThumb(n)}<span class="fname">${n.locked ? '⚿ ' : ''}${C.esc(n.title || 'Sem título')}</span></button>`).join(''))
     || '<p class="notes-empty">Nenhuma pasta ainda. Toque em ＋ para criar.</p>';
   $$('#folderTree [data-chev]').forEach(b => b.onclick = e => {
     e.stopPropagation();
@@ -509,7 +509,7 @@ function renderEditor() {
   renderChips(n); renderTools(n); renderCounts(n); renderPreview(n); renderProps(n);
   const taEl = $('#noteContent');
   taEl.readOnly = Boolean(n.locked && !unlocked.has(n.id));
-  taEl.placeholder = taEl.readOnly ? '🔒 Nota bloqueada — toque em ⋯ Mais › Desbloquear' : 'Escreva… use #etiquetas e [[links]]';
+  taEl.placeholder = taEl.readOnly ? '⚿ Nota bloqueada — toque em ⋯ Mais › Desbloquear' : 'Escreva… use #etiquetas e [[links]]';
   renderLinkCards(n); renderAttachments(n); renderBacklinks(n); renderRelated(n);
 }
 function renderChips(n) {
@@ -518,13 +518,13 @@ function renderChips(n) {
   $('#noteChips').innerHTML =
     (path ? `<span class="tag-chip">▱ ${C.esc(path)}</span>` : '') +
     tags.map(t => `<button class="tag-chip" data-chip-tag="${C.esc(t)}">#${C.esc(t)}</button>`).join('') +
-    (n.reminderAt ? `<button class="tag-chip reminder-chip" data-reminder-chip title="Editar lembrete">⏰ vai notificar ${fmtReminder(n)}</button>` : '') +
+    (n.reminderAt ? `<button class="tag-chip reminder-chip" data-reminder-chip title="Editar lembrete">◷ vai notificar ${fmtReminder(n)}</button>` : '') +
     (n.color ? `<button class="tag-chip" data-color-chip style="background:${X.colorById(n.color).bg}">${X.colorById(n.color).label}</button>` : '') +
     (n.props && n.props.status ? `<span class="tag-chip">${X.STATUS_LIST.find(x => x.id === n.props.status)?.label || ''}</span>` : '') +
-    (n.props && n.props.dueDate ? `<span class="tag-chip">📅 ${n.props.dueDate.split('-').reverse().join('/')}</span>` : '') +
-    (n.location ? `<button class="tag-chip" data-loc-chip>📍 ${C.esc(n.location.label || 'local')}</button>` : '') +
-    (n.publicToken ? `<span class="tag-chip">🌐 pública por link</span>` : '') +
-    (n.locked ? `<span class="tag-chip">🔒 bloqueada</span>` : '');
+    (n.props && n.props.dueDate ? `<span class="tag-chip">▦ ${n.props.dueDate.split('-').reverse().join('/')}</span>` : '') +
+    (n.location ? `<button class="tag-chip" data-loc-chip>◎ ${C.esc(n.location.label || 'local')}</button>` : '') +
+    (n.publicToken ? `<span class="tag-chip">◎ pública por link</span>` : '') +
+    (n.locked ? `<span class="tag-chip">⚿ bloqueada</span>` : '');
   wireSliding($('#noteChips'), 'button.tag-chip', b => {
     if (b.dataset.chipTag) setFilter({ kind: 'tag', tag: b.dataset.chipTag }, '#' + b.dataset.chipTag);
     else if (b.hasAttribute('data-reminder-chip')) reminderBox(n);
@@ -537,8 +537,15 @@ function renderCounts(n) {
   $('#countLabel').textContent = `${c.words} palavras · ${c.chars} caracteres · ${c.verses} versos`;
 }
 const TOOLS = [
-  ['preview', '◉', 'Visualizar'], ['focus', '◎', 'Foco'], ['attach', '⌘', 'Anexar'],
-  ['hashtag', '#', 'Etiqueta'], ['highlight', '🖍', 'Marca-texto'], ['reminder', '⏰', 'Lembrete'], ['dictate', '◉', 'Ditar'], ['trash', '⌫', 'Apagar'], ['more', '⋯', 'Mais']
+  ['preview', '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>', 'Visualizar'],
+  ['focus', '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></svg>', 'Foco'],
+  ['attach', '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 12.5-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8L13 5a3.7 3.7 0 0 1 5.2 5.2l-8.2 8.2a1.8 1.8 0 0 1-2.6-2.6L15 8.2"/></svg>', 'Anexar'],
+  ['hashtag', '#', 'Etiqueta'],
+  ['highlight', '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 15-4.5 4.5L3 21l1.5-.5L9 16"/><path d="m14.5 4.5 5 5L10 19H5v-5Z"/><path d="M13 6l5 5"/></svg>', 'Marca-texto'],
+  ['reminder', '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 9.5V13l2.5 1.5M5 3 2.5 5.5M19 3l2.5 2.5"/></svg>', 'Lembrete'],
+  ['dictate', '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>', 'Ditar'],
+  ['trash', '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13M10 11v6M14 11v6"/></svg>', 'Apagar'],
+  ['more', '⋯', 'Mais']
 ];
 /* Fileira deslizável: arrastar destaca o item sob o dedo, soltar aciona;
    toque direto também funciona; rolar na vertical cancela. */
@@ -595,17 +602,17 @@ function noteMenu(n) {
     { label: n.favorite ? 'Tirar das favoritas' : '★ Favoritar', fn: () => toggleFlag(n, 'favorite') },
     { label: '▱ Mover para pasta…', fn: () => moveNoteMenu(n) },
     { label: '⧉ Duplicar', fn: () => duplicateNote(n) },
-    { label: '⏰ Lembrete…', fn: () => reminderBox(n) },
-    { label: '🎨 Cor da nota…', fn: () => colorBox(n) },
+    { label: '◷ Lembrete…', fn: () => reminderBox(n) },
+    { label: '◐ Cor da nota…', fn: () => colorBox(n) },
     { label: '▦ Propriedades e tipo…', fn: () => propsBox(n) },
     { label: '❏ Coleções…', fn: () => collectionsBox(n) },
     { label: '✎ Desenhar / sobre foto…', fn: () => drawBox(n) },
     { label: '▣ Digitalizar documento…', fn: () => scanBox(n) },
-    { label: '🎙 Gravar áudio + transcrever…', fn: () => audioBox(n) },
-    { label: n.locked ? '🔓 Desbloquear / tirar senha…' : '🔒 Bloquear com senha…', fn: () => lockBox(n) },
-    { label: n.publicToken ? '🌐 Link público (ver/revogar)…' : '🌐 Tornar pública por link…', fn: () => publicBox(n) },
+    { label: '◉ Gravar áudio + transcrever…', fn: () => audioBox(n) },
+    { label: n.locked ? '⚿ Desbloquear / tirar senha…' : '⚿ Bloquear com senha…', fn: () => lockBox(n) },
+    { label: n.publicToken ? '◎ Link público (ver/revogar)…' : '◎ Tornar pública por link…', fn: () => publicBox(n) },
     { label: '⌘ Mapa local (ligações desta nota)', fn: () => openLocalMap(n) },
-    { label: '📍 Localização…', fn: () => locationBox(n) },
+    { label: '◎ Localização…', fn: () => locationBox(n) },
     ...(isApp ? [{ label: '▦ Widget na tela inicial…', fn: () => widgetBox() }] : []),
     { label: '↺ Histórico de versões', fn: () => versionsBox(n) },
     { label: '▣ Poema em imagem', fn: () => poemImage(n) },
@@ -778,7 +785,7 @@ function reminderBox(n) {
     ? 'O celular vai notificar na hora marcada, mesmo com o aplicativo fechado.'
     : 'Com esta aba aberta, o navegador notifica na hora. Com o site fechado, quem notifica é o aplicativo Android (mesma conta).';
   const d = modal(`<h2>Lembrete</h2><p>${where}</p>
-    ${n.reminderAt ? `<p class="reminder-state">⏰ Vai notificar ${fmtReminder(n)}.</p>` : ''}
+    ${n.reminderAt ? `<p class="reminder-state">◷ Vai notificar ${fmtReminder(n)}.</p>` : ''}
     <label>Data e hora</label><input type="datetime-local" id="remInput" value="${val}">
     <label>Repetir</label><select id="remRepeat">
       <option value="" ${repeat === '' ? 'selected' : ''}>Não repetir</option>
@@ -809,7 +816,7 @@ function reminderBox(n) {
     const granted = await ensureNotificationPermission();
     syncReminders(true);
     toast(granted || (isApp && nativeNotifStatus() && nativeNotifStatus().permission === 'granted')
-      ? '⏰ Vai notificar ' + fmtReminder(n) + '.'
+      ? '◷ Vai notificar ' + fmtReminder(n) + '.'
       : 'Lembrete guardado, mas sem permissão ele não notifica.', 5000);
   };
 }
@@ -819,7 +826,7 @@ function checkReminders() {
   due.forEach(webNotify);
   if (!due.length) { banner.hidden = true; syncReminders(); return; }
   banner.hidden = false;
-  banner.innerHTML = `<span>⏰ <strong>${C.esc(due[0].title || 'Sem título')}</strong>${due.length > 1 ? ` e mais ${due.length - 1}` : ''}</span>
+  banner.innerHTML = `<span>◷ <strong>${C.esc(due[0].title || 'Sem título')}</strong>${due.length > 1 ? ` e mais ${due.length - 1}` : ''}</span>
     <button id="remOpen">Abrir</button><button id="remDone">Concluir</button>`;
   $('#remOpen').onclick = () => openNote(due[0].id);
   $('#remDone').onclick = () => {
@@ -883,7 +890,7 @@ function renderPreview(n) {
   if (!state.preview) return;
   if (n.locked && !unlocked.has(n.id)) {
     pv.hidden = false; ta.hidden = true;
-    pv.innerHTML = '<div class="locked-box"><p class="lock-emoji">🔒</p><p>Nota bloqueada e cifrada.</p><button class="button button-primary" id="lockedOpen">Desbloquear</button></div>';
+    pv.innerHTML = '<div class="locked-box"><p class="lock-emoji">⚿</p><p>Nota bloqueada e cifrada.</p><button class="button button-primary" id="lockedOpen">Desbloquear</button></div>';
     $('#lockedOpen').onclick = () => lockBox(n);
     return;
   }
@@ -1581,7 +1588,7 @@ function renderSearch(q) {
   searchIndex = Math.min(searchIndex, Math.max(0, results.length - 1));
   $('#searchResults').innerHTML = results.length ? results.map((n, i) => `
     <button class="search-result ${i === searchIndex ? 'active' : ''}" data-search-note="${n.id}">
-      <span class="result-title">${n.locked ? '🔒 ' : ''}${C.esc(n.title || 'Sem título')}</span>
+      <span class="result-title">${n.locked ? '⚿ ' : ''}${C.esc(n.title || 'Sem título')}</span>
       <span class="result-preview">${C.esc((n.content || '').replace(/\s+/g, ' ').slice(0, 110))}</span>
     </button>`).join('')
     : '<div class="search-no-results">Nada encontrado.</div>';
@@ -1882,11 +1889,11 @@ function propsBox(n) {
 function cardHtml(n) {
   const p = X.normalizeProps(n);
   return `<button class="note-card" draggable="true" data-card="${n.id}" ${n.color ? `style="background:${X.colorById(n.color).bg}"` : ''}>
-    <h3>${n.pinned ? '⚑ ' : ''}${n.locked ? '🔒 ' : ''}${C.esc(n.title || 'Sem título')}</h3>
+    <h3>${n.pinned ? '⚑ ' : ''}${n.locked ? '⚿ ' : ''}${C.esc(n.title || 'Sem título')}</h3>
     <p>${n.locked && !unlocked.has(n.id) ? 'Nota bloqueada' : C.esc(displayContent(n).replace(/[#>*`]/g, '').replace(/\s+/g, ' ').slice(0, 220))}</p>
     <span class="card-meta">${p.status ? `<span>${X.STATUS_LIST.find(s => s.id === p.status)?.label}</span>` : ''}
-    ${p.dueDate ? `<span>📅 ${p.dueDate.split('-').reverse().join('/')}</span>` : ''}
-    ${n.reminderAt ? '<span>⏰</span>' : ''}<span>${shortDate(n.updatedAt)}</span></span></button>`;
+    ${p.dueDate ? `<span>▦ ${p.dueDate.split('-').reverse().join('/')}</span>` : ''}
+    ${n.reminderAt ? '<span>◷</span>' : ''}<span>${shortDate(n.updatedAt)}</span></span></button>`;
 }
 let dragId = null;
 function wireDrag(container, onDrop) {
@@ -2184,7 +2191,7 @@ async function lockBox(n) {
   const hasBio = isApp && window.AndroidBridge && AndroidBridge.biometricAvailable &&
     (() => { try { return JSON.parse(AndroidBridge.biometricAvailable()).available; } catch { return false; } })();
   const hasSecret = hasBio && AndroidBridge.hasUnlockSecret && AndroidBridge.hasUnlockSecret(n.id);
-  modal(`<h2>Nota bloqueada 🔒</h2><p class="modal-text">Digite a senha da nota p/ ler e editar nesta sessão.</p>
+  modal(`<h2>Nota bloqueada ⚿</h2><p class="modal-text">Digite a senha da nota p/ ler e editar nesta sessão.</p>
     <label class="field">Senha<input id="unlockPass" type="password" autocomplete="current-password"></label>
     ${hasBio ? '<label class="md-task"><input type="checkbox" id="bioSave"><span>Guardar a senha cifrada neste aparelho p/ destravar com a digital</span></label>' : ''}
     <div class="modal-actions"><button class="button" data-close>Fechar</button>
@@ -2265,7 +2272,7 @@ async function showPublicNote(token) {
 /* --- localização da nota (extra) --- */
 function locationBox(n) {
   modal(`<h2>Localização da nota</h2><p class="modal-text">${n.location
-    ? `Guardado: ${C.esc(n.location.label || '')} (${n.location.lat.toFixed(5)}, ${n.location.lng.toFixed(5)}). Toque no 📍 da nota p/ abrir no mapa.`
+    ? `Guardado: ${C.esc(n.location.label || '')} (${n.location.lat.toFixed(5)}, ${n.location.lng.toFixed(5)}). Toque no ◎ da nota p/ abrir no mapa.`
     : 'Guarde onde você está nesta nota. Só fica na sua conta; nada é enviado p/ fora além do mapa que você abrir.'}</p>
     <div class="modal-actions">${n.location ? '<button class="button" id="locRemove">Remover</button>' : ''}
     <button class="button" data-close>Fechar</button>
@@ -2285,7 +2292,7 @@ function locationBox(n) {
         label = d.address?.suburb || d.address?.city || d.address?.town || label;
       } catch { /* sem nome do lugar: fica o genérico */ }
       n.location = { lat, lng, label }; n.updatedAt = Date.now(); putNote(n); closeModal(); renderAll();
-      toast('Localização guardada na nota 📍');
+      toast('Localização guardada na nota ◎');
     }, () => toast('Localização não permitida — nada guardado.', 5000), { timeout: 12000 });
   };
 }
@@ -2296,7 +2303,7 @@ function syncWidget() {
   if (!isApp || !window.AndroidBridge || !AndroidBridge.syncWidget || !state.session) return;
   const items = liveNotes().filter(n => !n.archived)
     .sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 5)
-    .map(n => ({ id: n.id, title: n.locked ? '🔒 Nota bloqueada' : (n.title || 'Sem título') }));
+    .map(n => ({ id: n.id, title: n.locked ? '⚿ Nota bloqueada' : (n.title || 'Sem título') }));
   const sig = JSON.stringify(items);
   if (sig === lastWidgetSig) return; lastWidgetSig = sig;
   try { AndroidBridge.syncWidget(sig); } catch { /* widget é extra */ }
