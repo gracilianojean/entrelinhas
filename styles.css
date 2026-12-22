@@ -1326,3 +1326,51 @@ body::after{opacity:.38;mix-blend-mode:multiply;pointer-events:none!important}
 :root .note-chips .chip.sliding-active,:root .editor-tools .tool-button.sliding-active{background:#3a2617;color:#fbf6ea}
 :root:not([data-theme="light"]) .note-chips .chip.sliding-active,
 :root:not([data-theme="light"]) .editor-tools .tool-button.sliding-active{background:#e2cda3;color:#2e1f14}
+
+/* 2.5 legibilidade (Jean) — todos os blocos como TODAS AS NOTAS:
+   texto marrom quase-preto forte sobre bloco bege, mesma fonte/borda */
+:root[data-theme="light"]{--muted:#43301f;--subtle:#543d27}
+:root:not([data-theme="light"]){--muted:#f0dfc2;--subtle:#e2cda3}
+.sidebar .section-label,.sidebar #notesHeading,.section-label,#notesHeading,
+.nav-section>.section-label,.section-heading .section-label{
+  display:inline-block!important;opacity:1!important;
+  font-family:var(--display)!important;font-weight:800!important;font-size:12.5px!important;
+  line-height:1.25!important;letter-spacing:.09em!important;text-transform:uppercase!important;
+  color:#1d1208!important;background:#e2cda3!important;
+  border:2px solid #2e1f14!important;border-radius:8px!important;
+  box-shadow:3px 3px 0 #0f0b07!important;padding:4px 10px!important;margin:0 0 10px!important}
+.section-heading .section-label{margin-bottom:0!important}
+.sidebar .counts-footer,.sidebar .version-label{
+  display:inline-block!important;opacity:1!important;background:#e2cda3!important;color:#1d1208!important;
+  font-family:var(--display)!important;font-weight:800!important;font-size:11.5px!important;
+  border:2px solid #2e1f14!important;border-radius:999px!important;
+  box-shadow:2.5px 2.5px 0 #0f0b07!important;padding:3px 10px!important;margin:0 4px 9px 0!important}
+.sidebar .user-meta span,.sidebar .notes-empty{color:#fbf6ea!important;font-weight:700!important;opacity:1!important}
+.sidebar .count,.sidebar .fcount,.sidebar #noteCount{color:#fbf6ea!important;font-weight:800!important;opacity:1!important}
+.sidebar .tiny-add{color:#fbf6ea!important;font-weight:800!important;opacity:1!important}
+:root[data-theme="light"] .note-row-preview,:root[data-theme="light"] .note-line p,
+:root[data-theme="light"] .editor-foot,:root[data-theme="light"] #countLabel,
+:root[data-theme="light"] .result-preview,:root[data-theme="light"] .search-footer,
+:root[data-theme="light"] .auth-footnote,:root[data-theme="light"] .empty-hint{color:#43301f!important;opacity:1!important}
+:root[data-theme="light"] ::placeholder{color:#543d27!important;opacity:1!important}
+:root:not([data-theme="light"]) ::placeholder{color:#e2cda3!important;opacity:1!important}
+/* 2.5 Apoie discreto, em cima do primeiro bloco (TODAS AS NOTAS) */
+.sidebar .apoie-top{
+  display:inline-flex!important;width:auto!important;align-self:flex-start!important;
+  margin:0 4px 8px!important;padding:2px 10px!important;min-height:0!important;
+  font-size:10.5px!important;font-weight:700!important;line-height:1.6!important;
+  background:#e2cda3!important;color:#1d1208!important;opacity:1!important;
+  border:1.5px solid #2e1f14!important;border-radius:999px!important;
+  box-shadow:2px 2px 0 #0f0b07!important;animation:none!important}
+.sidebar .apoie-top .apoie-label{color:#1d1208!important}
+
+/* 2.5 ícones da nota inteiros (Jean: cortados/encavalados) + NOTA legível */
+.editor-meta{overflow:visible!important;min-height:56px;padding:6px 2px 14px!important;align-items:center}
+.editor-tools{overflow-x:auto!important;overflow-y:hidden!important;gap:8px!important;
+  padding:6px 6px 10px!important;margin:-6px -2px -10px auto!important;scrollbar-width:none;align-items:center}
+.editor-tools::-webkit-scrollbar,.note-chips::-webkit-scrollbar{display:none}
+.editor-tools .tool-button{flex:0 0 34px!important;width:34px!important;height:34px!important;min-height:34px!important;margin:1px!important}
+.note-chips{overflow-x:auto!important;overflow-y:hidden!important;gap:8px!important;padding:6px 6px 10px!important;margin-top:4px!important;align-items:center}
+.note-chips .chip,.note-chips .tag-chip{flex:none!important;margin:1px!important}
+.meta-label{background:#3a2617!important;color:#fbf6ea!important;border:2px solid #2e1f14!important}
+:root:not([data-theme="light"]) .meta-label{background:#3a2617!important;color:#fbf6ea!important}
