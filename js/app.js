@@ -1731,7 +1731,7 @@ function renderAll() { renderSidebar(); renderEditor(); if (state.view === 'grap
 window.addEventListener('resize', () => { if (state.view === 'graph') renderMap(); });
 
 if (!isApp && 'serviceWorker' in navigator && location.protocol === 'https:') {
-  navigator.serviceWorker.register('sw.js?v=319').then(r => r.update()).catch(() => {});
+  navigator.serviceWorker.register('sw.js?v=320').then(r => r.update()).catch(() => {});
 }
 window.__entrelinhasBack = () => {
   if (!$('#modalOverlay').hidden) { closeModal(); return true; }
@@ -2401,4 +2401,75 @@ window.__entrelinhasNewNote = () => { if (state.session && state.emailVerified) 
   try { state.session = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch { state.session = null; }
   if (state.session && FB.configured()) enterApp().catch(() => showAuth());
   else showAuth();
+})();
+
+/* --- 3.20 microinteracoes (use todas @awe0_io): todo botao reage na hora.
+   Ripple+echo no toque, jelly nos chips, boing nos icones, sino no lembrete,
+   copiado vira check, confete discreto ao criar nota, magnetico no desktop.
+   Nada atrasa a acao; reduced-motion desliga. Codigo proprio, sem biblioteca. */
+(function microFx() {
+  const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) return;
+  const SEL = 'button,.nav-item,.note-row,.note-line,.collection-row,.template-chip,.tag-chip,.tiny-add';
+  document.addEventListener('pointerdown', e => {
+    const el = e.target.closest && e.target.closest(SEL);
+    if (!el || el.disabled) return;
+    const r = el.getBoundingClientRect();
+    if (getComputedStyle(el).overflow !== 'hidden') el.style.overflow = 'hidden';
+    const rip = document.createElement('span'); rip.className = 'fx-ripple';
+    const d = Math.max(r.width, r.height) * 2.2;
+    rip.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left}px;top:${e.clientY - r.top}px`;
+    el.appendChild(rip); setTimeout(() => rip.remove(), 480);
+    if (el.classList.contains('icon-button') || el.classList.contains('tiny-add')) {
+      const echo = document.createElement('span'); echo.className = 'fx-echo';
+      el.appendChild(echo); setTimeout(() => echo.remove(), 420);
+      el.classList.remove('fx-boing'); void el.offsetWidth; el.classList.add('fx-boing');
+    } else if (el.matches('.tag-chip,.template-chip,.note-chips button,.tool-button')) {
+      el.classList.remove('fx-jelly'); void el.offsetWidth; el.classList.add('fx-jelly');
+    }
+    if (/lembrete|notific/i.test(el.textContent || '') || el.dataset.tool === 'reminder') {
+      el.classList.remove('fx-ring'); void el.offsetWidth; el.classList.add('fx-ring');
+    }
+    if (navigator.vibrate) try { navigator.vibrate(8); } catch { /* extra */ }
+  }, { passive: true });
+  document.addEventListener('click', e => {
+    const el = e.target.closest && e.target.closest('button');
+    if (!el) return;
+    const label = (el.textContent || '').trim();
+    if (/^copiar/i.test(label) && !el.children.length) {
+      const old = el.textContent;
+      setTimeout(() => { el.classList.add('fx-copied'); el.textContent = '✓ Copiado';
+        setTimeout(() => { el.classList.remove('fx-copied'); el.textContent = old; }, 1400); }, 60);
+    }
+    if (el.classList.contains('new-note-top') || el.id === 'emptyCreate') {
+      const r = el.getBoundingClientRect(), cols = ['#ff3b1f','#f4c6c6','#c9c3e8','#f2d492','#171310'];
+      for (let i = 0; i < 18; i++) {
+        const p = document.createElement('span'); p.className = 'fx-confetti';
+        p.style.left = (r.left + r.width / 2) + 'px'; p.style.top = (r.top + r.height / 2) + 'px';
+        p.style.background = cols[i % cols.length];
+        p.style.setProperty('--dx', (Math.random() * 220 - 110) + 'px');
+        p.style.setProperty('--dy', (-40 - Math.random() * 130) + 'px');
+        p.style.setProperty('--rot', (Math.random() * 540 - 270) + 'deg');
+        document.body.appendChild(p); setTimeout(() => p.remove(), 750);
+      }
+    }
+  }, { passive: true });
+  /* magnetico so com ponteiro fino (mouse), nunca no toque */
+  if (typeof matchMedia === 'function' && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    document.addEventListener('pointermove', e => {
+      const el = e.target.closest && e.target.closest('.new-note-top,.button-primary,#emptyCreate');
+      document.querySelectorAll('.fx-mag-on').forEach(x => { if (x !== el) x.classList.remove('fx-mag-on'); });
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.classList.add('fx-magnetic', 'fx-mag-on');
+      el.style.setProperty('--mx', ((e.clientX - r.left - r.width / 2) * .18) + 'px');
+      el.style.setProperty('--my', ((e.clientY - r.top - r.height / 2) * .28) + 'px');
+    }, { passive: true });
+  }
+  /* erro balanca (error shake) sem mudar o texto do aviso */
+  const t = document.querySelector('#toast');
+  if (t && window.MutationObserver) new MutationObserver(() => {
+    if (t.classList.contains('show'))
+      t.classList.toggle('fx-error', /não|erro|passa de|bloquead|falh/i.test(t.textContent || ''));
+  }).observe(t, { attributes: true, attributeFilter: ['class'], childList: true, characterData: true, subtree: true });
 })();
