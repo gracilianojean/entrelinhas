@@ -300,13 +300,13 @@ body{transition:background .25s,color .25s}
    Nothing You Could Do (manuscrita fina), Bricolage Grotesque
    (sans forte p/ títulos e números), Instrument Sans (interface).
    ============================================================ */
-@font-face{font-family:'Lora';src:url('assets/fonts/Lora-Regular.ttf?v=319') format('truetype');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Lora';src:url('assets/fonts/Lora-Italic.ttf?v=319') format('truetype');font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:'Lora';src:url('assets/fonts/Lora-Bold.ttf?v=319') format('truetype');font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:'Nothing You Could Do';src:url('assets/fonts/NothingYouCouldDo-Regular.ttf?v=319') format('truetype');font-display:swap}
-@font-face{font-family:'Bricolage Grotesque';src:url('assets/fonts/BricolageGrotesque-Bold.ttf?v=319') format('truetype');font-weight:700;font-display:swap}
-@font-face{font-family:'Instrument Sans';src:url('assets/fonts/InstrumentSans-Regular.ttf?v=319') format('truetype');font-weight:400;font-display:swap}
-@font-face{font-family:'Instrument Sans';src:url('assets/fonts/InstrumentSans-Bold.ttf?v=319') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Lora';src:url('assets/fonts/Lora-Regular.ttf?v=320') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Lora';src:url('assets/fonts/Lora-Italic.ttf?v=320') format('truetype');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Lora';src:url('assets/fonts/Lora-Bold.ttf?v=320') format('truetype');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Nothing You Could Do';src:url('assets/fonts/NothingYouCouldDo-Regular.ttf?v=320') format('truetype');font-display:swap}
+@font-face{font-family:'Bricolage Grotesque';src:url('assets/fonts/BricolageGrotesque-Bold.ttf?v=320') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Instrument Sans';src:url('assets/fonts/InstrumentSans-Regular.ttf?v=320') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Instrument Sans';src:url('assets/fonts/InstrumentSans-Bold.ttf?v=320') format('truetype');font-weight:700;font-display:swap}
 :root{
   --sans:'Instrument Sans',system-ui,sans-serif;
   --serif:'Lora',Georgia,serif;
@@ -3952,3 +3952,219 @@ html body .empty-icon{background:#f4c6c6!important;color:#c65d5d!important;borde
 html body .graph-node circle{fill:#fbe9e7!important;stroke:#c65d5d!important}
 html body .graph-node text{fill:#3d3550!important}
 html body .btn.danger,html body .danger-tool{color:#b91c1c!important;-webkit-text-fill-color:#b91c1c!important}
+
+/* ===== 3.20 (Jean): use todas — 36 formas de apertar um botao (@awe0_io)
+   + galaxy/interior/smoothui/awesome-button/rewards/magnetic/hover/handbook.
+   Recriado em codigo proprio, sem biblioteca. Pastel 3.19 mantido; tinta
+   #171310 e vermelho #ff3b1f do video so em acento. Tudo curto, sem atrasar. */
+html body{--fx-ink:#171310;--fx-red:#ff3b1f;--fx-spring:cubic-bezier(.34,1.56,.64,1)}
+html body button,html body .nav-item,html body .note-row,html body .note-line,
+html body .collection-row,html body .template-chip,html body .tag-chip{
+  position:relative;-webkit-tap-highlight-color:transparent;
+  transition:transform .16s var(--fx-spring),box-shadow .16s ease,background-color .16s ease,border-color .16s ease!important}
+/* press-down 3D (awesome-button/video): afunda e volta elastico */
+html body button:active,html body .nav-item:active,html body .note-row:active,
+html body .note-line:active,html body .collection-row:active{
+  transform:translateY(2px) scale(.985)!important;box-shadow:0 1px 0 rgba(61,53,80,.18)!important}
+html body .sidebar .new-note-top,html body .button-primary,html body .btn.primary,html body #emptyCreate{
+  box-shadow:0 4px 0 #c65d5d!important;overflow:hidden}
+html body .sidebar .new-note-top:active,html body .button-primary:active,
+html body .btn.primary:active,html body #emptyCreate:active{
+  transform:translateY(4px) scale(.99)!important;box-shadow:0 0 0 #c65d5d!important}
+/* fill sweep + shine (hover.css/galaxy) na acao principal */
+html body .sidebar .new-note-top::before,html body .button-primary::before,html body #emptyCreate::before{
+  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%);
+  transform:translateX(-120%);transition:transform .45s ease}
+@media(hover:hover){html body .sidebar .new-note-top:hover::before,
+html body .button-primary:hover::before,html body #emptyCreate:hover::before{transform:translateX(120%)}
+html body button:hover,html body .nav-item:hover,html body .note-row:hover,html body .note-line:hover{
+  transform:translateY(-1px) scale(1.012)!important}
+html body .note-row:hover::after,html body .note-line:hover::after{transform:translateX(4px);color:var(--fx-red)}}
+html body .note-row::after,html body .note-line::after{transition:transform .16s var(--fx-spring),color .16s ease}
+/* ripple + echo ring (video) injetados pelo JS */
+html body .fx-ripple{position:absolute;border-radius:50%;pointer-events:none;z-index:3;
+  background:radial-gradient(circle,rgba(255,59,31,.35),rgba(244,198,198,.25) 60%,transparent 70%);
+  transform:translate(-50%,-50%) scale(0);animation:fx-ripple .45s ease-out forwards}
+@keyframes fx-ripple{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+html body .fx-echo{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;
+  border:2px solid var(--fx-red);animation:fx-echo .4s ease-out forwards}
+@keyframes fx-echo{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(1.12)}}
+/* jelly/boing nos chips e icones */
+@keyframes fx-jelly{0%{transform:scale(1,1)}30%{transform:scale(1.12,.86)}55%{transform:scale(.94,1.08)}75%{transform:scale(1.04,.97)}100%{transform:scale(1,1)}}
+html body .fx-jelly{animation:fx-jelly .38s var(--fx-spring)}
+@keyframes fx-boing{0%{transform:scale(1)}40%{transform:scale(.82) rotate(-6deg)}70%{transform:scale(1.14) rotate(4deg)}100%{transform:scale(1)}}
+html body .fx-boing{animation:fx-boing .38s var(--fx-spring)}
+/* bell ring, error shake, copied */
+@keyframes fx-ring{0%,100%{transform:rotate(0)}20%{transform:rotate(14deg)}45%{transform:rotate(-11deg)}70%{transform:rotate(6deg)}}
+html body .fx-ring{animation:fx-ring .45s ease;transform-origin:top center}
+@keyframes fx-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}55%{transform:translateX(5px)}80%{transform:translateX(-3px)}}
+html body .toast.fx-error{animation:fx-shake .35s ease;background:var(--fx-ink)!important}
+html body .toast.fx-error::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;
+  background:var(--fx-red);margin-right:8px;vertical-align:1px}
+html body button.fx-copied{background:#d9f2dd!important;color:#1d5c2e!important;-webkit-text-fill-color:#1d5c2e!important}
+/* confete discreto (rewards) */
+html body .fx-confetti{position:fixed;width:7px;height:10px;border-radius:2px;pointer-events:none;z-index:4000;
+  animation:fx-confetti .7s cubic-bezier(.2,.8,.4,1) forwards}
+@keyframes fx-confetti{to{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
+/* load-to-check no salvamento (interior: espaco reservado, sem pulo) */
+html body .save-state{min-width:74px}
+html body .save-state.saving .save-dot{animation:fx-spin .7s linear infinite;border-radius:50%;
+  border:2px solid #c9c3e8;border-top-color:var(--fx-red);background:transparent!important}
+@keyframes fx-spin{to{transform:rotate(360deg)}}
+html body .save-state:not(.saving):not(.error) .save-dot{animation:fx-boing .38s var(--fx-spring)}
+/* smoothui: input flutuante levanta, popover/dialogo morph, orb no vazio */
+html body input,html body textarea{transition:transform .16s var(--fx-spring),box-shadow .16s ease,border-color .16s ease!important}
+html body input:focus,html body textarea:focus{transform:translateY(-1px);border-color:#c65d5d!important;
+  box-shadow:0 6px 18px rgba(198,93,93,.18)!important;outline:none!important}
+html body .search-trigger:focus-within,html body .search-trigger:active{transform:scale(1.03)!important}
+html body .modal-dialog,html body .search-dialog{animation:fx-pop .22s var(--fx-spring)}
+@keyframes fx-pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+html body .empty-icon{animation:fx-orb 3.2s ease-in-out infinite}
+@keyframes fx-orb{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.05)}}
+/* handbook: stagger + blur-in curto nas listas */
+@keyframes fx-in{from{opacity:0;transform:translateY(8px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+html body .sidebar .note-row,html body .sidebar .nav-item,html body .note-line{animation:fx-in .28s ease both}
+html body .sidebar .note-row:nth-child(2),html body .note-line:nth-child(2){animation-delay:.03s}
+html body .sidebar .note-row:nth-child(3),html body .note-line:nth-child(3){animation-delay:.06s}
+html body .sidebar .note-row:nth-child(4),html body .note-line:nth-child(4){animation-delay:.09s}
+html body .sidebar .note-row:nth-child(n+5),html body .note-line:nth-child(n+5){animation-delay:.12s}
+/* magnetic (desktop): JS poe --mx/--my, volta elastico ao sair */
+html body .fx-magnetic{transition:transform .25s var(--fx-spring)!important}
+html body .fx-magnetic.fx-mag-on{transform:translate(var(--mx,0),var(--my,0)) scale(1.03)!important;transition:transform .08s ease-out!important}
+html body .tiny-add{transition:transform .2s var(--fx-spring)!important}
+html body .tiny-add:active{transform:scale(.85) rotate(90deg)!important}
+@media(prefers-reduced-motion:reduce){
+  html body *,html body *::before,html body *::after{animation:none!important;transition:none!important}}
+
+/* ===== 3.20b (Jean): 10 gradientes quiet luxury (@0xForce_) + ScrollTide.
+   Cards ciclam as 10 paletas (fundo claro, texto no escuro da paleta);
+   vidro fosco, aguada, tilt, anel luminoso, busca que expande. ===== */
+html body .sidebar,html body .editor,html body .auth-panel,html body .modal-dialog,html body .search-dialog{
+  background-image:linear-gradient(160deg,rgba(246,241,233,.88),rgba(242,238,246,.82) 55%,rgba(237,243,247,.88))!important;
+  backdrop-filter:blur(14px) saturate(1.15);-webkit-backdrop-filter:blur(14px) saturate(1.15)}
+html body .auth-shell,html body .app-splash{
+  background-image:linear-gradient(150deg,#F6F1E9,#F6ECEE 30%,#F2EEF6 55%,#EDF3F7 80%,#E8EFEA)!important}
+html body .empty-state,html body .graph-heading{
+  background-image:radial-gradient(rgba(109,91,126,.16) 1.2px,transparent 1.3px)!important;
+  background-size:16px 16px!important;border-radius:26px}
+/* ciclo das 10 paletas nos cards de nota/nav */
+html body .sidebar .note-row,html body .note-line,html body .sidebar .nav-item,html body .kanban-row{
+  background-image:linear-gradient(120deg,#F6F1E9,#DFD1BF)!important;color:#2F2721!important;-webkit-text-fill-color:#2F2721!important}
+html body .sidebar .note-row:nth-child(10n+2),html body .note-line:nth-child(10n+2),html body .kanban-row:nth-child(10n+2){
+  background-image:linear-gradient(120deg,#F6ECEE,#D5A7B1)!important;color:#2A0E16!important;-webkit-text-fill-color:#2A0E16!important}
+html body .sidebar .note-row:nth-child(10n+3),html body .note-line:nth-child(10n+3),html body .kanban-row:nth-child(10n+3){
+  background-image:linear-gradient(120deg,#EDF3F7,#A3BED0)!important;color:#0F1F2E!important;-webkit-text-fill-color:#0F1F2E!important}
+html body .sidebar .note-row:nth-child(10n+4),html body .note-line:nth-child(10n+4),html body .kanban-row:nth-child(10n+4){
+  background-image:linear-gradient(120deg,#F2EEF6,#C8BCD6)!important;color:#22192B!important;-webkit-text-fill-color:#22192B!important}
+html body .sidebar .note-row:nth-child(10n+5),html body .note-line:nth-child(10n+5),html body .kanban-row:nth-child(10n+5){
+  background-image:linear-gradient(120deg,#FAF2E2,#E4BE82)!important;color:#2C170C!important;-webkit-text-fill-color:#2C170C!important}
+html body .sidebar .note-row:nth-child(10n+6),html body .note-line:nth-child(10n+6),html body .kanban-row:nth-child(10n+6){
+  background-image:linear-gradient(120deg,#F9F5EB,#E2D4B7)!important;color:#242321!important;-webkit-text-fill-color:#242321!important}
+html body .sidebar .note-row:nth-child(10n+7),html body .note-line:nth-child(10n+7),html body .kanban-row:nth-child(10n+7){
+  background-image:linear-gradient(120deg,#F8ECE4,#DFB39E)!important;color:#3B1E1B!important;-webkit-text-fill-color:#3B1E1B!important}
+html body .sidebar .note-row:nth-child(10n+8),html body .note-line:nth-child(10n+8),html body .kanban-row:nth-child(10n+8){
+  background-image:linear-gradient(120deg,#F5F5F3,#C4C5C1)!important;color:#131416!important;-webkit-text-fill-color:#131416!important}
+html body .sidebar .note-row:nth-child(10n+9),html body .note-line:nth-child(10n+9),html body .kanban-row:nth-child(10n+9){
+  background-image:linear-gradient(120deg,#E8EFEA,#8FA89B)!important;color:#0B1F1C!important;-webkit-text-fill-color:#0B1F1C!important}
+html body .sidebar .note-row:nth-child(10n),html body .note-line:nth-child(10n),html body .kanban-row:nth-child(10n){
+  background-image:linear-gradient(120deg,#F5F3E8,#C9CFAF)!important;color:#252A18!important;-webkit-text-fill-color:#252A18!important}
+html body .sidebar .note-row *,html body .note-line *,html body .kanban-row *{color:inherit!important;-webkit-text-fill-color:inherit!important}
+html body .sidebar .note-row.selected,html body .note-line.selected{outline:2px solid #7E3546;outline-offset:-2px}
+/* aguada (watercolour wash) ao abrir nota/editor */
+@keyframes fx-wash{from{clip-path:inset(0 100% 0 0 round 26px);opacity:.4}to{clip-path:inset(0 0 0 0 round 26px);opacity:1}}
+html body .editor{animation:fx-wash .45s ease both}
+/* tilt de vidro no hover (so ponteiro fino) + anel luminoso no icone ativo */
+@media(hover:hover) and (pointer:fine){
+  html body .note-line:hover,html body .sidebar .note-row:hover{transform:perspective(600px) rotateX(2deg) rotateY(-2deg) translateY(-2px)!important}
+  html body .sidebar .nav-item:hover .nav-symbol{box-shadow:0 0 0 2px #F6ECEE,0 0 0 4px #D5A7B1,0 0 14px #C8BCD6}}
+html body .sidebar .nav-item.active .nav-symbol{box-shadow:0 0 0 2px #fff,0 0 0 4px #7E3546,0 0 16px rgba(126,53,70,.45)}
+/* busca que expande (Seek) + shimmer (Sateen) no salvando */
+html body .search-trigger{transition:transform .2s var(--fx-spring),min-width .25s var(--fx-spring)!important}
+@media(hover:hover){html body .search-trigger:hover{transform:scale(1.06)!important}}
+html body .save-state.saving{background-image:linear-gradient(100deg,transparent 30%,rgba(200,188,214,.55) 50%,transparent 70%);
+  background-size:200% 100%;animation:fx-shimmer .9s linear infinite;border-radius:999px}
+@keyframes fx-shimmer{from{background-position:180% 0}to{background-position:-80% 0}}
+/* CTA no gradiente Velvet Bordeaux -> Venetian Clay, texto claro legivel */
+html body .sidebar .new-note-top,html body .button-primary,html body .btn.primary,html body #emptyCreate{
+  background-image:linear-gradient(120deg,#7E3546,#A85848)!important;color:#F6ECEE!important;
+  -webkit-text-fill-color:#F6ECEE!important;box-shadow:0 4px 0 #2A0E16!important}
+html body .sidebar .new-note-top *,html body .button-primary *,html body .btn.primary *{
+  color:#F6ECEE!important;-webkit-text-fill-color:#F6ECEE!important}
+html body .sidebar .new-note-top .plus{color:#E4BE82!important;-webkit-text-fill-color:#E4BE82!important}
+/* tons medios das 10 paletas nos circulos/contagens */
+html body .note-cover,html body .nav-symbol{background:#9D8C7A!important;color:#F6F1E9!important;-webkit-text-fill-color:#F6F1E9!important}
+html body .sidebar .note-row:nth-child(10n+2) .note-cover{background:#7E3546!important}
+html body .sidebar .note-row:nth-child(10n+3) .note-cover{background:#3A617E!important}
+html body .sidebar .note-row:nth-child(10n+4) .note-cover{background:#6D5B7E!important}
+html body .sidebar .note-row:nth-child(10n+5) .note-cover{background:#A66332!important}
+html body .sidebar .note-row:nth-child(10n+6) .note-cover{background:#8B8780!important}
+html body .sidebar .note-row:nth-child(10n+7) .note-cover{background:#A85848!important}
+html body .sidebar .note-row:nth-child(10n+8) .note-cover{background:#5A5C60!important}
+html body .sidebar .note-row:nth-child(10n+9) .note-cover{background:#1E4D45!important}
+html body .sidebar .note-row:nth-child(10n) .note-cover{background:#68734A!important}
+html body .count{background:rgba(246,241,233,.85)!important;color:#2F2721!important}
+
+/* ===== 3.20c (Jean): 6 componentes do video @himanshubuildss ===== */
+/* Blot: interruptor inundado de tinta */
+html body input[type=checkbox]{appearance:none;-webkit-appearance:none;width:44px;height:24px;flex:none;
+  border-radius:999px;background:#E2D4B7;border:2px solid #2F2721;position:relative;cursor:pointer;
+  transition:background .25s ease;vertical-align:middle}
+html body input[type=checkbox]::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;
+  border-radius:50%;background:#171310;transition:transform .3s var(--fx-spring),background .25s ease}
+html body input[type=checkbox]:checked{background:linear-gradient(120deg,#3A617E,#22192B)}
+html body input[type=checkbox]:checked::after{transform:translateX(20px) scale(1.15,.9);background:#F6F1E9}
+/* Volley: setas disparam */
+html body .cal-nav button,html body [data-cal] button{background:#E4BE82!important;color:#2C170C!important;
+  border:2px solid #2C170C!important;border-radius:12px!important;box-shadow:0 3px 0 #2C170C!important}
+html body .cal-nav button:active,html body [data-cal] button:active{transform:translateY(3px)!important;box-shadow:0 0 0 #2C170C!important}
+/* Fold: tiles + / - */
+html body .tiny-add{background:#1E4D45!important;color:#E8EFEA!important;-webkit-text-fill-color:#E8EFEA!important;
+  border-radius:12px!important;box-shadow:0 3px 0 #0B1F1C!important}
+html body .tiny-add:active{transform:translateY(3px) rotate(90deg)!important;box-shadow:0 0 0 #0B1F1C!important}
+/* Seek: lupa rosa */
+html body .search-trigger>span:first-child{color:#7E3546!important;font-weight:800}
+html body .search-trigger{border:2px solid #D5A7B1!important}
+/* Shred: apagar vermelho que reage */
+html body .btn.danger,html body .danger-tool,html body [data-action=delete]{
+  background:#ff3b1f!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  border-radius:999px!important;box-shadow:0 3px 0 #7E1A0C!important}
+html body .btn.danger:active,html body .danger-tool:active{transform:translateY(3px) skewX(-4deg)!important;box-shadow:0 0 0 #7E1A0C!important}
+/* Tally: contador com pop */
+html body .count{animation:fx-boing .38s var(--fx-spring)}
+
+/* ===== 3.20d (Jean): 20 anti-slop (@Dionisselamii) — polimento, sem instalar ===== */
+html body{font-variant-numeric:tabular-nums;text-rendering:optimizeLegibility}
+html body h1,html body h2,html body .note-row-title,html body .title-input{text-wrap:balance}
+html body button:focus-visible,html body a:focus-visible,html body input:focus-visible,
+html body select:focus-visible,html body textarea:focus-visible{
+  outline:3px solid #7E3546!important;outline-offset:2px!important}
+html body .auth-shell{background-image:
+  radial-gradient(420px 300px at 18% 22%,rgba(212,167,177,.55),transparent 70%),
+  radial-gradient(460px 320px at 84% 18%,rgba(163,190,208,.5),transparent 70%),
+  radial-gradient(520px 360px at 72% 88%,rgba(201,207,175,.55),transparent 70%),
+  linear-gradient(150deg,#F6F1E9,#F2EEF6 55%,#EDF3F7)!important}
+/* shimmer + border beam (21st/Magic UI) no CTA e no ativo */
+html body .sidebar .new-note-top,html body .button-primary{position:relative}
+html body .sidebar .nav-item.active{box-shadow:inset 0 0 0 2px #7E3546,0 0 0 1px #D5A7B1,0 8px 22px rgba(126,53,70,.18)!important}
+/* spotlight (Aceternity) + dock magnify (Animatix) so ponteiro fino */
+@media(hover:hover) and (pointer:fine){
+  html body .note-line:hover,html body .sidebar .note-row:hover{
+    box-shadow:0 14px 34px rgba(47,39,33,.16),inset 0 1px 0 rgba(255,255,255,.8)!important}
+  html body .sidebar .nav-item:hover .nav-symbol{transform:scale(1.18)}
+  html body .nav-symbol{transition:transform .18s var(--fx-spring),box-shadow .18s ease}}
+/* empty/skeleton dignos (Origin/Hallmark): sem moldura vazia gritando */
+html body .empty-state{padding:34px 22px}
+html body .notes-empty,html body .empty-hint{line-height:1.65}
+
+/* ===== 3.20e (Jean): motion skills (@rebecca_mqwy) — easing/timeline proprios ===== */
+html body{--ease-out-expo:cubic-bezier(.16,1,.3,1);--ease-spring:cubic-bezier(.34,1.56,.64,1);
+  --ease-in-out:cubic-bezier(.65,0,.35,1)}
+html body .graph-edge{stroke-dasharray:6 5;animation:fx-dash 1.2s linear infinite}
+@keyframes fx-dash{to{stroke-dashoffset:-22}}
+html body .graph-node{transition:transform .3s var(--ease-spring)}
+html body .graph-node:hover{transform:scale(1.12)}
+html body .app-splash img{animation:fx-boing .6s var(--ease-spring)}
+html body .sidebar{transition:transform .32s var(--ease-out-expo)}
+html body .modal-dialog,html body .search-dialog{animation-timing-function:var(--ease-spring)}
+html body .toast{transition:transform .28s var(--ease-spring),opacity .2s ease}
